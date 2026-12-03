@@ -268,6 +268,22 @@
     ]
   }
   </script>
+
+  <!-- Availability calendar styles -->
+  <style>
+    .cal-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    @media (min-width: 768px) { .cal-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; } }
+    .cal-month-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.25rem; color: #2B2420; text-align: center; margin-bottom: 0.75rem; }
+    .cal-dow { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; margin-bottom: 4px; }
+    .cal-dow > div { text-align: center; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #6B5F58; font-weight: 600; padding: 4px 0; }
+    .cal-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+    .cal-day { aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; font-size: 0.875rem; border-radius: 6px; background: #FAF7F2; color: #2B2420; }
+    .cal-day.empty { background: transparent; }
+    .cal-day.past { color: rgba(107,95,88,0.35); background: transparent; }
+    .cal-day.busy { background: #D0B3AF; color: #6E4A40; font-weight: 500; }
+    .cal-day.today { box-shadow: inset 0 0 0 2px #A87567; }
+    .cal-day.busy.today { box-shadow: inset 0 0 0 2px #6E4A40; }
+  </style>
 </head>
 
 <body>
@@ -956,9 +972,53 @@
         <h2 class="text-3xl md:text-5xl mb-4">Prijzen &amp; Beschikbaarheid</h2>
         <div class="h-px bg-border mb-10 md:mb-16"></div>
 
-        <!-- Season price timeline: horizontal connector style -->
-        <div class="overflow-x-auto -mx-6 px-6 md:overflow-visible md:mx-0 md:px-0 mb-12">
-          <div id="price-timeline" class="flex min-w-[520px] md:min-w-0">
+        <!-- Mobile: stacked season list -->
+        <ul class="md:hidden mb-12 divide-y divide-border border border-border rounded-lg overflow-hidden bg-white">
+          <li class="flex items-center gap-3 px-4 py-3">
+            <span class="w-3 h-3 bg-clay-100 border border-clay-300 rotate-45 shrink-0"></span>
+            <div class="flex-1 min-w-0">
+              <p class="text-xs font-semibold text-ink">Laagseizoen</p>
+              <p class="text-xs text-muted">Jan – Mrt</p>
+            </div>
+            <p class="font-serif text-xl text-ink">€&nbsp;495</p>
+          </li>
+          <li class="flex items-center gap-3 px-4 py-3">
+            <span class="w-3 h-3 bg-clay-300 border border-clay-500 rotate-45 shrink-0"></span>
+            <div class="flex-1 min-w-0">
+              <p class="text-xs font-semibold text-ink">Middenseizoen</p>
+              <p class="text-xs text-muted">Apr – Mei</p>
+            </div>
+            <p class="font-serif text-xl text-ink">€&nbsp;525</p>
+          </li>
+          <li class="flex items-center gap-3 px-4 py-3">
+            <span class="w-3 h-3 bg-clay-700 border border-clay-900 rotate-45 shrink-0"></span>
+            <div class="flex-1 min-w-0">
+              <p class="text-xs font-semibold text-clay-900">Hoogseizoen</p>
+              <p class="text-xs text-muted">Jun – Aug</p>
+            </div>
+            <p class="font-serif text-xl text-clay-900">€&nbsp;585</p>
+          </li>
+          <li class="flex items-center gap-3 px-4 py-3">
+            <span class="w-3 h-3 bg-clay-300 border border-clay-500 rotate-45 shrink-0"></span>
+            <div class="flex-1 min-w-0">
+              <p class="text-xs font-semibold text-ink">Middenseizoen</p>
+              <p class="text-xs text-muted">Sep – Nov</p>
+            </div>
+            <p class="font-serif text-xl text-ink">€&nbsp;525</p>
+          </li>
+          <li class="flex items-center gap-3 px-4 py-3">
+            <span class="w-3 h-3 bg-clay-100 border border-clay-300 rotate-45 shrink-0"></span>
+            <div class="flex-1 min-w-0">
+              <p class="text-xs font-semibold text-ink">Laagseizoen</p>
+              <p class="text-xs text-muted">Dec</p>
+            </div>
+            <p class="font-serif text-xl text-ink">€&nbsp;495</p>
+          </li>
+        </ul>
+
+        <!-- Desktop/tablet: season price timeline, horizontal connector style -->
+        <div class="hidden md:block mb-12">
+          <div id="price-timeline" class="flex min-w-0">
 
             <!-- Col 1: Laag Jan–Mrt — label ABOVE -->
             <div class="timeline-seg group flex flex-col items-center cursor-pointer" style="flex:3">
@@ -1059,15 +1119,23 @@
         <!-- Calendar — full width -->
         <div>
           <p class="font-medium text-ink mb-4">Controleer beschikbaarheid</p>
-          <div class="rounded-2xl border border-border overflow-hidden shadow-sm">
-            <iframe
-              src="https://embed.styledcalendar.com/#Mf738qogsDnvoh2kPJQn"
-              title="Beschikbaarheidskalender Hirondelle"
-              class="w-full"
-              style="height: 520px; border: none;"
-              scrolling="no"
-              loading="lazy"
-            ></iframe>
+          <div id="availability-calendar" class="rounded-2xl border border-border bg-white shadow-sm p-4 md:p-6">
+            <div class="flex items-center justify-between mb-5">
+              <button type="button" id="cal-prev" aria-label="Vorige maand"
+                class="w-9 h-9 flex items-center justify-center rounded-md border border-border text-ink hover:bg-clay-100 transition-colors disabled:opacity-30 disabled:cursor-not-allowed">
+                <i class="fa-solid fa-chevron-left text-xs"></i>
+              </button>
+              <p class="text-xs text-muted uppercase tracking-overline">Beschikbaarheid</p>
+              <button type="button" id="cal-next" aria-label="Volgende maand"
+                class="w-9 h-9 flex items-center justify-center rounded-md border border-border text-ink hover:bg-clay-100 transition-colors">
+                <i class="fa-solid fa-chevron-right text-xs"></i>
+              </button>
+            </div>
+            <div id="cal-grid" class="cal-grid"></div>
+            <div class="flex items-center justify-center gap-6 mt-6 pt-4 border-t border-border text-xs text-muted">
+              <span class="flex items-center gap-2"><span class="inline-block w-3 h-3 border border-border rounded-sm bg-cream"></span>Beschikbaar</span>
+              <span class="flex items-center gap-2"><span class="inline-block w-3 h-3 rounded-sm bg-clay-300"></span>Bezet</span>
+            </div>
           </div>
         </div>
 
@@ -1750,6 +1818,117 @@
     })();
   </script>
 
+  <!-- Availability calendar -->
+  <script>
+    (function () {
+      const API_KEY = 'AIzaSyAdX4Gg2ED2yqoLQys4Nd_Shio4nfZg7PE';
+      const CAL_ID  = '635f90cec0297a0e58e9b41385a52f05a4fef8219e5a3e04d7c9e20a1fc41df0@group.calendar.google.com';
+      const MONTHS = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+      const WEEKDAYS = ['ma','di','wo','do','vr','za','zo'];
+
+      const grid = document.getElementById('cal-grid');
+      const prevBtn = document.getElementById('cal-prev');
+      const nextBtn = document.getElementById('cal-next');
+      if (!grid || !prevBtn || !nextBtn) return;
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const minViewStart = new Date(today.getFullYear(), today.getMonth(), 1);
+      let viewStart = new Date(minViewStart);
+      let busyRanges = [];
+
+      const isMobile = () => window.matchMedia('(max-width: 767px)').matches;
+
+      function parseDate(s) {
+        const [y, m, d] = s.split('-').map(Number);
+        return new Date(y, m - 1, d);
+      }
+
+      function isBusy(date) {
+        const t = date.getTime();
+        for (const r of busyRanges) {
+          if (t >= r.start.getTime() && t < r.end.getTime()) return true;
+        }
+        return false;
+      }
+
+      function fetchEvents() {
+        const timeMin = new Date(today.getFullYear(), today.getMonth(), 1).toISOString();
+        const timeMax = new Date(today.getFullYear() + 2, today.getMonth(), 1).toISOString();
+        const url = 'https://www.googleapis.com/calendar/v3/calendars/'
+          + encodeURIComponent(CAL_ID) + '/events'
+          + '?key=' + API_KEY
+          + '&timeMin=' + encodeURIComponent(timeMin)
+          + '&timeMax=' + encodeURIComponent(timeMax)
+          + '&singleEvents=true&maxResults=250&orderBy=startTime';
+        return fetch(url)
+          .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+          .then(data => {
+            busyRanges = (data.items || [])
+              .filter(ev => ev.status !== 'cancelled' && ev.start && ev.start.date)
+              .map(ev => ({ start: parseDate(ev.start.date), end: parseDate(ev.end.date) }));
+          });
+      }
+
+      function renderMonth(year, month) {
+        const firstOfMonth = new Date(year, month, 1);
+        const firstDow = (firstOfMonth.getDay() + 6) % 7;
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+        let html = '<div class="cal-month">';
+        html += '<h3 class="cal-month-title">' + MONTHS[month] + ' ' + year + '</h3>';
+        html += '<div class="cal-dow">';
+        WEEKDAYS.forEach(d => { html += '<div>' + d + '</div>'; });
+        html += '</div><div class="cal-days">';
+
+        for (let i = 0; i < firstDow; i++) html += '<div class="cal-day empty"></div>';
+        for (let d = 1; d <= daysInMonth; d++) {
+          const date = new Date(year, month, d);
+          const classes = ['cal-day'];
+          if (date < today) classes.push('past');
+          else if (isBusy(date)) classes.push('busy');
+          if (date.getTime() === today.getTime()) classes.push('today');
+          html += '<div class="' + classes.join(' ') + '">' + d + '</div>';
+        }
+        html += '</div></div>';
+        return html;
+      }
+
+      function render() {
+        const count = isMobile() ? 1 : 2;
+        let html = '';
+        for (let i = 0; i < count; i++) {
+          const d = new Date(viewStart.getFullYear(), viewStart.getMonth() + i, 1);
+          html += renderMonth(d.getFullYear(), d.getMonth());
+        }
+        grid.innerHTML = html;
+        prevBtn.disabled = viewStart.getTime() <= minViewStart.getTime();
+      }
+
+      prevBtn.addEventListener('click', () => {
+        const candidate = new Date(viewStart.getFullYear(), viewStart.getMonth() - 1, 1);
+        if (candidate < minViewStart) return;
+        viewStart = candidate;
+        render();
+      });
+      nextBtn.addEventListener('click', () => {
+        viewStart = new Date(viewStart.getFullYear(), viewStart.getMonth() + 1, 1);
+        render();
+      });
+
+      let wasMobile = isMobile();
+      window.addEventListener('resize', () => {
+        const nowMobile = isMobile();
+        if (nowMobile !== wasMobile) { wasMobile = nowMobile; render(); }
+      });
+
+      grid.innerHTML = '<p style="text-align:center;padding:2rem 0;color:#6B5F58;font-size:0.875rem">Kalender laden…</p>';
+      fetchEvents().then(render).catch(err => {
+        console.error('Calendar load failed:', err);
+        grid.innerHTML = '<p style="text-align:center;padding:2rem 0;color:#6B5F58;font-size:0.875rem">Kalender kon niet geladen worden.</p>';
+      });
+    })();
+  </script>
 
 </body>
 </html>
