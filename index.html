@@ -1458,24 +1458,31 @@
         gtag('config', GA_ID, { anonymize_ip: true });
       }
 
+      function getChoice() {
+        try { return localStorage.getItem(KEY); } catch (e) { return null; }
+      }
+      function setChoice(v) {
+        try { localStorage.setItem(KEY, v); } catch (e) { /* ignore: private mode / data: URL */ }
+      }
+
       accept.addEventListener('click', function () {
-        localStorage.setItem(KEY, 'yes');
+        setChoice('yes');
         hideBanner();
         loadGA();
       });
       reject.addEventListener('click', function () {
-        localStorage.setItem(KEY, 'no');
+        setChoice('no');
         hideBanner();
       });
       link.addEventListener('click', function () {
         showBanner();
       });
 
-      const choice = localStorage.getItem(KEY);
+      const choice = getChoice();
       if (choice === 'yes') {
         loadGA();
       } else if (choice !== 'no') {
-        // No prior choice → show banner
+        // No prior choice (or storage unavailable) → show banner
         showBanner();
       }
     })();
