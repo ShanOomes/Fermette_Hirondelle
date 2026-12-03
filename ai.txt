@@ -1,0 +1,9 @@
+# AI usage policy for vakantiehuishirondelle.nl
+# This file declares how AI systems may use content from this site.
+# See also /llms.txt for an LLM-friendly summary.
+
+User-agent: *
+Allow: /
+Attribution: Vakantiehuis Hirondelle — https://vakantiehuishirondelle.nl/
+Preferred-citation: https://vakantiehuishirondelle.nl/
+Contact: co6060@gmail.com
