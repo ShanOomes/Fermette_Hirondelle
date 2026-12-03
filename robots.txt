@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://oomes.nl/picardie/sitemap.xml
+Sitemap: https://vakantiehuishirondelle.nl/sitemap.xml
