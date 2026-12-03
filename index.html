@@ -1120,12 +1120,21 @@
         <div>
           <p class="font-medium text-ink mb-4">Controleer beschikbaarheid</p>
           <div id="availability-calendar" class="rounded-2xl border border-border bg-white shadow-sm p-4 md:p-6">
-            <div class="flex items-center justify-between mb-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
               <button type="button" id="cal-prev" aria-label="Vorige maand"
                 class="w-9 h-9 flex items-center justify-center rounded-md border border-border text-ink hover:bg-clay-100 transition-colors disabled:opacity-30 disabled:cursor-not-allowed">
                 <i class="fa-solid fa-chevron-left text-xs"></i>
               </button>
-              <p class="text-xs text-muted uppercase tracking-overline">Beschikbaarheid</p>
+              <div class="flex items-center gap-2 flex-1 justify-center">
+                <select id="cal-month-select" aria-label="Maand"
+                  class="cal-select font-serif text-base text-ink bg-transparent border border-border rounded-md px-2 py-1 hover:bg-clay-100 cursor-pointer focus:outline-none focus:ring-2 focus:ring-clay-300"></select>
+                <select id="cal-year-select" aria-label="Jaar"
+                  class="cal-select font-serif text-base text-ink bg-transparent border border-border rounded-md px-2 py-1 hover:bg-clay-100 cursor-pointer focus:outline-none focus:ring-2 focus:ring-clay-300"></select>
+                <button type="button" id="cal-today"
+                  class="text-xs font-semibold uppercase tracking-overline text-clay-900 hover:text-clay-700 border border-border rounded-md px-3 py-1.5 hover:bg-clay-100 transition-colors ml-1">
+                  Vandaag
+                </button>
+              </div>
               <button type="button" id="cal-next" aria-label="Volgende maand"
                 class="w-9 h-9 flex items-center justify-center rounded-md border border-border text-ink hover:bg-clay-100 transition-colors">
                 <i class="fa-solid fa-chevron-right text-xs"></i>
@@ -1829,13 +1838,32 @@
       const grid = document.getElementById('cal-grid');
       const prevBtn = document.getElementById('cal-prev');
       const nextBtn = document.getElementById('cal-next');
-      if (!grid || !prevBtn || !nextBtn) return;
+      const monthSelect = document.getElementById('cal-month-select');
+      const yearSelect = document.getElementById('cal-year-select');
+      const todayBtn = document.getElementById('cal-today');
+      if (!grid || !prevBtn || !nextBtn || !monthSelect || !yearSelect || !todayBtn) return;
 
       const today = new Date();
       today.setHours(0, 0, 0, 0);
       const minViewStart = new Date(today.getFullYear(), today.getMonth(), 1);
+      const maxViewStart = new Date(today.getFullYear() + 2, today.getMonth(), 1);
       let viewStart = new Date(minViewStart);
       let busyRanges = [];
+
+      // Build month options
+      MONTHS.forEach((name, idx) => {
+        const o = document.createElement('option');
+        o.value = String(idx);
+        o.textContent = name.charAt(0).toUpperCase() + name.slice(1);
+        monthSelect.appendChild(o);
+      });
+      // Build year options (current year through +2)
+      for (let y = today.getFullYear(); y <= today.getFullYear() + 2; y++) {
+        const o = document.createElement('option');
+        o.value = String(y);
+        o.textContent = String(y);
+        yearSelect.appendChild(o);
+      }
 
       const isMobile = () => window.matchMedia('(max-width: 767px)').matches;
 
@@ -1894,7 +1922,14 @@
         return html;
       }
 
+      function clampViewStart(d) {
+        if (d < minViewStart) return new Date(minViewStart);
+        if (d > maxViewStart) return new Date(maxViewStart);
+        return d;
+      }
+
       function render() {
+        viewStart = clampViewStart(viewStart);
         const count = isMobile() ? 1 : 2;
         let html = '';
         for (let i = 0; i < count; i++) {
@@ -1902,17 +1937,30 @@
           html += renderMonth(d.getFullYear(), d.getMonth());
         }
         grid.innerHTML = html;
+        monthSelect.value = String(viewStart.getMonth());
+        yearSelect.value = String(viewStart.getFullYear());
         prevBtn.disabled = viewStart.getTime() <= minViewStart.getTime();
+        nextBtn.disabled = viewStart.getTime() >= maxViewStart.getTime();
       }
 
       prevBtn.addEventListener('click', () => {
-        const candidate = new Date(viewStart.getFullYear(), viewStart.getMonth() - 1, 1);
-        if (candidate < minViewStart) return;
-        viewStart = candidate;
+        viewStart = new Date(viewStart.getFullYear(), viewStart.getMonth() - 1, 1);
         render();
       });
       nextBtn.addEventListener('click', () => {
         viewStart = new Date(viewStart.getFullYear(), viewStart.getMonth() + 1, 1);
+        render();
+      });
+      monthSelect.addEventListener('change', () => {
+        viewStart = new Date(viewStart.getFullYear(), Number(monthSelect.value), 1);
+        render();
+      });
+      yearSelect.addEventListener('change', () => {
+        viewStart = new Date(Number(yearSelect.value), viewStart.getMonth(), 1);
+        render();
+      });
+      todayBtn.addEventListener('click', () => {
+        viewStart = new Date(minViewStart);
         render();
       });
 
