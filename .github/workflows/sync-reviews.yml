@@ -28,8 +28,8 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet -- reviews.json; then
-            git add reviews.json
+          if ! git diff --quiet -- reviews.json index.html; then
+            git add reviews.json index.html
             git commit -m "chore(reviews): refresh from Natuurhuisje"
             git push origin HEAD:live
           else

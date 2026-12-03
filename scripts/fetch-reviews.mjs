@@ -12,7 +12,9 @@ const MAX_REVIEWS = 6;
 // Reviews with a houseRating below this are omitted from BOTH the displayed
 // gallery AND the aggregate score/count.
 const MIN_DISPLAY_RATING = 7;
-const OUT_FILE = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'reviews.json');
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const OUT_FILE = path.join(ROOT, 'reviews.json');
+const INDEX_FILE = path.join(ROOT, 'index.html');
 
 const MONTHS_NL = [
   'januari', 'februari', 'maart', 'april', 'mei', 'juni',
@@ -105,6 +107,34 @@ async function main() {
   const out = { aggregate, reviews };
   await fs.writeFile(OUT_FILE, JSON.stringify(out, null, 2) + '\n', 'utf8');
   console.log(`Wrote aggregate ${aggregate.score}/10 (${aggregate.count}) + ${reviews.length} reviews to ${OUT_FILE}`);
+
+  await syncIndexAggregate(aggregate);
+}
+
+// Keep the hardcoded AggregateRating in index.html's VacationRental JSON-LD
+// in sync with reviews.json so Google sees the same numbers visitors see.
+async function syncIndexAggregate(aggregate) {
+  const html = await fs.readFile(INDEX_FILE, 'utf8');
+  const re = /("aggregateRating"\s*:\s*\{\s*"@type"\s*:\s*"AggregateRating",)([\s\S]*?)(\})/;
+  const match = html.match(re);
+  if (!match) {
+    console.warn('AggregateRating block not found in index.html — skipping HTML sync.');
+    return;
+  }
+  const replacement =
+    `${match[1]}\n` +
+    `      "ratingValue": "${aggregate.score}",\n` +
+    `      "bestRating": "10",\n` +
+    `      "worstRating": "1",\n` +
+    `      "ratingCount": "${aggregate.count}"\n` +
+    `    ${match[3]}`;
+  const updated = html.replace(re, replacement);
+  if (updated === html) {
+    console.log('index.html AggregateRating already up to date.');
+    return;
+  }
+  await fs.writeFile(INDEX_FILE, updated, 'utf8');
+  console.log(`Updated index.html AggregateRating to ${aggregate.score}/10 (${aggregate.count}).`);
 }
 
 main().catch(err => {
