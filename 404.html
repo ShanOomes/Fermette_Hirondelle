@@ -15,37 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            cream: '#FAF7F2',
-            ink: '#2B2420',
-            muted: '#6B5F58',
-            border: '#E8DFD6',
-            clay: { 100: '#F0E2DE', 300: '#D0B3AF', 500: '#B98C82', 700: '#A87567', 900: '#6E4A40' },
-          },
-          fontFamily: {
-            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-        }
-      }
-    }
-  </script>
-
-  <style type="text/tailwindcss">
-    @layer base {
-      body { @apply bg-cream text-ink font-sans antialiased; line-height: 1.6; }
-      h1 { @apply font-serif font-medium text-ink; line-height: 1.1; }
-    }
-    @layer components {
-      .btn-primary { @apply inline-flex items-center justify-center gap-2 bg-ink text-cream font-sans font-medium px-6 py-3 rounded-md hover:bg-clay-900 transition-colors duration-200; }
-      .btn-secondary { @apply inline-flex items-center justify-center gap-2 bg-transparent text-ink font-sans font-medium px-6 py-3 rounded-md border border-ink hover:bg-ink hover:text-cream transition-colors duration-200; }
-    }
-  </style>
+  <link rel="stylesheet" href="css/tailwind.css">
 </head>
 <body class="min-h-screen flex items-center justify-center p-6">
 
