@@ -14,6 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: live
 
       - uses: actions/setup-node@v4
         with:
@@ -29,7 +31,7 @@ jobs:
           if ! git diff --quiet -- reviews.json; then
             git add reviews.json
             git commit -m "chore(reviews): refresh from Natuurhuisje"
-            git push
+            git push origin HEAD:live
           else
             echo "No review changes."
           fi
