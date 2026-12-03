@@ -1,50 +1,57 @@
-[
-  {
-    "name": "Desiree",
-    "period": "18 – 25 juli 2026",
-    "stars": 5,
-    "score": "9/10",
-    "title": "Geweldige plek!",
-    "text": "Het is een prachtig huisje met een heerlijke tuin! Het contact met de verhuurder was top en we komen graag een keer terug!"
+{
+  "aggregate": {
+    "score": "8.5",
+    "count": 17,
+    "stars": 4
   },
-  {
-    "name": "Carlijn",
-    "period": "23 – 30 mei 2026",
-    "stars": 5,
-    "score": "9/10",
-    "title": "Lief huisje, fijn plekje. Heel aardige eigenaren die goed contact hielden.",
-    "text": "Wij hebben genoten van de omgeving, er is veel te verkennen (met de auto), mooie kustplaatsen op 25 min afstand, zoals Ault (krijtrotsen). Het was erg warm toen wij er waren, dus fijn om pootje te baden in de beek aan het einde van de weg. In de tuin voldoende zon en schaduw plekjes, het rook er heerlijk naar rozen en seringen. Het huisje ligt aan een rustige weg, met buren, dus niet echt midden in de natuur, maar dat was voor ons geen probleem.\nHet huisje zelf was heel charmant, met veel (brocante) spullen, waar wij van houden, maar misschien niet voor iedereen fijn. Wij komen graag nog eens!"
-  },
-  {
-    "name": "Sytse",
-    "period": "5 – 19 juli 2025",
-    "stars": 5,
-    "score": "10/10",
-    "title": "Warm aanbevolen zie bovenstaande",
-    "text": "We hebben genoten van dit sfeervolle huis welke een fermette is geweest een kleine boerderij. Het is origineel daar je hier een houtkachel kunt aansteken. Je waant je door de inrichting in een andere tijd. De informatie over wat er in de omgeving, het hele gebied te doen is is rijk voorzien en up to date. Je kunt overal in de tuin zitten in de zon en schaduw, je hebt algehele privacy en bewoners in de straat zijn erg vriendelijk. Er komt behalve op zondag elke dag een\nbroodbusje langs met verse baguettes en zoete broodjes. Er is een goede uitleg hoe je van alles gebruik kunt maken in het huisje t/m tv aansluiting. De gastheer is zeer alert en communicatief en zeer toegankelijk. We raden anderen dit huis aan en wij willen in de toekomst zeker terugkomen op deze originele, bijzondere plek waar je helemaal tot rust komt."
-  },
-  {
-    "name": "Nelleke",
-    "period": "3 – 10 mei 2025",
-    "stars": 5,
-    "score": "10/10",
-    "title": "Echt een aanrader",
-    "text": "Wij waren hier in mei, heel mooie omgeving, weitjes en bermen vol bloemen, beekjes, bloeiende meidoorn. Wilde zwijntjes gezien  fazanten, allerlei vogels. Het huisje ligt in een heel rustig dorpje. Het is bijzonder sfeervol en kunstzinnig ingericht en gerieflijk genoeg en te verwarmen met elektrische kachels, maar leuker is de mooie grote haard, waar je een lekker vuur kunt maken De voor- en achtertuin zijn fijn om te zitten en mooi. Het contact met de eigenaars was zeer plezierig, toen we een dag langer wilden blijven was dat geen enkel probleem. Een bijzonder karakteristiek huisje, een plekje om heimwee naar te hebben, waar we graag nog eens terug komen."
-  },
-  {
-    "name": "Anton",
-    "period": "8 – 22 juni 2024",
-    "stars": 3,
-    "score": "6/10",
-    "title": "Het begrip natuurhuisje hadden wij een andere beleving bij.",
-    "text": "Wij vonden de inrichting iets te vol. Wij vonden ook niet alles even schoon."
-  },
-  {
-    "name": "Wytske",
-    "period": "29 juli – 12 augustus 2023",
-    "stars": 4,
-    "score": "8/10",
-    "title": "",
-    "text": "Heerlijk huisje, met mooie tuin. Als het regent kun je je binnen uitstekend vermaken met de spelletjes uit de kast en de openhaard gezellig aan. Bij mooi weer is er in de omgeving heel veel moois te zien en kun je daarna genieten in de tuin. We hebben allemaal zelden zo lekker geslapen als in dit vakantiehuisje. Kortom, wij hebben genoten!"
-  }
-]
+  "reviews": [
+    {
+      "name": "Desiree",
+      "period": "18 – 25 juli 2026",
+      "stars": 5,
+      "score": "9/10",
+      "title": "Geweldige plek!",
+      "text": "Het is een prachtig huisje met een heerlijke tuin! Het contact met de verhuurder was top en we komen graag een keer terug!"
+    },
+    {
+      "name": "Carlijn",
+      "period": "23 – 30 mei 2026",
+      "stars": 5,
+      "score": "9/10",
+      "title": "Lief huisje, fijn plekje. Heel aardige eigenaren die goed contact hielden.",
+      "text": "Wij hebben genoten van de omgeving, er is veel te verkennen (met de auto), mooie kustplaatsen op 25 min afstand, zoals Ault (krijtrotsen). Het was erg warm toen wij er waren, dus fijn om pootje te baden in de beek aan het einde van de weg. In de tuin voldoende zon en schaduw plekjes, het rook er heerlijk naar rozen en seringen. Het huisje ligt aan een rustige weg, met buren, dus niet echt midden in de natuur, maar dat was voor ons geen probleem.\nHet huisje zelf was heel charmant, met veel (brocante) spullen, waar wij van houden, maar misschien niet voor iedereen fijn. Wij komen graag nog eens!"
+    },
+    {
+      "name": "Sytse",
+      "period": "5 – 19 juli 2025",
+      "stars": 5,
+      "score": "10/10",
+      "title": "Warm aanbevolen zie bovenstaande",
+      "text": "We hebben genoten van dit sfeervolle huis welke een fermette is geweest een kleine boerderij. Het is origineel daar je hier een houtkachel kunt aansteken. Je waant je door de inrichting in een andere tijd. De informatie over wat er in de omgeving, het hele gebied te doen is is rijk voorzien en up to date. Je kunt overal in de tuin zitten in de zon en schaduw, je hebt algehele privacy en bewoners in de straat zijn erg vriendelijk. Er komt behalve op zondag elke dag een\nbroodbusje langs met verse baguettes en zoete broodjes. Er is een goede uitleg hoe je van alles gebruik kunt maken in het huisje t/m tv aansluiting. De gastheer is zeer alert en communicatief en zeer toegankelijk. We raden anderen dit huis aan en wij willen in de toekomst zeker terugkomen op deze originele, bijzondere plek waar je helemaal tot rust komt."
+    },
+    {
+      "name": "Nelleke",
+      "period": "3 – 10 mei 2025",
+      "stars": 5,
+      "score": "10/10",
+      "title": "Echt een aanrader",
+      "text": "Wij waren hier in mei, heel mooie omgeving, weitjes en bermen vol bloemen, beekjes, bloeiende meidoorn. Wilde zwijntjes gezien  fazanten, allerlei vogels. Het huisje ligt in een heel rustig dorpje. Het is bijzonder sfeervol en kunstzinnig ingericht en gerieflijk genoeg en te verwarmen met elektrische kachels, maar leuker is de mooie grote haard, waar je een lekker vuur kunt maken De voor- en achtertuin zijn fijn om te zitten en mooi. Het contact met de eigenaars was zeer plezierig, toen we een dag langer wilden blijven was dat geen enkel probleem. Een bijzonder karakteristiek huisje, een plekje om heimwee naar te hebben, waar we graag nog eens terug komen."
+    },
+    {
+      "name": "Anton",
+      "period": "8 – 22 juni 2024",
+      "stars": 3,
+      "score": "6/10",
+      "title": "Het begrip natuurhuisje hadden wij een andere beleving bij.",
+      "text": "Wij vonden de inrichting iets te vol. Wij vonden ook niet alles even schoon."
+    },
+    {
+      "name": "Wytske",
+      "period": "29 juli – 12 augustus 2023",
+      "stars": 4,
+      "score": "8/10",
+      "title": "",
+      "text": "Heerlijk huisje, met mooie tuin. Als het regent kun je je binnen uitstekend vermaken met de spelletjes uit de kast en de openhaard gezellig aan. Bij mooi weer is er in de omgeving heel veel moois te zien en kun je daarna genieten in de tuin. We hebben allemaal zelden zo lekker geslapen als in dit vakantiehuisje. Kortom, wij hebben genoten!"
+    }
+  ]
+}

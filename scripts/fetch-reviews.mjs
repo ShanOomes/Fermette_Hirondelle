@@ -6,7 +6,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HOUSE_ID = '24590';
-const API_URL = `https://www.natuurhuisje.nl/api/houses/${HOUSE_ID}/reviews?skip=0&limit=20`;
+// limit=9999 returns every review in one call — needed for an accurate aggregate score.
+const API_URL = `https://www.natuurhuisje.nl/api/houses/${HOUSE_ID}/reviews?skip=0&limit=9999`;
 const MAX_REVIEWS = 6;
 const OUT_FILE = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'reviews.json');
 
@@ -86,8 +87,19 @@ async function main() {
     };
   });
 
-  await fs.writeFile(OUT_FILE, JSON.stringify(reviews, null, 2) + '\n', 'utf8');
-  console.log(`Wrote ${reviews.length} of ${body.data.total} reviews to ${OUT_FILE}`);
+  // Aggregate score: average of houseRating across all reviews, rounded to one decimal.
+  const ratings = all.map(r => Number(r.houseRating)).filter(Number.isFinite);
+  const avg = ratings.reduce((a, b) => a + b, 0) / Math.max(1, ratings.length);
+  const avgRounded = Math.round(avg * 10) / 10;
+  const aggregate = {
+    score: avgRounded.toFixed(1),      // "8.5"
+    count: body.data.total ?? ratings.length,
+    stars: to5Stars(avgRounded),
+  };
+
+  const out = { aggregate, reviews };
+  await fs.writeFile(OUT_FILE, JSON.stringify(out, null, 2) + '\n', 'utf8');
+  console.log(`Wrote aggregate ${aggregate.score}/10 (${aggregate.count}) + ${reviews.length} reviews to ${OUT_FILE}`);
 }
 
 main().catch(err => {
