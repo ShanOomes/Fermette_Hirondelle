@@ -1,7 +1,8 @@
 {
   "scripts": {
     "build:css": "tailwindcss -i ./css/tailwind.src.css -o ./css/tailwind.css --minify",
-    "watch:css": "tailwindcss -i ./css/tailwind.src.css -o ./css/tailwind.css --watch"
+    "watch:css": "tailwindcss -i ./css/tailwind.src.css -o ./css/tailwind.css --watch",
+    "scrape:reviews": "node scripts/fetch-reviews.mjs"
   },
   "dependencies": {
     "sharp": "^0.34.5"
