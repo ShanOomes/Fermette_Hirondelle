@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 @layer base {
-  html { scroll-behavior: smooth; }
-  body { @apply bg-cream text-ink font-sans antialiased; line-height: 1.6; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body { @apply bg-cream text-ink font-sans antialiased; line-height: 1.6; overflow-x: clip; }
   h1, h2, h3, h4 { @apply font-serif font-medium text-ink; line-height: 1.2; }
   a { @apply transition-colors duration-200; }
   ::selection { @apply bg-clay-300 text-ink; }
