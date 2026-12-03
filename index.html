@@ -1075,18 +1075,40 @@
     </section>
 
     <!-- ==========================================================
-         SECTION 9 — Boeken
+         SECTION 9 — Boeken / Contact (single unified form)
+         A "Type aanvraag" radio toggles the booking-only fields
+         (dates + guests) via the #booking-fields element.
     =========================================================== -->
     <section id="boeken" class="section border-t border-border">
       <div class="container-page">
-        <p class="overline mb-4">Reservering</p>
-        <h2 class="text-3xl md:text-5xl mb-2">Reserveer je verblijf</h2>
-        <p class="text-muted mb-4">Vul het formulier in en we nemen contact op.</p>
+        <p class="overline mb-4">Aanvragen</p>
+        <h2 class="text-3xl md:text-5xl mb-2">Boeken of vragen</h2>
+        <p class="text-muted mb-4">Kies het type aanvraag, vul je gegevens in en we nemen contact op.</p>
         <div class="h-px bg-border mb-10 md:mb-16"></div>
 
         <div class="max-w-2xl">
-          <form action="https://formspree.io/f/mgejeqka" method="POST" class="space-y-5">
+          <form id="contact-form" action="https://formspree.io/f/mgejeqka" method="POST" class="space-y-5">
 
+            <!-- Type aanvraag -->
+            <div>
+              <p class="block text-xs font-semibold uppercase tracking-overline text-muted mb-2">Type aanvraag <span class="text-clay-700">*</span></p>
+              <div class="grid grid-cols-2 gap-3" role="radiogroup" aria-label="Type aanvraag">
+                <label class="flex items-center gap-3 bg-white border border-border rounded-md px-4 py-3 cursor-pointer hover:border-clay-500 transition has-[:checked]:border-clay-700 has-[:checked]:bg-clay-100">
+                  <input type="radio" name="type" value="Boeking" required checked
+                    class="w-4 h-4 accent-clay-700 shrink-0"
+                    aria-controls="booking-fields">
+                  <span class="text-sm font-medium text-ink">Boeking</span>
+                </label>
+                <label class="flex items-center gap-3 bg-white border border-border rounded-md px-4 py-3 cursor-pointer hover:border-clay-500 transition has-[:checked]:border-clay-700 has-[:checked]:bg-clay-100">
+                  <input type="radio" name="type" value="Algemene vraag"
+                    class="w-4 h-4 accent-clay-700 shrink-0"
+                    aria-controls="booking-fields">
+                  <span class="text-sm font-medium text-ink">Algemene vraag</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Naam / Achternaam -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="b-naam" class="block text-xs font-semibold uppercase tracking-overline text-muted mb-1.5">Naam <span class="text-clay-700">*</span></label>
@@ -1100,6 +1122,7 @@
               </div>
             </div>
 
+            <!-- Email / Telefoon -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="b-email" class="block text-xs font-semibold uppercase tracking-overline text-muted mb-1.5">Email <span class="text-clay-700">*</span></label>
@@ -1107,41 +1130,45 @@
                   class="w-full bg-white border border-border rounded-md px-4 py-3 text-ink text-sm focus:outline-none focus:ring-2 focus:ring-clay-700 focus:border-transparent transition">
               </div>
               <div>
-                <label for="b-telefoon" class="block text-xs font-semibold uppercase tracking-overline text-muted mb-1.5">Telefoon <span class="text-clay-700">*</span></label>
-                <input id="b-telefoon" name="telefoon" type="tel" required autocomplete="tel"
+                <label for="b-telefoon" class="block text-xs font-semibold uppercase tracking-overline text-muted mb-1.5">Telefoon</label>
+                <input id="b-telefoon" name="telefoon" type="tel" autocomplete="tel"
                   class="w-full bg-white border border-border rounded-md px-4 py-3 text-ink text-sm focus:outline-none focus:ring-2 focus:ring-clay-700 focus:border-transparent transition">
               </div>
             </div>
 
-            <div class="grid grid-cols-2 gap-4">
-              <div>
-                <label for="b-volwassenen" class="block text-xs font-semibold uppercase tracking-overline text-muted mb-1.5">Volwassenen</label>
-                <input id="b-volwassenen" name="volwassenen" type="number" min="1" max="4" value="2"
-                  class="w-full bg-white border border-border rounded-md px-4 py-3 text-ink text-sm focus:outline-none focus:ring-2 focus:ring-clay-700 focus:border-transparent transition">
-              </div>
-              <div>
-                <label for="b-kinderen" class="block text-xs font-semibold uppercase tracking-overline text-muted mb-1.5">Kinderen</label>
-                <input id="b-kinderen" name="kinderen" type="number" min="0" max="4" value="0"
-                  class="w-full bg-white border border-border rounded-md px-4 py-3 text-ink text-sm focus:outline-none focus:ring-2 focus:ring-clay-700 focus:border-transparent transition">
-              </div>
-            </div>
+            <!-- Boeking-only fields — hidden when Type = Algemene vraag -->
+            <div id="booking-fields" class="space-y-5">
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label for="b-aankomst" class="block text-xs font-semibold uppercase tracking-overline text-muted mb-1.5">Aankomst <span class="text-clay-700">*</span></label>
-                <input id="b-aankomst" name="aankomst" type="date" required
-                  class="w-full bg-white border border-border rounded-md px-4 py-3 text-ink text-sm focus:outline-none focus:ring-2 focus:ring-clay-700 focus:border-transparent transition">
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label for="b-volwassenen" class="block text-xs font-semibold uppercase tracking-overline text-muted mb-1.5">Volwassenen</label>
+                  <input id="b-volwassenen" name="volwassenen" type="number" min="1" max="4" value="2"
+                    class="w-full bg-white border border-border rounded-md px-4 py-3 text-ink text-sm focus:outline-none focus:ring-2 focus:ring-clay-700 focus:border-transparent transition">
+                </div>
+                <div>
+                  <label for="b-kinderen" class="block text-xs font-semibold uppercase tracking-overline text-muted mb-1.5">Kinderen</label>
+                  <input id="b-kinderen" name="kinderen" type="number" min="0" max="4" value="0"
+                    class="w-full bg-white border border-border rounded-md px-4 py-3 text-ink text-sm focus:outline-none focus:ring-2 focus:ring-clay-700 focus:border-transparent transition">
+                </div>
               </div>
-              <div>
-                <label for="b-vertrek" class="block text-xs font-semibold uppercase tracking-overline text-muted mb-1.5">Vertrek <span class="text-clay-700">*</span></label>
-                <input id="b-vertrek" name="vertrek" type="date" required
-                  class="w-full bg-white border border-border rounded-md px-4 py-3 text-ink text-sm focus:outline-none focus:ring-2 focus:ring-clay-700 focus:border-transparent transition">
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="b-aankomst" class="block text-xs font-semibold uppercase tracking-overline text-muted mb-1.5">Aankomst <span class="text-clay-700">*</span></label>
+                  <input id="b-aankomst" name="aankomst" type="date" required
+                    class="w-full bg-white border border-border rounded-md px-4 py-3 text-ink text-sm focus:outline-none focus:ring-2 focus:ring-clay-700 focus:border-transparent transition">
+                </div>
+                <div>
+                  <label for="b-vertrek" class="block text-xs font-semibold uppercase tracking-overline text-muted mb-1.5">Vertrek <span class="text-clay-700">*</span></label>
+                  <input id="b-vertrek" name="vertrek" type="date" required
+                    class="w-full bg-white border border-border rounded-md px-4 py-3 text-ink text-sm focus:outline-none focus:ring-2 focus:ring-clay-700 focus:border-transparent transition">
+                </div>
               </div>
             </div>
 
             <div>
-              <label for="b-notitie" class="block text-xs font-semibold uppercase tracking-overline text-muted mb-1.5">Notitie</label>
-              <textarea id="b-notitie" name="notitie" rows="4" maxlength="250" placeholder="Vragen of opmerkingen?"
+              <label for="b-notitie" class="block text-xs font-semibold uppercase tracking-overline text-muted mb-1.5">Bericht <span class="text-clay-700">*</span></label>
+              <textarea id="b-notitie" name="bericht" rows="4" maxlength="500" required placeholder="Vragen of opmerkingen?"
                 class="w-full bg-white border border-border rounded-md px-4 py-3 text-ink text-sm resize-none focus:outline-none focus:ring-2 focus:ring-clay-700 focus:border-transparent transition"></textarea>
             </div>
 
@@ -1149,7 +1176,7 @@
               <input id="b-akkoord" name="akkoord" type="checkbox" required
                 class="mt-1 w-4 h-4 rounded border-border accent-clay-700 shrink-0">
               <label for="b-akkoord" class="text-sm text-muted leading-relaxed">
-                Ik ga akkoord met het verstrekken van mijn gegevens. Deze gegevens zijn nodig om de boeking goed te kunnen verwerken en worden niet voor andere doeleinden gebruikt.
+                Ik ga akkoord met het verstrekken van mijn gegevens. Deze gegevens zijn nodig om je aanvraag goed te kunnen verwerken en worden niet voor andere doeleinden gebruikt.
               </label>
             </div>
 
@@ -1159,6 +1186,26 @@
 
           </form>
         </div>
+
+        <script>
+          // Toggle booking-only fields when "Algemene vraag" is selected.
+          (function () {
+            const form   = document.getElementById('contact-form');
+            if (!form) return;
+            const block  = document.getElementById('booking-fields');
+            const dates  = block.querySelectorAll('input[type="date"]');
+            const radios = form.querySelectorAll('input[name="type"]');
+
+            function sync() {
+              const type = form.querySelector('input[name="type"]:checked').value;
+              const isBooking = type === 'Boeking';
+              block.style.display = isBooking ? '' : 'none';
+              dates.forEach(d => { d.required = isBooking; });
+            }
+            radios.forEach(r => r.addEventListener('change', sync));
+            sync();
+          })();
+        </script>
       </div>
     </section>
 
@@ -1303,34 +1350,17 @@
             </div>
           </div>
 
-          <!-- Contact form -->
-          <form action="https://formspree.io/f/mgejeqka" method="POST" class="space-y-4">
-
-            <div>
-              <label for="c-naam" class="block text-xs font-semibold uppercase tracking-overline text-muted mb-1.5">Naam <span class="text-clay-700">*</span></label>
-              <input id="c-naam" name="naam" type="text" required
-                class="w-full bg-cream border border-border rounded-md px-4 py-3 text-ink text-sm focus:outline-none focus:ring-2 focus:ring-clay-700 focus:border-transparent transition">
-            </div>
-            <div>
-              <label for="c-email" class="block text-xs font-semibold uppercase tracking-overline text-muted mb-1.5">Email <span class="text-clay-700">*</span></label>
-              <input id="c-email" name="email" type="email" required
-                class="w-full bg-cream border border-border rounded-md px-4 py-3 text-ink text-sm focus:outline-none focus:ring-2 focus:ring-clay-700 focus:border-transparent transition">
-            </div>
-            <div>
-              <label for="c-onderwerp" class="block text-xs font-semibold uppercase tracking-overline text-muted mb-1.5">Onderwerp <span class="text-clay-700">*</span></label>
-              <input id="c-onderwerp" name="onderwerp" type="text" required
-                class="w-full bg-cream border border-border rounded-md px-4 py-3 text-ink text-sm focus:outline-none focus:ring-2 focus:ring-clay-700 focus:border-transparent transition">
-            </div>
-            <div>
-              <label for="c-bericht" class="block text-xs font-semibold uppercase tracking-overline text-muted mb-1.5">Bericht <span class="text-clay-700">*</span></label>
-              <textarea id="c-bericht" name="bericht" rows="4" required maxlength="250"
-                class="w-full bg-cream border border-border rounded-md px-4 py-3 text-ink text-sm resize-none focus:outline-none focus:ring-2 focus:ring-clay-700 focus:border-transparent transition"></textarea>
-            </div>
-            <button type="submit" class="btn-primary w-full sm:w-auto">
-              Stuur bericht <i class="fa-solid fa-arrow-right text-xs"></i>
-            </button>
-
-          </form>
+          <!-- CTA to unified form -->
+          <div class="bg-cream border border-border rounded-xl p-8">
+            <p class="overline mb-3">Direct in contact</p>
+            <h3 class="font-serif text-2xl text-ink mb-3">Boeken of een vraag stellen?</h3>
+            <p class="text-sm text-muted leading-relaxed mb-6">
+              Gebruik het formulier hierboven om een boeking aan te vragen of een algemene vraag te stellen. We reageren meestal binnen een dag.
+            </p>
+            <a href="#boeken" class="btn-primary text-sm">
+              Naar het formulier <i class="fa-solid fa-arrow-up text-xs"></i>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -1364,11 +1394,92 @@
         <script>
           document.getElementById('current-year').textContent = new Date().getFullYear();
         </script>
+        <button type="button" id="cookie-settings-link" class="hover:text-cream/60 transition underline-offset-2 hover:underline">Cookie-instellingen</button>
+        ·
         <a href="https://shanoomes.nl/" target="_blank" rel="noopener" class="hover:text-cream/60 transition">Powered by Shan</a>
       </p>
 
     </div>
   </footer>
+
+  <!-- ==========================================================
+       GDPR Cookie consent banner + Google Analytics 4 (gtag.js)
+       GA4 loads ONLY after the visitor clicks "Accepteren".
+       Choice stored in localStorage key "cookieConsent": "yes"|"no".
+       Footer link "Cookie-instellingen" reopens the banner.
+  =========================================================== -->
+  <div
+    id="cookie-banner"
+    class="hidden fixed inset-x-4 bottom-4 md:inset-x-auto md:right-6 md:bottom-6 md:max-w-md z-[90] bg-white border border-border rounded-xl shadow-xl p-5"
+    role="dialog"
+    aria-label="Cookie-toestemming"
+  >
+    <p class="font-serif text-xl text-ink mb-2">Cookies</p>
+    <p class="text-sm text-muted leading-relaxed mb-4">
+      We gebruiken graag Google Analytics om te zien hoe deze website wordt gebruikt — volledig anoniem en nooit voor advertenties. Je kunt dit altijd aanpassen onderaan de pagina.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-2">
+      <button type="button" id="cookie-accept" class="btn-primary text-sm !py-2.5 !px-4 flex-1">
+        Accepteren
+      </button>
+      <button type="button" id="cookie-reject" class="btn-secondary text-sm !py-2.5 !px-4 flex-1">
+        Weigeren
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const KEY    = 'cookieConsent';
+      const GA_ID  = 'G-EZVGEG2ELE';
+      const banner = document.getElementById('cookie-banner');
+      const accept = document.getElementById('cookie-accept');
+      const reject = document.getElementById('cookie-reject');
+      const link   = document.getElementById('cookie-settings-link');
+
+      function showBanner() {
+        banner.classList.remove('hidden');
+      }
+      function hideBanner() {
+        banner.classList.add('hidden');
+      }
+
+      function loadGA() {
+        if (window.__gaLoaded) return;
+        window.__gaLoaded = true;
+        const s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){ dataLayer.push(arguments); }
+        window.gtag = gtag;
+        gtag('js', new Date());
+        gtag('config', GA_ID, { anonymize_ip: true });
+      }
+
+      accept.addEventListener('click', function () {
+        localStorage.setItem(KEY, 'yes');
+        hideBanner();
+        loadGA();
+      });
+      reject.addEventListener('click', function () {
+        localStorage.setItem(KEY, 'no');
+        hideBanner();
+      });
+      link.addEventListener('click', function () {
+        showBanner();
+      });
+
+      const choice = localStorage.getItem(KEY);
+      if (choice === 'yes') {
+        loadGA();
+      } else if (choice !== 'no') {
+        // No prior choice → show banner
+        showBanner();
+      }
+    })();
+  </script>
 
   <!-- Tiny JS for mobile menu open/close -->
   <script>
