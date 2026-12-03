@@ -9,6 +9,10 @@ const HOUSE_ID = '24590';
 // limit=9999 returns every review in one call — needed for an accurate aggregate score.
 const API_URL = `https://www.natuurhuisje.nl/api/houses/${HOUSE_ID}/reviews?skip=0&limit=9999`;
 const MAX_REVIEWS = 6;
+// Reviews with a houseRating below this are omitted from the displayed gallery.
+// The aggregate score + count below still uses every review, so the number
+// shown on the site matches what Natuurhuisje publishes.
+const MIN_DISPLAY_RATING = 7;
 const OUT_FILE = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'reviews.json');
 
 const MONTHS_NL = [
@@ -56,11 +60,12 @@ async function main() {
     throw new Error('No reviews in API response — response shape may have changed.');
   }
 
-  // API returns newest-first. Take the 6 newest.
+  // API returns newest-first. Skip reviews below MIN_DISPLAY_RATING, then take the newest 6.
   // houseComment is meant as a short headline, natureComment as the body — but
   // guests often only fill one of them. Use whichever is shorter as the title
   // (if plausibly a headline), and the other as the body.
-  const reviews = all.slice(0, MAX_REVIEWS).map(r => {
+  const displayable = all.filter(r => Number(r.houseRating) >= MIN_DISPLAY_RATING);
+  const reviews = displayable.slice(0, MAX_REVIEWS).map(r => {
     const overall = r.houseRating;
     const house = (r.houseComment || '').trim();
     const nature = (r.natureComment || '').replace(/\s+\n/g, '\n').trim();
