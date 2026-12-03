@@ -9,9 +9,8 @@ const HOUSE_ID = '24590';
 // limit=9999 returns every review in one call — needed for an accurate aggregate score.
 const API_URL = `https://www.natuurhuisje.nl/api/houses/${HOUSE_ID}/reviews?skip=0&limit=9999`;
 const MAX_REVIEWS = 6;
-// Reviews with a houseRating below this are omitted from the displayed gallery.
-// The aggregate score + count below still uses every review, so the number
-// shown on the site matches what Natuurhuisje publishes.
+// Reviews with a houseRating below this are omitted from BOTH the displayed
+// gallery AND the aggregate score/count.
 const MIN_DISPLAY_RATING = 7;
 const OUT_FILE = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'reviews.json');
 
@@ -92,13 +91,14 @@ async function main() {
     };
   });
 
-  // Aggregate score: average of houseRating across all reviews, rounded to one decimal.
-  const ratings = all.map(r => Number(r.houseRating)).filter(Number.isFinite);
+  // Aggregate score: average of houseRating across displayable reviews only
+  // (rating >= MIN_DISPLAY_RATING), rounded to one decimal.
+  const ratings = displayable.map(r => Number(r.houseRating)).filter(Number.isFinite);
   const avg = ratings.reduce((a, b) => a + b, 0) / Math.max(1, ratings.length);
   const avgRounded = Math.round(avg * 10) / 10;
   const aggregate = {
     score: avgRounded.toFixed(1),      // "8.5"
-    count: body.data.total ?? ratings.length,
+    count: ratings.length,
     stars: to5Stars(avgRounded),
   };
 
