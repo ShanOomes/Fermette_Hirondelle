@@ -66,11 +66,17 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "LodgingBusiness",
+    "@type": "VacationRental",
     "@id": "https://vakantiehuishirondelle.nl/#lodging",
     "name": "Vakantiehuis Hirondelle",
     "description": "Sfeervolle 4-persoons fermette uit ca. 1900 in Bouillancourt-Moyenneville, Picardie. Op 15 minuten van strand en krijtrotsen.",
     "url": "https://vakantiehuishirondelle.nl/",
+    "email": "co6060@gmail.com",
+    "sameAs": [
+      "https://www.natuurhuisje.nl/vakantiehuisje/24590",
+      "https://www.instagram.com/fermette_hirondelles/",
+      "https://www.facebook.com/fermette.hirondelles"
+    ],
     "image": [
       "https://vakantiehuishirondelle.nl/images/web_front_image.webp",
       "https://vakantiehuishirondelle.nl/images/web_Living_room.webp",
@@ -88,14 +94,44 @@
       "latitude": 50.0517,
       "longitude": 1.7083
     },
-    "priceRange": "€495–€585 per week",
     "numberOfRooms": 3,
+    "numberOfBedrooms": 3,
+    "numberOfBathroomsTotal": 1,
     "occupancy": {
       "@type": "QuantitativeValue",
       "maxValue": 4
     },
+    "checkinTime": "16:00",
+    "checkoutTime": "11:00",
     "petsAllowed": false,
     "smokingAllowed": false,
+    "knowsLanguage": ["nl", "en"],
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Laagseizoen (januari–maart, december)",
+        "price": "495",
+        "priceCurrency": "EUR",
+        "unitCode": "WEE",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "name": "Middenseizoen (april–mei, september–november)",
+        "price": "525",
+        "priceCurrency": "EUR",
+        "unitCode": "WEE",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "name": "Hoogseizoen (juni–augustus)",
+        "price": "585",
+        "priceCurrency": "EUR",
+        "unitCode": "WEE",
+        "availability": "https://schema.org/InStock"
+      }
+    ],
     "amenityFeature": [
       { "@type": "LocationFeatureSpecification", "name": "WiFi", "value": true },
       { "@type": "LocationFeatureSpecification", "name": "Open haard", "value": true },
@@ -218,7 +254,7 @@
         "name": "Op welke dagen kan ik aankomen en vertrekken?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "De huurperiode loopt van zaterdag tot zaterdag."
+          "text": "De huurperiode loopt van zaterdag tot zaterdag. Aankomst vanaf 16:00, vertrek voor 11:00. Altijd anders in overleg."
         }
       },
       {
@@ -578,7 +614,8 @@
           <figure class="flex flex-col items-center gap-3 max-w-4xl w-full">
             <img
               id="lb-img"
-              src="" alt=""
+              src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+              alt="Foto wordt geladen"
               class="max-h-[82vh] max-w-full object-contain rounded-xl shadow-2xl"
               width="1000" height="750"
             >
@@ -1250,7 +1287,7 @@
               <i class="fa-solid fa-chevron-down text-clay-700 text-sm transition-transform duration-200 group-open:rotate-180"></i>
             </summary>
             <div class="px-5 pb-5 text-muted leading-relaxed">
-              De huurperiode loopt van zaterdag tot zaterdag.
+              De huurperiode loopt van zaterdag tot zaterdag. Aankomst vanaf 16:00, vertrek voor 11:00. Altijd anders in overleg.
             </div>
           </details>
 
@@ -1309,6 +1346,17 @@
               <div>
                 <p class="text-xs font-semibold uppercase tracking-overline text-muted mb-1">Volg ons</p>
                 <a href="https://www.instagram.com/fermette_hirondelles" target="_blank" rel="noopener" class="text-ink hover:text-clay-700">@fermette_hirondelles</a>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <span class="w-10 h-10 rounded-full bg-clay-100 flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-solid fa-house-chimney text-clay-700 text-sm"></i>
+              </span>
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-overline text-muted mb-1">Vriendenhuis in de regio</p>
+                <a href="https://huisjetrijntje.nl/" target="_blank" rel="noopener" class="text-ink hover:text-clay-700 font-medium">Huisje Trijntje</a>
+                <p class="text-muted text-sm">Vakantiehuis van vrienden, ook in Picardie — handig als onze data bezet zijn.</p>
               </div>
             </div>
           </div>

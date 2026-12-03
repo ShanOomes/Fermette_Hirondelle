@@ -1,9 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://vakantiehuishirondelle.nl/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://vakantiehuishirondelle.nl/images/web_front_image.webp</image:loc>
+      <image:caption>Voorkant van Vakantiehuis Hirondelle in Bouillancourt, Picardie</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://vakantiehuishirondelle.nl/images/web_Living_room.webp</image:loc>
+      <image:caption>Woonkamer met open haard</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://vakantiehuishirondelle.nl/images/web_Kitchen.webp</image:loc>
+      <image:caption>Volledig ingerichte keuken</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://vakantiehuishirondelle.nl/images/web_Back_yard_1.webp</image:loc>
+      <image:caption>Omheinde achtertuin met terras</image:caption>
+    </image:image>
   </url>
 </urlset>
