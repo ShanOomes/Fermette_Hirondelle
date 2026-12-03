@@ -1621,24 +1621,27 @@
 
       const lat = 50.0517, lng = 1.7083;
 
-      const map = L.map('map', { scrollWheelZoom: false }).setView([lat, lng], 13);
+      const map = L.map('map', { scrollWheelZoom: false, zoomControl: true })
+        .setView([lat, lng], 12);
 
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
         maxZoom: 19,
       }).addTo(map);
 
-      const icon = L.divIcon({
-        className: '',
-        html: '<div style="width:14px;height:14px;background:#A87567;border:2px solid #fff;border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,.3)"></div>',
-        iconSize: [14, 14],
-        iconAnchor: [7, 7],
-      });
+      // Approximate-area circle instead of an exact pin (privacy + nicer visual)
+      const area = L.circle([lat, lng], {
+        radius: 1200,
+        color: '#A87567',
+        weight: 2,
+        opacity: 0.6,
+        fillColor: '#A87567',
+        fillOpacity: 0.12,
+        interactive: true,
+      }).addTo(map);
 
-      L.marker([lat, lng], { icon })
-        .addTo(map)
-        .bindPopup('<strong>Vakantiehuis Hirondelle</strong><br>Bouillancourt, Picardie')
-        .openPopup();
+      area.bindPopup('<strong>Vakantiehuis Hirondelle</strong><br>Bouillancourt-Moyenneville, Picardie');
+      map.fitBounds(area.getBounds().pad(0.4));
     });
   </script>
 
