@@ -1,0 +1,47 @@
+# Repo policy — Fermette Hirondelle
+
+## Deploy flow
+
+GitHub Pages serves this site from the **`live`** branch (not `main`).
+After every content or code change, publish by:
+
+1. Commit changes on `main`.
+2. Push `main` to origin.
+3. Fast-forward `live` to `main` and push `live`.
+
+```powershell
+git add <files>
+git commit -m "<message>"
+git push origin main
+git checkout live
+git merge --ff-only main
+git push origin live
+git checkout main
+```
+
+The site is live within ~1–2 minutes at https://vakantiehuishirondelle.nl/.
+
+Never push directly to `live` with changes that are not on `main` — the
+monthly Natuurhuisje review sync (`.github/workflows/sync-reviews.yml`)
+commits `reviews.json` straight to `live`, so always fetch and
+fast-forward before deploying, and expect `live` to occasionally be one
+commit ahead of `main` on `reviews.json`.
+
+## Branches
+
+- `main` — working branch, all edits land here first.
+- `live` — deployed branch. GitHub Pages builds from this.
+- `backup_original` / `backup-original` — archived pre-redesign state. Do not modify.
+
+## Build
+
+- Tailwind is precompiled: `npm run build:css` writes to `css/tailwind.css`.
+- There is no bundler or framework — plain HTML + Tailwind + a little vanilla JS.
+- `sitemap.xml` is hand-edited. Bump `<lastmod>` when content changes.
+
+## Content sources of truth
+
+- Visitor-facing prices live in the "Prijzen & Beschikbaarheid" section of `index.html`.
+- The same prices are mirrored in the `VacationRental` JSON-LD `offers` block at the top of `index.html`. Keep both in sync.
+- Check-in / check-out times live in three places and must match: visible FAQ, FAQ JSON-LD, and VacationRental JSON-LD (`checkinTime` / `checkoutTime`).
+- Reviews auto-sync monthly from Natuurhuisje into `reviews.json` on the `live` branch.
