@@ -23,4 +23,40 @@
       <image:caption>Omheinde achtertuin met terras</image:caption>
     </image:image>
   </url>
+  <url>
+    <loc>https://vakantiehuishirondelle.nl/regio/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vakantiehuishirondelle.nl/regio/baie-de-somme-en-kust/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vakantiehuishirondelle.nl/regio/fietsen-en-wandelen/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vakantiehuishirondelle.nl/regio/steden-en-cultuur/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vakantiehuishirondelle.nl/regio/eten-en-praktisch/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vakantiehuishirondelle.nl/regio/eb-en-vloed/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>
