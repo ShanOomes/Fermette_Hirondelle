@@ -25,6 +25,7 @@ from datetime import date
 
 SITE = "https://vakantiehuishirondelle.nl"
 TODAY = date.today().isoformat()
+ASSET_VERSION = "20261221"  # verhoog na elke wijziging in css/tailwind.css of js/getij.js
 
 # --------------------------------------------------------------------------
 # Inhoud
@@ -619,7 +620,7 @@ def page(*, depth, slug_path, title, h1, overline, description, image, image_alt
   <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous"></noscript>
 
-  <link rel="stylesheet" href="{root}css/tailwind.css">
+  <link rel="stylesheet" href="{root}css/tailwind.css?v={ASSET_VERSION}">
 
   <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=2)}
@@ -734,7 +735,7 @@ def page(*, depth, slug_path, title, h1, overline, description, image, image_alt
     </div>
   </div>
 
-  <script src="{root}js/getij.js" data-root="{root}" defer></script>
+  <script src="{root}js/getij.js?v={ASSET_VERSION}" data-root="{root}" defer></script>
   <script>
     document.getElementById('current-year').textContent = new Date().getFullYear();
     (function () {{

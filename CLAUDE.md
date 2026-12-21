@@ -38,6 +38,8 @@ commit ahead of `main` on `reviews.json`.
 - Tailwind is precompiled: `npm run build:css` writes to `css/tailwind.css`.
 - There is no bundler or framework — plain HTML + Tailwind + a little vanilla JS.
 - `sitemap.xml` is hand-edited. Bump `<lastmod>` when content changes.
+- Cache-busting: `css/tailwind.css` and `js/getij.js` are linked with `?v=YYYYMMDD`. After changing either, bump the version in `index.html`, `404.html` and `ASSET_VERSION` in `scripts/build-regio.py` (then rerun it), otherwise browsers keep the old file.
+- Region pages (`regio/**`) are generated: edit `scripts/build-regio.py`, then run `python3 scripts/build-regio.py` and `npm run build:css`.
 
 ## Content sources of truth
 
