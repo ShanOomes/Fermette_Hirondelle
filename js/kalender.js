@@ -153,7 +153,11 @@
     const [y, m] = state.month.split('-').map(Number);
     const first = `${state.month}-01`;
     const last = toIso(new Date(Date.UTC(y, m, 0, 12)));
-    $('.kal-month').textContent = fmt(first, { month: 'long', year: 'numeric' });
+    $('.kal-month').value = state.month;
+    $('[data-kal-next]').disabled = state.month >= lastMonth;
+    fromInput.value = state.from || '';
+    toInput.value = state.to || '';
+    toInput.min = state.from ? add(state.from, 1) : today;
     $('[data-kal-prev]').disabled = state.month <= today.slice(0, 7);
     const items = collect(first, last);
     const cells = [];
@@ -194,7 +198,7 @@
         b = toIso(new Date(Date.UTC(y, m + 1, 0, 12)));
         title = 'Binnenkort';
       }
-      hint = 'Tik op je aankomstdag en daarna op je vertrekdag om te zien wat er tijdens je verblijf speelt.';
+      hint = 'Vul je data in, of tik in de kalender op je aankomst- en vertrekdag.';
     } else if (!state.to) {
       title = long(a);
       hint = 'Tik op een latere dag om je hele verblijf te zien.';
@@ -239,10 +243,60 @@
     }));
   }
 
+  // Keuzemenu met alle maanden t/m december over twee jaar, per jaar gegroepeerd.
+  const lastMonth = `${+today.slice(0, 4) + 2}-12`;
+  const fromInput = $('[data-kal-from]'), toInput = $('[data-kal-to]');
+  for (let y = +today.slice(0, 4); y <= +lastMonth.slice(0, 4); y++) {
+    const group = el('optgroup');
+    group.label = y;
+    for (let m = 1; m <= 12; m++) {
+      const key = `${y}-${String(m).padStart(2, '0')}`;
+      if (key < today.slice(0, 7)) continue;
+      const name = fmt(`${key}-01`, { month: 'long', year: 'numeric' });
+      const o = el('option', '', name[0].toUpperCase() + name.slice(1));
+      o.value = key;
+      group.append(o);
+    }
+    $('.kal-month').append(group);
+  }
+  fromInput.min = today;
+  fromInput.max = toInput.max = `${lastMonth}-31`;
+
+  function show(month) {
+    if (month < today.slice(0, 7) || month > lastMonth) return;
+    state.month = month;
+    loadTides(+month.slice(0, 4)).then(render);
+  }
+  $('.kal-month').addEventListener('change', e => show(e.target.value));
+
+  const valid = i => (i.value && i.value >= today && i.value <= i.max ? i.value : null);
+  fromInput.addEventListener('change', () => {
+    if (fromInput.value && !valid(fromInput)) return; // jaartal nog niet af getypt
+    state.from = valid(fromInput);
+    if (!state.from || (state.to && state.to <= state.from)) state.to = null;
+    show((state.from || state.month).slice(0, 7));
+  });
+  toInput.addEventListener('change', () => {
+    if (toInput.value && !valid(toInput)) return;
+    const d = valid(toInput);
+    if (d && !state.from) { state.from = d; state.to = null; } // alleen vertrek ingevuld: toon die dag
+    else state.to = d && d > state.from ? d : null;
+    show((state.from || state.month).slice(0, 7));
+  });
+
+  // Vegen over de dagen: links = volgende maand, rechts = vorige.
+  let touch = null;
+  $('.kal-grid').addEventListener('touchstart', e => { touch = e.touches.length === 1 ? e.touches[0] : null; }, { passive: true });
+  $('.kal-grid').addEventListener('touchend', e => {
+    if (!touch) return;
+    const dx = e.changedTouches[0].clientX - touch.clientX, dy = e.changedTouches[0].clientY - touch.clientY;
+    touch = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > 2 * Math.abs(dy)) go(dx < 0 ? 1 : -1);
+  }, { passive: true });
+
   function go(n) {
     const [y, m] = state.month.split('-').map(Number);
-    state.month = toIso(new Date(Date.UTC(y, m - 1 + n, 1, 12))).slice(0, 7);
-    loadTides(+state.month.slice(0, 4)).then(render);
+    show(toIso(new Date(Date.UTC(y, m - 1 + n, 1, 12))).slice(0, 7));
   }
 
   $('[data-kal-prev]').addEventListener('click', () => go(-1));
