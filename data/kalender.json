@@ -19,6 +19,8 @@
     {"naam": "Voorjaarsvakantie", "zone": "A", "van": "2028-04-22", "tot": "2028-05-08"}
   ],
   "evenementen": [
+    {"naam": "Kerstmarkt van Amiens", "plaats": "Amiens", "van": "2026-11-20", "tot": "2026-12-30", "tekst": "Grote kerstmarkt in het centrum. Op 30 december sluit hij om 17:00.", "url": "https://www.amiens.fr/Liens-utiles/Marche-de-Noel"},
+    {"naam": "Winteruitverkoop (soldes d'hiver)", "plaats": "", "van": "2027-01-06", "tot": "2027-02-09", "tekst": "De officiële uitverkoop in heel Frankrijk, met de grootste kortingen in de laatste weken.", "url": "https://entreprendre.service-public.gouv.fr/actualites/A17952"},
     {"naam": "Festival de l'Oiseau et de la Nature", "plaats": "Baie de Somme", "van": "2027-04-17", "tot": "2027-04-25", "tekst": "Vogel- en natuurfestival met excursies, films en fototentoonstellingen. Reserveer excursies op tijd.", "url": "https://festival-oiseau-nature.com/"},
     {"naam": "Internationaal vliegerfestival", "plaats": "Berck-sur-Mer", "van": "2027-04-17", "tot": "2027-04-25", "tekst": "Negen dagen reuzenvliegers op het strand, met in 2027 de 40e editie.", "url": "https://www.berck-tourisme.com/en/decouvrir/les-rencontres-internationales-de-cerfs-volants-2027"},
     {"naam": "Grande Réderie d'Amiens", "plaats": "Amiens", "van": "2027-10-03", "tot": "2027-10-03", "voorlopig": true, "tekst": "Een van de grootste rommelmarkten van Noord-Frankrijk, in het centrum.", "url": "https://www.fleamapket.com/event/rederie-damiens-3/2027-10-03/"}

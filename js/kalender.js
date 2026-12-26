@@ -50,6 +50,27 @@
     ].map(([datum, naam, tekst, gewoon]) => ({ datum, naam, tekst, gewoon }));
   }
 
+  // Geen vrije dagen, wel dagen waar je iets van merkt.
+  function specialDays(y) {
+    const e = easter(y);
+    const onOrAfter = (iso, wd) => add(iso, (wd - weekday(iso) + 7) % 7);
+    let mothers = onOrAfter(`${y}-05-25`, 0); // laatste zondag van mei...
+    if (mothers === add(e, 49)) mothers = add(mothers, 7);       // ...of een week later als dat Pinksteren is
+    const heritage = onOrAfter(`${y}-09-15`, 6);                 // derde weekend van september
+    return [
+      [`${y}-01-06`, 'Driekoningen (Épiphanie)', 'De hele maand januari ligt er bij de bakker galette des rois: amandeltaart met een verstopt poppetje. Wie het vindt, is koning.'],
+      [`${y}-02-02`, 'Lichtmis (Chandeleur)', 'In Frankrijk de dag om crêpes te bakken.'],
+      [add(e, -47), 'Mardi Gras', 'Carnaval: optochten in sommige plaatsen, en beignets bij de bakker.'],
+      [`${y}-04-01`, 'Poisson d’avril', 'De Franse 1 april: kinderen plakken stiekem een papieren vis op je rug.'],
+      [mothers, 'Moederdag (Fête des Mères)', 'Later dan in Nederland. Reserveer op tijd als je uit eten wilt.'],
+      [`${y}-06-21`, 'Fête de la Musique', 'Op de langste avond is er in heel Frankrijk gratis livemuziek op straat en in cafés.'],
+      [`${y}-07-13`, 'Vooravond van 14 juillet', 'In veel plaatsen zijn het bal en het vuurwerk al vanavond. Vraag het na bij het toeristenbureau.'],
+      [heritage, 'Open Monumentendagen (Journées du Patrimoine)', 'Kastelen, kerken en gebouwen die anders dicht zijn, gaan open. Vaak gratis.', add(heritage, 1)],
+      [`${y}-12-24`, 'Kerstavond (Réveillon de Noël)', 'De Fransen vieren kerst vooral vanavond, met een lang diner. Winkels en veel restaurants sluiten eerder.'],
+      [`${y}-12-31`, 'Oudejaarsavond (Saint-Sylvestre)', 'Ook vanavond draait het om een lang diner: reserveer ruim op tijd. Winkels sluiten eerder en op 1 januari is bijna alles dicht, dus haal vandaag je boodschappen in huis.'],
+    ].map(([van, naam, tekst, tot]) => ({ van, tot: tot || van, naam, tekst }));
+  }
+
   const state = { month: today.slice(0, 7), from: null, to: null };
   let data = { schoolvakanties: [], evenementen: [] }, fairs = [], tides = [];
   const years = new Set();
@@ -74,8 +95,12 @@
       holidays(y).filter(h => h.datum >= a && h.datum <= b)
         .forEach(h => list.push({ type: h.gewoon ? 'tip' : 'feest', van: h.datum, tot: h.datum, titel: h.naam, tekst: h.tekst }));
     }
+    for (let y = +a.slice(0, 4); y <= +b.slice(0, 4); y++) {
+      specialDays(y).filter(s => overlaps(s, a, b))
+        .forEach(s => list.push({ type: 'dag', van: s.van, tot: s.tot, titel: s.naam, tekst: s.tekst }));
+    }
     data.evenementen.filter(e => overlaps(e, a, b)).forEach(e => list.push({
-      type: 'event', van: e.van, tot: e.tot, titel: `${e.naam}, ${e.plaats}`, url: e.url,
+      type: 'event', van: e.van, tot: e.tot, titel: e.plaats && !e.naam.includes(e.plaats) ? `${e.naam}, ${e.plaats}` : e.naam, url: e.url,
       tekst: e.tekst + (e.voorlopig ? ' Deze datum is nog niet bevestigd.' : ''),
     }));
     fairs.filter(f => f.datum >= a && f.datum <= b).forEach(f => list.push({
@@ -104,7 +129,7 @@
     return n;
   }
 
-  const LABEL = { feest: 'Feestdag', event: 'Evenement', brocante: 'Brocante', school: 'Schoolvakantie', tij: 'Getij', tip: 'Goed om te weten', dicht: 'Openingstijden' };
+  const LABEL = { feest: 'Feestdag', dag: 'Bijzondere dag', event: 'Evenement', brocante: 'Brocante', school: 'Schoolvakantie', tij: 'Getij', tip: 'Goed om te weten', dicht: 'Openingstijden' };
   function item(x) {
     const li = el('li', 'kal-item');
     li.append(el('span', `kal-tag kal-${x.type}`, LABEL[x.type]));
@@ -147,7 +172,8 @@
       b.dataset.day = d;
       b.disabled = d < today;
       b.append(el('span', 'kal-num', +d.slice(8)));
-      const types = [...new Set(on.map(x => x.type))];
+      // Lange evenementen (kerstmarkt, uitverkoop) krijgen geen stip op elke dag; ze staan wel in de lijst.
+      const types = [...new Set(on.filter(x => x.type !== 'event' || add(x.van, 10) >= x.tot).map(x => x.type))];
       if (types.includes('feest')) b.classList.add('is-feest');
       if (types.includes('school')) b.classList.add('is-school');
       if (d === today) b.classList.add('is-today');
@@ -156,7 +182,7 @@
       if (chosen) b.classList.add(d === state.from || d === end ? 'is-end' : 'is-in');
       b.setAttribute('aria-pressed', chosen ? 'true' : 'false');
       const dots = el('span', 'kal-dots');
-      ['event', 'brocante', 'tij'].filter(t => types.includes(t)).forEach(t => dots.append(el('i', `kal-dot kal-${t}`)));
+      ['dag', 'event', 'brocante', 'tij'].filter(t => types.includes(t)).forEach(t => dots.append(el('i', `kal-dot kal-${t}`)));
       b.append(dots);
       b.setAttribute('aria-label', [long(d), ...on.map(x => x.titel)].join(', '));
       cells.push(b);
@@ -171,6 +197,10 @@
       a = `${state.month}-01`; if (a < today) a = today;
       b = toIso(new Date(Date.UTC(y, m, 0, 12)));
       title = `In ${fmt(a, { month: 'long' })}`;
+      if (state.month === today.slice(0, 7)) { // vanaf vandaag ook de volgende maand, zodat Nieuwjaar in december al zichtbaar is
+        b = toIso(new Date(Date.UTC(y, m + 1, 0, 12)));
+        title = 'Binnenkort';
+      }
       hint = 'Tik op je aankomstdag en daarna op je vertrekdag om te zien wat er tijdens je verblijf speelt.';
     } else if (!state.to) {
       title = long(a);
@@ -196,6 +226,26 @@
 
   function render() { renderGrid(); renderList(); }
 
+  // Overzicht van alle feestdagen en bijzondere dagen in de komende twaalf maanden.
+  function renderOverview() {
+    const list = document.getElementById('kal-overzicht');
+    if (!list) return;
+    const days = collect(today, add(today, 365)).filter(x => x.type === 'feest' || x.type === 'dag');
+    list.replaceChildren(...days.map(x => {
+      const li = el('li'), b = el('button');
+      b.type = 'button';
+      b.append(el('span', 'kal-o-date', fmt(x.van, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })));
+      b.append(el('span', 'kal-o-name', x.titel));
+      if (x.type === 'feest') b.append(el('span', 'kal-tag kal-feest', 'Feestdag'));
+      b.addEventListener('click', () => {
+        state.month = x.van.slice(0, 7); state.from = x.van; state.to = null;
+        loadTides(+x.van.slice(0, 4)).then(() => { render(); box.scrollIntoView({ block: 'start' }); });
+      });
+      li.append(b);
+      return li;
+    }));
+  }
+
   function go(n) {
     const [y, m] = state.month.split('-').map(Number);
     state.month = toIso(new Date(Date.UTC(y, m - 1 + n, 1, 12))).slice(0, 7);
@@ -220,6 +270,7 @@
     if (k) data = k;
     if (br) fairs = br.brocantes;
     render();
+    renderOverview();
     box.hidden = false;
   });
 })();

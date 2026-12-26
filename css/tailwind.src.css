@@ -115,6 +115,7 @@
   .kal-day.is-end { @apply bg-ink text-cream; }
   .kal-dots { @apply absolute bottom-1.5 flex gap-1; }
   .kal-dot { @apply inline-block w-1.5 h-1.5 rounded-full; }
+  .kal-dot.kal-dag { background-color: #C9A24B; }
   .kal-dot.kal-event { @apply bg-clay-700; }
   .kal-dot.kal-brocante { @apply bg-sage; }
   .kal-dot.kal-tij { background-color: #5E8A9B; }
@@ -131,6 +132,7 @@
   .kal-item { @apply grid gap-1 sm:grid-cols-[8.5rem_minmax(0,1fr)] sm:gap-4 border-t border-border py-3.5 first:border-t-0; }
   .kal-tag { @apply justify-self-start self-start rounded-full px-2.5 py-0.5 text-xs font-medium text-ink bg-cream; }
   .kal-tag.kal-feest { @apply bg-clay-300; }
+  .kal-tag.kal-dag { background-color: #F3E7C6; }
   .kal-tag.kal-event { @apply bg-clay-100; }
   .kal-tag.kal-brocante { background-color: #E1E7DC; }
   .kal-tag.kal-tij { background-color: #DCE8EC; }
@@ -138,6 +140,12 @@
   .kal-title { @apply text-base font-medium text-ink; }
   .kal-text { @apply text-sm text-muted; }
   .kal-empty { @apply text-sm text-muted py-2; }
+  .prose-regio .kal-overview { @apply list-none p-0 my-6 space-y-0 bg-white border border-border rounded-xl px-5 py-1; line-height: 1.5; }
+  .kal-overview li + li { @apply border-t border-border; }
+  .kal-overview button { @apply w-full grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[9.5rem_minmax(0,1fr)_auto] items-baseline gap-x-3 py-3 text-left hover:text-clay-700; }
+  .kal-o-date { @apply col-span-2 sm:col-span-1 text-sm text-muted first-letter:uppercase; }
+  .kal-o-name { @apply text-base font-medium; }
+  #kalender { scroll-margin-top: 6rem; }
   .kal-table { @apply my-6 bg-white border border-border rounded-xl px-5 py-2 text-base; line-height: 1.55; }
   .kal-table table { @apply w-full text-left border-collapse; }
   .kal-table thead { @apply sr-only; }

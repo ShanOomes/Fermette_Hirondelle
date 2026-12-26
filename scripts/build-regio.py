@@ -25,7 +25,7 @@ from datetime import date
 
 SITE = "https://vakantiehuishirondelle.nl"
 TODAY = date.today().isoformat()
-ASSET_VERSION = "20261227"  # verhoog na elke wijziging in css/tailwind.css of js/getij.js
+ASSET_VERSION = "20261228"  # verhoog na elke wijziging in css/tailwind.css of js/getij.js
 
 # --------------------------------------------------------------------------
 # Inhoud
@@ -462,7 +462,7 @@ KALENDER_BODY = r"""
   </div>
   <div class="kal-week" aria-hidden="true"><span>ma</span><span>di</span><span>wo</span><span>do</span><span>vr</span><span>za</span><span>zo</span></div>
   <div class="kal-grid"></div>
-  <p class="kal-legend"><span><i class="kal-key is-feest"></i>Feestdag</span><span><i class="kal-key is-school"></i>Schoolvakantie</span><span><i class="kal-dot kal-event"></i>Evenement</span><span><i class="kal-dot kal-brocante"></i>Brocante</span><span><i class="kal-dot kal-tij"></i>Extra hoog water</span></p>
+  <p class="kal-legend"><span><i class="kal-key is-feest"></i>Feestdag</span><span><i class="kal-key is-school"></i>Schoolvakantie</span><span><i class="kal-dot kal-dag"></i>Bijzondere dag</span><span><i class="kal-dot kal-event"></i>Evenement</span><span><i class="kal-dot kal-brocante"></i>Brocante</span><span><i class="kal-dot kal-tij"></i>Extra hoog water</span></p>
   <div class="kal-result" aria-live="polite">
     <div class="kal-result-head"><p class="kal-heading"></p><button type="button" data-kal-reset hidden>Wis keuze</button></div>
     <p class="kal-hint"></p>
@@ -471,7 +471,11 @@ KALENDER_BODY = r"""
   </div>
 </div>
 <noscript><p class="note">Zet JavaScript aan om de kalender te zien. De openingstijden hieronder gelden altijd.</p></noscript>
-<script src="../../js/kalender.js?v=20261226" data-root="../../" defer></script>
+<script src="../../js/kalender.js?v=20261227" data-root="../../" defer></script>
+
+<h2>De grote dagen op een rij</h2>
+<p>Van Nieuwjaar en <em>14 juillet</em> tot Kerst: dit zijn de Franse feestdagen en bijzondere dagen van de komende twaalf maanden. Tik op een dag om te zien wat er open is en wat je kunt verwachten.</p>
+<ul id="kal-overzicht" class="kal-overview"></ul>
 
 <h2>Wanneer is wat dicht?</h2>
 <p>Franse openingstijden zijn anders dan in Nederland. Dit is het vaste ritme van de week:</p>
