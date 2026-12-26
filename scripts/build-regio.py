@@ -25,7 +25,7 @@ from datetime import date
 
 SITE = "https://vakantiehuishirondelle.nl"
 TODAY = date.today().isoformat()
-ASSET_VERSION = "20261226"  # verhoog na elke wijziging in css/tailwind.css of js/getij.js
+ASSET_VERSION = "20261227"  # verhoog na elke wijziging in css/tailwind.css of js/getij.js
 
 # --------------------------------------------------------------------------
 # Inhoud
@@ -450,6 +450,71 @@ TIDE = {
     "body": TIDE_BODY,
 }
 ARTICLES.insert(0, TIDE)
+
+KALENDER_BODY = r"""
+<p class="lead">Wat is er te doen als je hier bent, en waar moet je rekening mee houden? Kies een dag of je hele verblijf en zie in één oogopslag feestdagen, schoolvakanties, evenementen, brocantes en het tij.</p>
+
+<div id="kalender" class="kal" hidden>
+  <div class="kal-head">
+    <button type="button" data-kal-prev aria-label="Vorige maand">‹</button>
+    <p class="kal-month" aria-live="polite"></p>
+    <button type="button" data-kal-next aria-label="Volgende maand">›</button>
+  </div>
+  <div class="kal-week" aria-hidden="true"><span>ma</span><span>di</span><span>wo</span><span>do</span><span>vr</span><span>za</span><span>zo</span></div>
+  <div class="kal-grid"></div>
+  <p class="kal-legend"><span><i class="kal-key is-feest"></i>Feestdag</span><span><i class="kal-key is-school"></i>Schoolvakantie</span><span><i class="kal-dot kal-event"></i>Evenement</span><span><i class="kal-dot kal-brocante"></i>Brocante</span><span><i class="kal-dot kal-tij"></i>Extra hoog water</span></p>
+  <div class="kal-result" aria-live="polite">
+    <div class="kal-result-head"><p class="kal-heading"></p><button type="button" data-kal-reset hidden>Wis keuze</button></div>
+    <p class="kal-hint"></p>
+    <p class="kal-water" hidden></p>
+    <ul class="kal-list"></ul>
+  </div>
+</div>
+<noscript><p class="note">Zet JavaScript aan om de kalender te zien. De openingstijden hieronder gelden altijd.</p></noscript>
+<script src="../../js/kalender.js?v=20261226" data-root="../../" defer></script>
+
+<h2>Wanneer is wat dicht?</h2>
+<p>Franse openingstijden zijn anders dan in Nederland. Dit is het vaste ritme van de week:</p>
+<div class="kal-table"><table>
+  <thead><tr><th scope="col">Wanneer</th><th scope="col">Wat kun je verwachten</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Tussen de middag</th><td>Kleinere winkels, postkantoren en gemeentehuizen sluiten vaak van ongeveer 12:00 tot 14:00. Dat is precies de tijd waarop je kunt lunchen.</td></tr>
+    <tr><th scope="row">Na 14:00</th><td>Restaurantkeukens zijn meestal dicht tot een uur of zeven. Een bakker of <em>brasserie</em> is dan je redding.</td></tr>
+    <tr><th scope="row">Zondag</th><td>Supermarkten zijn meestal alleen ’s ochtends open, tot uiterlijk rond 13:00. De meeste andere winkels zijn dicht.</td></tr>
+    <tr><th scope="row">Maandag</th><td>Veel kleine winkels, bakkers en restaurants hebben hun vrije dag. Supermarkten zijn open.</td></tr>
+    <tr><th scope="row">1 mei</th><td>De enige dag waarop bijna alles dicht is, ook supermarkten. Doe je boodschappen de dag ervoor.</td></tr>
+    <tr><th scope="row">Andere feestdagen</th><td>Supermarkten zijn soms alleen ’s ochtends open, veel andere winkels zijn dicht.</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Handig als alles dicht is</h2>
+<ul>
+  <li><strong>Tanken</strong>: bij veel supermarkten kun je dag en nacht met je pinpas tanken.</li>
+  <li><strong>Apotheek</strong>: op zondag en ’s nachts is er altijd een dienstdoende apotheek (<em>pharmacie de garde</em>). Bel 3237 of kijk op de deur van een apotheek.</li>
+  <li><strong>Noodgevallen</strong>: bel 112.</li>
+  <li><strong>Aankomst op zondag of een feestdag?</strong> Neem eten voor de eerste avond en het ontbijt mee.</li>
+</ul>
+
+<h2>Schoolvakanties in Frankrijk</h2>
+<p>Frankrijk heeft drie vakantiezones. In de winter en het voorjaar hebben die om de beurt vrij. De Somme hoort bij <strong>zone B</strong>, Parijs bij <strong>zone C</strong>. Als een van die twee vrij is, is het aan de kust merkbaar drukker. In juli en augustus en rond Allerheiligen heeft heel Frankrijk tegelijk vakantie.</p>
+
+<p class="note">Openingstijden verschillen per winkel en evenementen kunnen verschuiven. Controleer ze voor vertrek. Bronnen: <a href="https://www.education.gouv.fr/calendrier-scolaire-100148" target="_blank" rel="noopener">Franse ministerie van Onderwijs</a>, <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2405" target="_blank" rel="noopener">Service-Public</a>, <a href="https://brocabrac.fr/80/" target="_blank" rel="noopener">Brocabrac</a> en de organisatoren. Meer over het tij lees je bij <a href="../eb-en-vloed/">Eb en vloed in de baai</a>.</p>
+"""
+
+KALENDER = {
+    "slug": "kalender",
+    "card_title": "Kalender: feestdagen en evenementen",
+    "card_text": "Kies je data en zie wat er speelt: Franse feestdagen, schoolvakanties, evenementen, brocantes en wanneer winkels dicht zijn.",
+    "title": "Feestdagen en evenementen Baie de Somme | Hirondelle",
+    "h1": "Feestdagen, evenementen en openingstijden in de Baie de Somme",
+    "overline": "Regiogids · Kalender",
+    "description": "Franse feestdagen, schoolvakanties, evenementen en brocantes rond de Baie de Somme. En: wanneer zijn winkels in Frankrijk dicht?",
+    "image": "images/regio-kalender.svg",
+    "image_alt": "Illustratie van een kalender boven de Baie de Somme",
+    "body": KALENDER_BODY,
+}
+ARTICLES.insert(1, KALENDER)
+
 
 LINKS = [
     ("Toeristenbureau Baie de Somme", "https://www.tourisme-baiedesomme.fr/", "Activiteiten, restaurants, gidsen en kantoren in Saint-Valery, Cayeux en Abbeville."),

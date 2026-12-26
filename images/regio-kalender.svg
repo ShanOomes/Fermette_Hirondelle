@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720">
+  <title>Kalender voor de Baie de Somme</title>
+  <rect width="1200" height="720" fill="#E9DFCF"/>
+  <circle cx="985" cy="150" r="70" fill="#F4E7C8"/>
+  <path d="M0 470 C200 440 380 500 600 470 C820 440 1000 500 1200 470 V720 H0 Z" fill="#CFD6BF"/>
+  <path d="M0 560 C150 540 300 580 450 560 C600 540 750 580 900 560 C1050 540 1150 570 1200 560 V720 H0 Z" fill="#7FA7B5"/>
+  <path d="M0 640 C150 620 300 660 450 640 C600 620 750 660 900 640 C1050 620 1150 650 1200 640 V720 H0 Z" fill="#5E8A9B"/>
+  <g transform="rotate(-3 600 340)">
+    <rect x="370" y="130" width="460" height="400" rx="22" fill="#FFFFFF"/>
+    <path d="M370 212 V152 a22 22 0 0 1 22 -22 H808 a22 22 0 0 1 22 22 V212 Z" fill="#A87567"/>
+    <g fill="#2B2420"><rect x="466" y="104" width="14" height="56" rx="7"/><rect x="720" y="104" width="14" height="56" rx="7"/></g>
+    <g fill="#F0E2DE">
+      <rect x="406" y="244" width="66" height="56" rx="8"/><rect x="486" y="244" width="66" height="56" rx="8"/><rect x="566" y="244" width="66" height="56" rx="8"/><rect x="646" y="244" width="66" height="56" rx="8"/><rect x="726" y="244" width="66" height="56" rx="8"/>
+      <rect x="406" y="326" width="66" height="56" rx="8"/><rect x="566" y="326" width="66" height="56" rx="8"/><rect x="726" y="326" width="66" height="56" rx="8"/>
+      <rect x="406" y="408" width="66" height="56" rx="8"/><rect x="486" y="408" width="66" height="56" rx="8"/><rect x="646" y="408" width="66" height="56" rx="8"/><rect x="726" y="408" width="66" height="56" rx="8"/>
+    </g>
+    <rect x="486" y="326" width="66" height="56" rx="8" fill="#7FA7B5"/><rect x="646" y="326" width="66" height="56" rx="8" fill="#B98C82"/><rect x="566" y="408" width="66" height="56" rx="8" fill="#7A8B6F"/>
+  </g>
+  <g fill="none" stroke="#2B2420" stroke-width="4" stroke-linecap="round"><path d="M150 170 q14 -14 28 0 q14 -14 28 0"/><path d="M240 130 q11 -11 22 0 q11 -11 22 0"/><path d="M940 330 q14 -14 28 0 q14 -14 28 0"/></g>
+</svg>

@@ -48,3 +48,4 @@ commit ahead of `main` on `reviews.json`.
 - Check-in / check-out times live in three places and must match: visible FAQ, FAQ JSON-LD, and VacationRental JSON-LD (`checkinTime` / `checkoutTime`).
 - Reviews auto-sync monthly from Natuurhuisje into `reviews.json` on the `live` branch.
 - Brocante agenda (`regio/eten-en-praktisch`): `data/brocantes.json` is filled from Brocabrac by `scripts/fetch-brocantes.mjs`. `.github/workflows/sync-brocantes.yml` refreshes it monthly, straight on `live`, like the reviews. Past dates are hidden by `js/brocantes.js`.
+- Kalender (`regio/kalender`): `js/kalender.js` calculates the French public holidays itself. School holidays and yearly events are hand-kept in `data/kalender.json`: check them once or twice a year. Brocantes and tides come from `data/brocantes.json` and `data/getij-*.json`.

@@ -1,0 +1,26 @@
+{
+  "gecontroleerd": "2026-12-26",
+  "schoolvakanties": [
+    {"naam": "Kerstvakantie", "zone": "", "van": "2026-12-19", "tot": "2027-01-03"},
+    {"naam": "Wintervakantie", "zone": "C", "van": "2027-02-06", "tot": "2027-02-21"},
+    {"naam": "Wintervakantie", "zone": "A", "van": "2027-02-13", "tot": "2027-02-28"},
+    {"naam": "Wintervakantie", "zone": "B", "van": "2027-02-20", "tot": "2027-03-07"},
+    {"naam": "Voorjaarsvakantie", "zone": "C", "van": "2027-04-03", "tot": "2027-04-18"},
+    {"naam": "Voorjaarsvakantie", "zone": "A", "van": "2027-04-10", "tot": "2027-04-25"},
+    {"naam": "Voorjaarsvakantie", "zone": "B", "van": "2027-04-17", "tot": "2027-05-02"},
+    {"naam": "Zomervakantie", "zone": "", "van": "2027-07-03", "tot": "2027-09-01"},
+    {"naam": "Herfstvakantie", "zone": "", "van": "2027-10-23", "tot": "2027-11-07"},
+    {"naam": "Kerstvakantie", "zone": "", "van": "2027-12-18", "tot": "2028-01-02"},
+    {"naam": "Wintervakantie", "zone": "B", "van": "2028-02-05", "tot": "2028-02-20"},
+    {"naam": "Wintervakantie", "zone": "C", "van": "2028-02-12", "tot": "2028-02-27"},
+    {"naam": "Wintervakantie", "zone": "A", "van": "2028-02-19", "tot": "2028-03-05"},
+    {"naam": "Voorjaarsvakantie", "zone": "B", "van": "2028-04-08", "tot": "2028-04-23"},
+    {"naam": "Voorjaarsvakantie", "zone": "C", "van": "2028-04-15", "tot": "2028-05-01"},
+    {"naam": "Voorjaarsvakantie", "zone": "A", "van": "2028-04-22", "tot": "2028-05-08"}
+  ],
+  "evenementen": [
+    {"naam": "Festival de l'Oiseau et de la Nature", "plaats": "Baie de Somme", "van": "2027-04-17", "tot": "2027-04-25", "tekst": "Vogel- en natuurfestival met excursies, films en fototentoonstellingen. Reserveer excursies op tijd.", "url": "https://festival-oiseau-nature.com/"},
+    {"naam": "Internationaal vliegerfestival", "plaats": "Berck-sur-Mer", "van": "2027-04-17", "tot": "2027-04-25", "tekst": "Negen dagen reuzenvliegers op het strand, met in 2027 de 40e editie.", "url": "https://www.berck-tourisme.com/en/decouvrir/les-rencontres-internationales-de-cerfs-volants-2027"},
+    {"naam": "Grande Réderie d'Amiens", "plaats": "Amiens", "van": "2027-10-03", "tot": "2027-10-03", "voorlopig": true, "tekst": "Een van de grootste rommelmarkten van Noord-Frankrijk, in het centrum.", "url": "https://www.fleamapket.com/event/rederie-damiens-3/2027-10-03/"}
+  ]
+}

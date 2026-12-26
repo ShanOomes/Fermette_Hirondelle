@@ -98,5 +98,52 @@
   .br-place { @apply font-medium; }
   .br-sub { @apply block text-xs md:text-sm font-normal text-muted; }
   .prose-regio .br-note { @apply text-xs text-muted mt-4 mb-0; line-height: 1.6; }
+  /* Kalender (regio/kalender) */
+  .kal { @apply my-8 bg-white border border-border rounded-xl p-4 md:p-7; line-height: 1.5; }
+  .kal[hidden], .kal [hidden] { display: none; }
+  .kal-head { @apply flex items-center justify-between mb-4; }
+  .kal-head button { @apply w-11 h-11 rounded-full border border-border text-2xl leading-none text-ink hover:border-clay-500 disabled:opacity-30; }
+  .prose-regio .kal p { @apply mb-0; }
+  .kal-month { @apply font-serif text-2xl md:text-3xl text-ink first-letter:uppercase; }
+  .kal-week, .kal-grid { @apply grid grid-cols-7 gap-1; }
+  .kal-week span { @apply text-center text-xs font-semibold text-muted pb-1; }
+  .kal-day { @apply relative flex flex-col items-center justify-center rounded-lg h-12 md:h-14 text-sm md:text-base text-ink hover:ring-1 hover:ring-clay-500 disabled:opacity-35 disabled:hover:ring-0; }
+  .kal-day.is-school, .kal-key.is-school { background-color: #F4EFE6; }
+  .kal-day.is-feest, .kal-key.is-feest { @apply bg-clay-300 font-semibold; }
+  .kal-day.is-today .kal-num { @apply underline underline-offset-4; }
+  .kal-day.is-in { box-shadow: inset 0 0 0 2px #A87567; }
+  .kal-day.is-end { @apply bg-ink text-cream; }
+  .kal-dots { @apply absolute bottom-1.5 flex gap-1; }
+  .kal-dot { @apply inline-block w-1.5 h-1.5 rounded-full; }
+  .kal-dot.kal-event { @apply bg-clay-700; }
+  .kal-dot.kal-brocante { @apply bg-sage; }
+  .kal-dot.kal-tij { background-color: #5E8A9B; }
+  .kal-legend { @apply flex flex-wrap gap-x-4 gap-y-1 mt-4 text-xs text-muted; }
+  .kal-legend span { @apply inline-flex items-center gap-1.5; }
+  .kal-key { @apply inline-block w-3.5 h-3.5 rounded border border-border; }
+  .kal-result { @apply border-t border-border mt-5 pt-5; }
+  .kal-result-head { @apply flex items-baseline justify-between gap-4; }
+  .kal-result-head button { @apply shrink-0 text-sm text-clay-900 underline underline-offset-2 py-2; }
+  .kal-heading { @apply font-serif text-2xl text-ink first-letter:uppercase; }
+  .kal-hint { @apply text-sm text-muted; }
+  .kal-water { @apply text-sm text-ink mt-3; }
+  .prose-regio .kal-list { @apply list-none p-0 mt-3 mb-0 space-y-0; }
+  .kal-item { @apply grid gap-1 sm:grid-cols-[8.5rem_minmax(0,1fr)] sm:gap-4 border-t border-border py-3.5 first:border-t-0; }
+  .kal-tag { @apply justify-self-start self-start rounded-full px-2.5 py-0.5 text-xs font-medium text-ink bg-cream; }
+  .kal-tag.kal-feest { @apply bg-clay-300; }
+  .kal-tag.kal-event { @apply bg-clay-100; }
+  .kal-tag.kal-brocante { background-color: #E1E7DC; }
+  .kal-tag.kal-tij { background-color: #DCE8EC; }
+  .kal-when { @apply text-xs text-muted first-letter:uppercase; }
+  .kal-title { @apply text-base font-medium text-ink; }
+  .kal-text { @apply text-sm text-muted; }
+  .kal-empty { @apply text-sm text-muted py-2; }
+  .kal-table { @apply my-6 bg-white border border-border rounded-xl px-5 py-2 text-base; line-height: 1.55; }
+  .kal-table table { @apply w-full text-left border-collapse; }
+  .kal-table thead { @apply sr-only; }
+  .kal-table tr + tr { @apply border-t border-border; }
+  .kal-table th, .kal-table td { @apply block sm:table-cell align-top sm:py-3; }
+  .kal-table th { @apply font-medium pt-3 sm:w-44 sm:pr-4; }
+  .kal-table td { @apply text-muted pb-3; }
   .nav-link { @apply font-sans text-sm text-ink hover:text-clay-700 transition-colors duration-200; }
 }

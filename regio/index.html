@@ -28,7 +28,7 @@
   <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous"></noscript>
 
-  <link rel="stylesheet" href="../css/tailwind.css?v=20261226">
+  <link rel="stylesheet" href="../css/tailwind.css?v=20261227">
 
   <script type="application/ld+json">
 [
@@ -133,6 +133,14 @@
           </div>
         </a>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <a href="kalender/" class="group flex flex-col bg-white border border-border rounded-xl overflow-hidden hover:shadow-md transition-shadow">
+            <div class="overflow-hidden"><img src="../images/regio-kalender.svg" alt="Illustratie van een kalender boven de Baie de Somme" loading="lazy" width="528" height="320" class="w-full aspect-[5/3] object-cover transition-transform duration-300 group-hover:scale-105"></div>
+            <div class="p-6 flex flex-col flex-1">
+              <h2 class="font-serif text-2xl leading-snug mb-2 group-hover:text-clay-700">Kalender: feestdagen en evenementen</h2>
+              <p class="text-sm text-muted leading-relaxed flex-1">Kies je data en zie wat er speelt: Franse feestdagen, schoolvakanties, evenementen, brocantes en wanneer winkels dicht zijn.</p>
+              <span class="mt-5 text-sm font-medium text-ink inline-flex items-center gap-2">Lees meer <i class="fa-solid fa-arrow-right text-xs"></i></span>
+            </div>
+          </a>
           <a href="baie-de-somme-en-kust/" class="group flex flex-col bg-white border border-border rounded-xl overflow-hidden hover:shadow-md transition-shadow">
             <div class="overflow-hidden"><img src="../images/regio/baie.webp" alt="De Baie de Somme bij laagwater, met Le Crotoy op de achtergrond" loading="lazy" width="528" height="320" class="w-full aspect-[5/3] object-cover transition-transform duration-300 group-hover:scale-105"></div>
             <div class="p-6 flex flex-col flex-1">
@@ -254,7 +262,7 @@
     </div>
   </div>
 
-  <script src="../js/getij.js?v=20261226" data-root="../" defer></script>
+  <script src="../js/getij.js?v=20261227" data-root="../" defer></script>
   <script>
     document.getElementById('current-year').textContent = new Date().getFullYear();
     (function () {
