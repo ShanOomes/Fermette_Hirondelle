@@ -1,0 +1,44 @@
+name: Sync opzet (weer en getij)
+
+# Zet de verwachting van Météo-France op de losse branch `data-getij` (altijd één commit),
+# zodat `live` niet vier keer per dag opnieuw gepubliceerd wordt. js/getij.js leest hem daar.
+
+on:
+  schedule:
+    # De runs van 00, 06, 12 en 18 UTC staan er ongeveer vier uur later
+    - cron: '43 4,10,16,22 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-opzet
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch forecast
+        run: |
+          pip install --quiet eccodes==2.51.0
+          mkdir "$RUNNER_TEMP/out"
+          python scripts/fetch-opzet.py "$RUNNER_TEMP/out/opzet.json"
+
+      - name: Publish to data-getij
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --quiet --orphan data-getij
+          git rm -rfq --cached .
+          cp "$RUNNER_TEMP/out/opzet.json" opzet.json
+          git add -f opzet.json
+          git commit --quiet -m "chore(getij): verwachting Météo-France"
+          git push --force origin data-getij

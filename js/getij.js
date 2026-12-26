@@ -3,7 +3,8 @@
  *
  * Leest data/getij-<jaar>.json (hoog- en laagwatertijden, berekend met
  * scripts/build-getij.py uit REFMAR-metingen van de Shom, Licence Ouverte 2.0)
- * en vult:
+ * en de weersinvloed van Météo-France (branch data-getij, gevuld door
+ * scripts/fetch-opzet.py), en vult:
  *   [data-getij-badge]  — het kleine getij-icoon in de header
  *   #getij-nu           — het live getijdenblok op /regio/eb-en-vloed/
  *   #tide-range         — zet de illustratie-schuif op het huidige moment
@@ -14,6 +15,8 @@
   var me = document.currentScript;
   var ROOT = (me && me.getAttribute('data-root')) || '';
   var TZ = 'Europe/Paris';
+  var OPZET_URL = 'https://raw.githubusercontent.com/ShanOomes/Fermette_Hirondelle/data-getij/opzet.json';
+  var OPZET_MIN = 20; // cm: kleinere verschillen vallen weg in de onzekerheid
   var fmtTime = new Intl.DateTimeFormat('nl-NL', { timeZone: TZ, hour: '2-digit', minute: '2-digit' });
   var fmtDay = new Intl.DateTimeFormat('nl-NL', { timeZone: TZ, weekday: 'long', day: 'numeric', month: 'long' });
   var fmtKey = new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' });
@@ -23,6 +26,23 @@
       .then(function (r) { return r.ok ? r.json() : { ex: [] }; })
       .then(function (j) { return j.ex.map(function (e) { return { t: e[0] * 60000, hw: e[1] === 1, h: e[2] / 10 }; }); })
       .catch(function () { return []; });
+  }
+
+  // Verwachte opzet door wind en luchtdruk. Zonder (verse) verwachting: null, dan blijft alles zoals berekend.
+  function loadOpzet(now) {
+    return fetch(OPZET_URL)
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { return j && j.v === 1 && now - j.t0 * 60000 < 36e5 * 30 ? j : null; })
+      .catch(function () { return null; });
+  }
+
+  // Opzet in hele tientallen cm op tijdstip t, of 0 als die onbekend of te klein is
+  function opzetAt(o, t) {
+    if (!o) return 0;
+    var u = (t - o.t0 * 60000) / 36e5, i = Math.floor(u);
+    if (i < 0 || i + 1 >= o.cm.length) return 0;
+    var cm = o.cm[i] + (o.cm[i + 1] - o.cm[i]) * (u - i);
+    return Math.abs(cm) < OPZET_MIN ? 0 : Math.round(cm / 10) * 10;
   }
 
   function around(ex, now) {
@@ -87,12 +107,31 @@
   }
 
   // ---------- live block on the tide page ----------
-  function renderLive(box, ex, now) {
+  function renderWeather(el, ex, o, now) {
+    var top = null;
+    ex.forEach(function (e) {
+      if (!e.hw || e.t < now) return;
+      var cm = opzetAt(o, e.t);
+      if (cm && (!top || Math.abs(cm) > Math.abs(top.cm))) top = { t: e.t, cm: cm };
+    });
+    el.hidden = !top;
+    if (!top) return;
+    var day = fmtKey.format(new Date(top.t));
+    var when = day === fmtKey.format(new Date(now)) ? 'vandaag' : day === fmtKey.format(new Date(now + 36e5 * 24)) ? 'morgen' : fmtDay.format(new Date(top.t));
+    el.querySelector('.gn-weer-kop').textContent = 'Het hoogwater van ' + when + ' om ' + fmtTime.format(new Date(top.t)) + ' komt door het weer ongeveer ' + Math.abs(top.cm) + ' cm ' + (top.cm > 0 ? 'hoger' : 'lager') + ' dan normaal.';
+    el.querySelector('.gn-weer-tekst').textContent =
+      top.cm < 0 ? 'Wind en luchtdruk houden het water tegen: de baai loopt minder ver vol.' :
+      top.cm < 60 ? 'Wind en luchtdruk stuwen het water op: de baai loopt verder vol. Mooi om te zien vanaf de kade in Saint-Valery. Blijf van het slik en de kwelders.' :
+      'Reken op harde wind en hoge golven. Blijf weg van de waterkant en volg de waarschuwingen van Météo-France.';
+  }
+
+  function renderLive(box, ex, now, o) {
     var s = state(ex, now); if (!s) return;
     var q = function (sel) { return box.querySelector(sel); };
     q('.gn-phase').textContent = s.phase + (s.phase.indexOf('tij') > 0 ? (s.rising ? ' ↑' : ' ↓') : '');
     q('.gn-next').textContent = (s.L.next.hw ? 'Hoogwater' : 'Laagwater') + ' om ' + fmtTime.format(new Date(s.L.next.t)) + ' (over ' + dur(s.L.next.t - now) + ')';
     q('.gn-tip').textContent = tip(s);
+    renderWeather(q('.gn-weer'), ex, o, now);
 
     // curve: today 00:00–24:00 local time
     var key = fmtKey.format(new Date(now));
@@ -124,7 +163,7 @@
       var a = t0 + k * 36e5 * 24, b = a + 36e5 * 24;
       var day = ex.filter(function (e) { return e.t >= a && e.t < b; });
       html += '<div class="gn-day"><p class="gn-dayname">' + (k ? 'Morgen' : 'Vandaag') + ' <span>' + fmtDay.format(new Date(a + 36e5 * 12)) + '</span></p><ul>' +
-        day.map(function (e) { return '<li class="' + (e.hw ? 'hw' : 'lw') + (e.t < now ? ' past' : '') + '"><span>' + (e.hw ? 'Hoogwater' : 'Laagwater') + '</span><strong>' + fmtTime.format(new Date(e.t)) + '</strong></li>'; }).join('') + '</ul></div>';
+        day.map(function (e) { var cm = e.hw && e.t >= now ? opzetAt(o, e.t) : 0; return '<li class="' + (e.hw ? 'hw' : 'lw') + (e.t < now ? ' past' : '') + '"><span>' + (e.hw ? 'Hoogwater' : 'Laagwater') + (cm ? ' <em>' + (cm > 0 ? '+' : '−') + Math.abs(cm) + ' cm</em>' : '') + '</span><strong>' + fmtTime.format(new Date(e.t)) + '</strong></li>'; }).join('') + '</ul></div>';
     });
     list.innerHTML = html;
     box.hidden = false;
@@ -141,12 +180,12 @@
   function run() {
     var now = Date.now();
     var y = new Date(now).getUTCFullYear();
-    Promise.all([load(y - 1), load(y), load(y + 1)]).then(function (r) {
+    var box = document.getElementById('getij-nu');
+    Promise.all([load(y - 1), load(y), load(y + 1), box ? loadOpzet(now) : null]).then(function (r) {
       var ex = r[0].concat(r[1], r[2]).sort(function (a, b) { return a.t - b.t; });
       var s = state(ex, now);
       document.querySelectorAll('[data-getij-badge]').forEach(function (el) { renderBadge(el, s); });
-      var box = document.getElementById('getij-nu');
-      if (box) renderLive(box, ex, now);
+      if (box) renderLive(box, ex, now, r[3]);
       setTimeout(run, 5 * 60000);
     });
   }
