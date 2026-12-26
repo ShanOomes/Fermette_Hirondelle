@@ -25,7 +25,7 @@ from datetime import date
 
 SITE = "https://vakantiehuishirondelle.nl"
 TODAY = date.today().isoformat()
-ASSET_VERSION = "20270104"  # verhoog na elke wijziging in css/tailwind.css of js/getij.js
+ASSET_VERSION = "20270105"  # verhoog na elke wijziging in css/tailwind.css of js/getij.js
 
 # --------------------------------------------------------------------------
 # Inhoud
@@ -289,16 +289,18 @@ TIDE_BODY = r"""
     <p class="gn-phase"></p>
     <p class="gn-next"></p>
   </div>
-  <svg class="gn-curve" viewBox="0 -4 600 172" role="img" aria-label="Getijdencurve van vandaag met het huidige moment"></svg>
-  <div class="gn-weer" hidden>
-    <p class="gn-weer-kop"></p>
-    <p class="gn-weer-tekst"></p>
-    <p class="gn-weer-bron">Verwachting van <a href="https://www.data.gouv.fr/datasets/donnees-de-modele-de-surcote-oceanique-hycom2d-warp-resolution-0-04deg" target="_blank" rel="noopener">Météo-France</a>, een schatting. Waarschuwingen vind je op <a href="https://vigilance.meteofrance.fr/" target="_blank" rel="noopener">Vigilance</a>.</p>
+  <svg class="gn-scene" viewBox="0 0 360 214" role="img"></svg>
+  <div class="gn-days" role="group" aria-label="Kies een dag"></div>
+  <div class="gn-body">
+    <p class="gn-uitleg" aria-live="polite"></p>
+    <div class="gn-som" hidden></div>
+    <p class="gn-hoe" hidden></p>
+    <svg class="gn-curve" viewBox="0 0 360 118" aria-hidden="true"></svg>
+    <p class="gn-tijden sr-only"></p>
+    <p class="gn-src"><span class="gn-weer-bron" hidden>Weer: <a href="https://www.data.gouv.fr/datasets/donnees-de-modele-de-surcote-oceanique-hycom2d-warp-resolution-0-04deg" target="_blank" rel="noopener">Météo-France</a>, bijgewerkt <span class="gn-weer-tijd"></span>. De verdeling tussen wind en luchtdruk is een schatting. Waarschuwingen: <a href="https://vigilance.meteofrance.fr/" target="_blank" rel="noopener">Vigilance</a>.</span> Getij: zelf berekend met metingen van de Shom in Dieppe en Boulogne-sur-Mer (<a href="https://dx.doi.org/10.17183/REFMAR#RONIM" target="_blank" rel="noopener">REFMAR</a>, Licence Ouverte 2.0), ongeveer ±15 minuten en niet geschikt voor de scheepvaart. Officiële tijden: <a href="https://maree.shom.fr/" target="_blank" rel="noopener">maree.shom.fr</a>.</p>
   </div>
-  <p class="gn-tip"></p>
-  <div class="gn-list"></div>
-  <p class="gn-src">Zelf berekend op basis van waterstandsmetingen van de Shom in Dieppe en Boulogne-sur-Mer (<a href="https://dx.doi.org/10.17183/REFMAR#RONIM" target="_blank" rel="noopener">REFMAR</a>, Licence Ouverte 2.0), voor de ingang van de baai. Indicatief, ongeveer ±15 minuten, en niet geschikt voor de scheepvaart. Officiële tijden: <a href="https://maree.shom.fr/" target="_blank" rel="noopener">maree.shom.fr</a>.</p>
 </div>
+<script src="../../js/getij-nu.js?v=20270105" defer></script>
 <noscript><p>Zet JavaScript aan om het getij van dit moment te zien, of bekijk de officiële tijden op <a href="https://maree.shom.fr/">maree.shom.fr</a>.</p></noscript>
 
 <h2>Speel met het getij</h2>
@@ -476,7 +478,7 @@ KALENDER_BODY = r"""
   </div>
 </div>
 <noscript><p class="note">Zet JavaScript aan om de kalender te zien. De openingstijden hieronder gelden altijd.</p></noscript>
-<script src="../../js/kalender.js?v=20270103" data-root="../../" defer></script>
+<script src="../../js/kalender.js?v=20270105" data-root="../../" defer></script>
 
 <h2>De grote dagen op een rij</h2>
 <p>Dit zijn de Franse feestdagen en bijzondere dagen van het komende halfjaar. Tik op een dag om te zien wat er open is en wat je kunt verwachten. Kom je later? Kies dan je maand in de kalender hierboven.</p>

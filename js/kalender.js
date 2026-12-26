@@ -6,6 +6,7 @@
   if (!box) return;
   const ROOT = document.currentScript.dataset.root || '';
   const HIGH_TIDE = 92; // dm in data/getij-*.json: vanaf hier noemen we het hoogwater extra hoog
+  const WEATHER_URL = 'https://raw.githubusercontent.com/ShanOomes/Fermette_Hirondelle/data-getij/opzet.json'; // zie js/getij-nu.js
   const DAY = 864e5;
   const $ = s => box.querySelector(s);
 
@@ -65,7 +66,7 @@
   }
 
   const state = { month: today.slice(0, 7), from: null, to: null };
-  let data = { schoolvakanties: [], evenementen: [] }, fairs = [], tides = [];
+  let data = { schoolvakanties: [], evenementen: [] }, fairs = [], tides = [], weather = null;
   const years = new Set();
 
   const get = path => fetch(ROOT + path, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
@@ -74,11 +75,19 @@
     years.add(y);
     return get(`data/getij-${y}.json`).then(j => {
       if (!j) return;
+      // De jaarbestanden overlappen rond Nieuwjaar: neem alleen de dagen van dit jaar.
       tides = tides.concat(j.ex.map(([min, hw, h]) => {
         const t = new Date(min * 6e4);
-        return { day: parisDay.format(t), time: parisTime.format(t), hw: hw === 1, h };
-      }));
+        return { t: +t, day: parisDay.format(t), time: parisTime.format(t), hw: hw === 1, h };
+      }).filter(t => +t.day.slice(0, 4) === y));
     });
+  }
+
+  // Hoeveel cm wind en luchtdruk het water op tijdstip t verhogen; 0 als dat niet bekend is.
+  function surgeAt(t) {
+    if (!weather || Date.now() - Date.parse(weather.run) > 30 * 36e5) return 0;
+    const u = (t - weather.t0 * 6e4) / 36e5, i = Math.floor(u), cm = weather.cm;
+    return i < 0 || i + 1 >= cm.length ? 0 : cm[i] + (cm[i + 1] - cm[i]) * (u - i);
   }
 
   const overlaps = (x, a, b) => x.van <= b && x.tot >= a;
@@ -112,6 +121,16 @@
       if (run && add(run.tot, 1) === d) run.tot = d;
       else list.push(run = { type: 'tij', van: d, tot: d, titel: 'Extra hoog water', tekst: 'De baai loopt verder vol dan normaal: mooi vanaf de kade of de dijk. Blijf van het slik en de kwelders.' });
     });
+    // Verwachting van Météo-France: hoogwater dat de komende dagen door het weer duidelijk hoger komt.
+    const surges = {};
+    tides.filter(t => t.hw && t.t > Date.now() && t.day >= a && t.day <= b).forEach(t => {
+      const cm = Math.round(surgeAt(t.t) / 10) * 10;
+      if (cm >= 20 && cm > (surges[t.day]?.cm || 0)) surges[t.day] = { cm, time: t.time };
+    });
+    Object.entries(surges).forEach(([d, s]) => list.push({
+      type: 'tij', van: d, tot: d, titel: `Hoogwater ongeveer ${s.cm} cm hoger door het weer`,
+      tekst: `Om ${s.time}. ${s.cm >= 60 ? 'Blijf weg van de waterkant en volg de waarschuwingen.' : 'Mooi om te zien vanaf de kade in Saint-Valery.'} Verwachting van Météo-France, een schatting.`,
+    }));
     return list.sort((x, y) => x.van.localeCompare(y.van) || x.tot.localeCompare(y.tot));
   }
 
@@ -297,5 +316,11 @@
     render();
     renderOverview();
     box.hidden = false;
+    // De verwachting komt van buiten de site: niet op wachten.
+    fetch(WEATHER_URL).then(r => (r.ok ? r.json() : null)).catch(() => null).then(j => {
+      if (!j || !Array.isArray(j.cm)) return;
+      weather = j;
+      render();
+    });
   });
 })();

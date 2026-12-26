@@ -30,7 +30,8 @@ jobs:
         run: |
           pip install --quiet eccodes==2.51.0
           mkdir "$RUNNER_TEMP/out"
-          python scripts/fetch-opzet.py "$RUNNER_TEMP/out/opzet.json"
+          git fetch --quiet --depth=1 origin data-getij && git show FETCH_HEAD:opzet.json > "$RUNNER_TEMP/vorig.json" || rm -f "$RUNNER_TEMP/vorig.json"
+          python scripts/fetch-opzet.py "$RUNNER_TEMP/out/opzet.json" "$RUNNER_TEMP/vorig.json"
 
       - name: Publish to data-getij
         run: |

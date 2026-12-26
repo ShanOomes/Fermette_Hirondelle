@@ -69,28 +69,41 @@
   .gb-wave { animation: gbWave 3s linear infinite; }
   .gb-arrow { @apply font-semibold text-clay-700; }
   .gb-text { @apply hidden lg:inline whitespace-nowrap; }
-  .getij-nu { @apply my-8 bg-white border border-border rounded-xl p-5 md:p-7; }
+  .getij-nu { @apply my-8 mx-auto max-w-xl bg-white border border-border rounded-xl overflow-hidden text-base; line-height: 1.5; }
   .getij-nu[hidden] { display: none; }
-  .gn-head { @apply flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 mb-3; }
   .prose-regio .getij-nu p { @apply mb-0; }
-  .gn-phase { @apply font-serif text-3xl md:text-4xl text-ink; }
-  .gn-next { @apply text-base text-muted; }
-  .gn-curve { @apply w-full h-auto block my-2 overflow-visible; }
-  .gn-tip { @apply bg-cream rounded-lg p-4 text-base leading-relaxed mt-3; }
-  .gn-weer { @apply border-l-4 border-[#1F78A8] bg-[#EAF3F7] rounded-r-lg p-4 mt-3; }
-  .prose-regio .gn-weer p { @apply mb-0 text-base leading-relaxed; }
-  .prose-regio .gn-weer .gn-weer-kop { @apply font-semibold text-ink mb-1; }
-  .prose-regio .gn-weer .gn-weer-bron { @apply text-xs text-muted mt-2; }
-  .gn-list em { @apply not-italic font-semibold text-[#1F78A8] ml-1; }
-  .gn-list { @apply grid sm:grid-cols-2 gap-4 mt-5; }
-  .gn-dayname { @apply text-sm font-semibold text-ink mb-2; }
-  .gn-dayname span { @apply font-normal text-muted; }
-  .gn-list ul { @apply list-none p-0 m-0 space-y-1; }
-  .prose-regio .gn-list ul { @apply pl-0 mb-0; }
-  .gn-list li { @apply flex justify-between border-b border-border py-1.5 text-sm; }
-  .gn-list li.hw strong { @apply text-[#5E8A9B]; }
-  .gn-list li.past { @apply opacity-50; }
-  .prose-regio .gn-src { @apply text-xs text-muted mt-5; }
+  .gn-head { @apply px-5 pt-5; }
+  .gn-phase { @apply font-serif text-3xl md:text-4xl text-ink; line-height: 1.15; }
+  .gn-next { @apply text-muted; }
+  .gn-scene { @apply block w-full h-auto mt-4; }
+  .gn-scene .gn-s-dag { @apply font-serif font-medium; }
+  .gn-water, .gn-boot, .gn-vlag, .gn-wind, .gn-wind path, .gn-norm, .gn-maat, .gn-s-norm { transition: transform .7s ease, opacity .4s ease; }
+  .gn-golf { animation: gnGolf 5s linear infinite; }
+  @keyframes gnGolf { to { transform: translateX(-58px); } }
+  .gn-days { @apply grid border-b border-border; }
+  .gn-days button { @apply text-center text-[13px] text-muted border-t-[3px] border-transparent px-0.5 pt-2.5 pb-2.5 cursor-pointer; line-height: 1.45; }
+  .gn-days button + button { border-left: 1px solid #E8DFD6; }
+  .gn-days button:focus-visible { outline: 2px solid #2B2420; outline-offset: -3px; }
+  .gn-days button[aria-pressed="true"] { background: #EFF5F7; border-top-color: #1F78A8; }
+  .gn-days b { @apply block font-semibold text-ink text-xs min-[360px]:text-sm; }
+  .gn-days svg { @apply inline-block mr-1 align-baseline; }
+  .gn-days i { @apply block not-italic; }
+  .gn-days i.is-anders { @apply font-semibold text-[#1F78A8]; }
+  .gn-body { @apply px-5 pt-4 pb-5; }
+  .gn-uitleg strong { @apply font-semibold; }
+  .gn-som { @apply grid items-center gap-1 text-center text-muted text-[13px] mt-4; grid-template-columns: 1fr auto 1fr auto 1fr; line-height: 1.35; }
+  .gn-som[hidden] { display: none; }
+  .gn-som div { @apply bg-cream rounded-lg px-0.5 py-2.5; }
+  .gn-som div:last-child { background: #E4EFF4; }
+  .gn-som b { @apply block font-semibold text-lg text-ink whitespace-nowrap; line-height: 1.35; }
+  .gn-som div:last-child b { color: #1F78A8; }
+  .prose-regio .gn-hoe { @apply text-sm text-muted mt-2; }
+  .gn-curve { @apply block w-full h-auto mt-5 overflow-visible; }
+  .prose-regio .gn-src { @apply text-xs text-muted mt-3; line-height: 1.6; }
+  @media (prefers-reduced-motion: reduce) {
+    .gn-golf { animation: none; }
+    .gn-water, .gn-boot, .gn-vlag, .gn-wind, .gn-wind path, .gn-norm, .gn-maat, .gn-s-norm { transition: none; }
+  }
   /* Brocante-agenda (regio/eten-en-praktisch) */
   .br-box { @apply my-8 bg-white border border-border rounded-xl p-5 md:p-7; }
   .br-box[hidden] { display: none; }
