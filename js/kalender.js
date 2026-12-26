@@ -50,19 +50,12 @@
     ].map(([datum, naam, tekst, gewoon]) => ({ datum, naam, tekst, gewoon }));
   }
 
-  // Geen vrije dagen, wel dagen waar je iets van merkt.
+  // Geen vrije dagen, wel dagen waar je als gast iets van merkt (dus geen Moederdag en dergelijke).
   function specialDays(y) {
-    const e = easter(y);
     const onOrAfter = (iso, wd) => add(iso, (wd - weekday(iso) + 7) % 7);
-    let mothers = onOrAfter(`${y}-05-25`, 0); // laatste zondag van mei...
-    if (mothers === add(e, 49)) mothers = add(mothers, 7);       // ...of een week later als dat Pinksteren is
     const heritage = onOrAfter(`${y}-09-15`, 6);                 // derde weekend van september
     return [
       [`${y}-01-06`, 'Driekoningen (Épiphanie)', 'De hele maand januari ligt er bij de bakker galette des rois: amandeltaart met een verstopt poppetje. Wie het vindt, is koning.'],
-      [`${y}-02-02`, 'Lichtmis (Chandeleur)', 'In Frankrijk de dag om crêpes te bakken.'],
-      [add(e, -47), 'Mardi Gras', 'Carnaval: optochten in sommige plaatsen, en beignets bij de bakker.'],
-      [`${y}-04-01`, 'Poisson d’avril', 'De Franse 1 april: kinderen plakken stiekem een papieren vis op je rug.'],
-      [mothers, 'Moederdag (Fête des Mères)', 'Later dan in Nederland. Reserveer op tijd als je uit eten wilt.'],
       [`${y}-06-21`, 'Fête de la Musique', 'Op de langste avond is er in heel Frankrijk gratis livemuziek op straat en in cafés.'],
       [`${y}-07-13`, 'Vooravond van 14 juillet', 'In veel plaatsen zijn het bal en het vuurwerk al vanavond. Vraag het na bij het toeristenbureau.'],
       [heritage, 'Open Monumentendagen (Journées du Patrimoine)', 'Kastelen, kerken en gebouwen die anders dicht zijn, gaan open. Vaak gratis.', add(heritage, 1)],

@@ -471,7 +471,7 @@ KALENDER_BODY = r"""
   </div>
 </div>
 <noscript><p class="note">Zet JavaScript aan om de kalender te zien. De openingstijden hieronder gelden altijd.</p></noscript>
-<script src="../../js/kalender.js?v=20261227" data-root="../../" defer></script>
+<script src="../../js/kalender.js?v=20261230" data-root="../../" defer></script>
 
 <h2>De grote dagen op een rij</h2>
 <p>Van Nieuwjaar en <em>14 juillet</em> tot Kerst: dit zijn de Franse feestdagen en bijzondere dagen van de komende twaalf maanden. Tik op een dag om te zien wat er open is en wat je kunt verwachten.</p>
