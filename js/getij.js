@@ -108,6 +108,7 @@
 
   // ---------- live block on the tide page ----------
   function renderWeather(el, ex, o, now) {
+    if (!el) return; // oudere pagina uit de cache
     var top = null;
     ex.forEach(function (e) {
       if (!e.hw || e.t < now) return;
