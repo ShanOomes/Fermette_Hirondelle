@@ -155,9 +155,6 @@
     const last = toIso(new Date(Date.UTC(y, m, 0, 12)));
     $('.kal-month').value = state.month;
     $('[data-kal-next]').disabled = state.month >= lastMonth;
-    fromInput.value = state.from || '';
-    toInput.value = state.to || '';
-    toInput.min = state.from ? add(state.from, 1) : today;
     $('[data-kal-prev]').disabled = state.month <= today.slice(0, 7);
     const items = collect(first, last);
     const cells = [];
@@ -198,7 +195,7 @@
         b = toIso(new Date(Date.UTC(y, m + 1, 0, 12)));
         title = 'Binnenkort';
       }
-      hint = 'Vul je data in, of tik in de kalender op je aankomst- en vertrekdag.';
+      hint = 'Tik op je aankomstdag en daarna op je vertrekdag om te zien wat er tijdens je verblijf speelt.';
     } else if (!state.to) {
       title = long(a);
       hint = 'Tik op een latere dag om je hele verblijf te zien.';
@@ -245,7 +242,6 @@
 
   // Keuzemenu met alle maanden t/m december over twee jaar, per jaar gegroepeerd.
   const lastMonth = `${+today.slice(0, 4) + 2}-12`;
-  const fromInput = $('[data-kal-from]'), toInput = $('[data-kal-to]');
   for (let y = +today.slice(0, 4); y <= +lastMonth.slice(0, 4); y++) {
     const group = el('optgroup');
     group.label = y;
@@ -259,30 +255,12 @@
     }
     $('.kal-month').append(group);
   }
-  fromInput.min = today;
-  fromInput.max = toInput.max = `${lastMonth}-31`;
-
   function show(month) {
     if (month < today.slice(0, 7) || month > lastMonth) return;
     state.month = month;
     loadTides(+month.slice(0, 4)).then(render);
   }
   $('.kal-month').addEventListener('change', e => show(e.target.value));
-
-  const valid = i => (i.value && i.value >= today && i.value <= i.max ? i.value : null);
-  fromInput.addEventListener('change', () => {
-    if (fromInput.value && !valid(fromInput)) return; // jaartal nog niet af getypt
-    state.from = valid(fromInput);
-    if (!state.from || (state.to && state.to <= state.from)) state.to = null;
-    show((state.from || state.month).slice(0, 7));
-  });
-  toInput.addEventListener('change', () => {
-    if (toInput.value && !valid(toInput)) return;
-    const d = valid(toInput);
-    if (d && !state.from) { state.from = d; state.to = null; } // alleen vertrek ingevuld: toon die dag
-    else state.to = d && d > state.from ? d : null;
-    show((state.from || state.month).slice(0, 7));
-  });
 
   // Vegen over de dagen: links = volgende maand, rechts = vorige.
   let touch = null;

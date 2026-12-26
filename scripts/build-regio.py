@@ -25,7 +25,7 @@ from datetime import date
 
 SITE = "https://vakantiehuishirondelle.nl"
 TODAY = date.today().isoformat()
-ASSET_VERSION = "20270101"  # verhoog na elke wijziging in css/tailwind.css of js/getij.js
+ASSET_VERSION = "20270102"  # verhoog na elke wijziging in css/tailwind.css of js/getij.js
 
 # --------------------------------------------------------------------------
 # Inhoud
@@ -455,10 +455,6 @@ KALENDER_BODY = r"""
 <p class="lead">Wat is er te doen als je hier bent, en waar moet je rekening mee houden? Kies een dag of je hele verblijf en zie in één oogopslag feestdagen, schoolvakanties, evenementen, brocantes en het tij.</p>
 
 <div id="kalender" class="kal" hidden>
-  <div class="kal-dates">
-    <label>Aankomst<input type="date" data-kal-from></label>
-    <label>Vertrek<input type="date" data-kal-to></label>
-  </div>
   <div class="kal-head">
     <button type="button" data-kal-prev aria-label="Vorige maand">‹</button>
     <select class="kal-month" aria-label="Kies maand en jaar"></select>
@@ -475,7 +471,7 @@ KALENDER_BODY = r"""
   </div>
 </div>
 <noscript><p class="note">Zet JavaScript aan om de kalender te zien. De openingstijden hieronder gelden altijd.</p></noscript>
-<script src="../../js/kalender.js?v=20261231" data-root="../../" defer></script>
+<script src="../../js/kalender.js?v=20270102" data-root="../../" defer></script>
 
 <h2>De grote dagen op een rij</h2>
 <p>Van Nieuwjaar en <em>14 juillet</em> tot Kerst: dit zijn de Franse feestdagen en bijzondere dagen van de komende twaalf maanden. Tik op een dag om te zien wat er open is en wat je kunt verwachten.</p>
