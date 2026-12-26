@@ -25,7 +25,7 @@ from datetime import date
 
 SITE = "https://vakantiehuishirondelle.nl"
 TODAY = date.today().isoformat()
-ASSET_VERSION = "20261228"  # verhoog na elke wijziging in css/tailwind.css of js/getij.js
+ASSET_VERSION = "20261229"  # verhoog na elke wijziging in css/tailwind.css of js/getij.js
 
 # --------------------------------------------------------------------------
 # Inhoud
