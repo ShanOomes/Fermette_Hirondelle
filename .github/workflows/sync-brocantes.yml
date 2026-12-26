@@ -2,8 +2,8 @@ name: Sync brocantes
 
 on:
   schedule:
-    # 04:17 UTC on the 2nd of January, April, July and October
-    - cron: '17 4 2 1,4,7,10 *'
+    # 04:17 UTC on the 2nd of every month
+    - cron: '17 4 2 * *'
   workflow_dispatch: {}
 
 permissions:
