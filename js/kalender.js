@@ -224,7 +224,7 @@
   function renderOverview() {
     const list = document.getElementById('kal-overzicht');
     if (!list) return;
-    const days = collect(today, add(today, 365)).filter(x => x.type === 'feest' || x.type === 'dag');
+    const days = collect(today, add(today, 183)).filter(x => x.type === 'feest' || x.type === 'dag');
     list.replaceChildren(...days.map(x => {
       const li = el('li'), b = el('button');
       b.type = 'button';
