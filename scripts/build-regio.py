@@ -84,7 +84,7 @@ ARTICLES = [
 <p>Op ca. 23 km. Een gezellige badplaats met een haventje, vishandels en een strand dat op het zuiden ligt, wat aan deze kust uitzonderlijk is. Vanaf Le Crotoy vertrekken ook wandelingen de baai in en het stoomtreintje.</p>
 
 <h2>Parc du Marquenterre</h2>
-<p>Aan de noordkant van de baai (ca. 35 km) ligt dit vogelpark van zo'n 200 hectare duinen, moerassen en dennenbos, midden in het nationale natuurreservaat. Via wandelpaden kom je bij vogelkijkhutten met uitzicht op lepelaars, reigers en duizenden trekvogels. Verrekijkers kun je ter plekke huren. Openingstijden wisselen per seizoen: check <a href="https://www.parcdumarquenterre.fr/" target="_blank" rel="noopener">parcdumarquenterre.fr</a>.</p>
+<p>Aan de noordkant van de baai (ca. 38 km) ligt dit vogelpark van zo'n 200 hectare duinen, moerassen en dennenbos, midden in het nationale natuurreservaat. Via wandelpaden kom je bij vogelkijkhutten met uitzicht op lepelaars, reigers en duizenden trekvogels. Verrekijkers kun je ter plekke huren. Openingstijden wisselen per seizoen: check <a href="https://www.parcdumarquenterre.fr/" target="_blank" rel="noopener">parcdumarquenterre.fr</a>.</p>
 
 {{fig:marq|Lepelaars zie je in het voorjaar en de zomer volop rond de baai.}}
 
@@ -135,7 +135,7 @@ ARTICLES = [
 </ul>
 
 <h2>Langs de Somme: Abbeville – Saint-Valery</h2>
-<p>De <strong>Véloroute Vallée de Somme</strong> volgt het jaagpad langs het kanaal van Abbeville naar Saint-Valery-sur-Somme: ongeveer 16 km, helemaal vlak en geschikt voor gezinnen. Onderweg kun je stoppen bij het vogelreservaat van Grand-Laviers (entree € 8, op maandag en een groot deel van januari dicht). Abbeville ligt op ca. 8 km van het huis, dus dit is een mooie halve dag: fiets naar de kust, eet iets in Saint-Valery en fiets terug.</p>
+<p>De <strong>Véloroute Vallée de Somme</strong> volgt het jaagpad langs het kanaal van Abbeville naar Saint-Valery-sur-Somme: ongeveer 16 km, helemaal vlak en geschikt voor gezinnen. Onderweg kun je stoppen bij het vogelreservaat van Grand-Laviers (entree € 8, op maandag en een groot deel van januari dicht). Abbeville ligt op ca. 11 km van het huis, dus dit is een mooie halve dag: fiets naar de kust, eet iets in Saint-Valery en fiets terug.</p>
 
 <h2>Knooppunten: "Somme à vélo"</h2>
 <p>Net als in Nederland en België heeft de Somme een netwerk van fietsknooppunten op rustige weggetjes. Je kiest een startpunt, noteert een reeks nummers en volgt de bordjes. Rond de baai zijn er ook nog verschillende bewegwijzerde rondjes. Een gratis kaart krijg je bij het toeristenbureau, of <a href="https://www.tourisme-baiedesomme.fr/itineraire/le-reseau-points-noeuds-la-somme-a-velo/" target="_blank" rel="noopener">download hem als pdf</a>.</p>
@@ -162,7 +162,7 @@ ARTICLES = [
     {
         "slug": "steden-en-cultuur",
         "card_title": "Steden & cultuur",
-        "card_text": "Abbeville op 8 km, Amiens met zijn kathedraal en drijvende tuinen, en de middeleeuwse stad van Saint-Valery.",
+        "card_text": "Abbeville op 11 km, Amiens met zijn kathedraal en drijvende tuinen, en de middeleeuwse stad van Saint-Valery.",
         "title": "Amiens, Abbeville en meer: dagtrips in de Somme | Hirondelle",
         "h1": "Steden en cultuur rond de Baie de Somme",
         "overline": "Regiogids · Steden",
@@ -172,7 +172,7 @@ ARTICLES = [
         "body": """
 <p class="lead">Na een paar dagen strand en natuur heb je misschien zin in een stad. Abbeville ligt om de hoek, Amiens is een mooie dagtrip en langs de kust liggen historische stadjes.</p>
 
-<h2>Abbeville (ca. 8 km)</h2>
+<h2>Abbeville (ca. 11 km)</h2>
 <p>De dichtstbijzijnde stad, voor boodschappen, de markt en een terrasje. Het grote pronkstuk is de <strong>Collégiale Saint-Vulfran</strong>, een kerk in flamboyante gotiek met een indrukwekkende westgevel, gebouwd tussen de late 15e en de 17e eeuw. De toegang is gratis, maar op zondag en maandag en in een deel van de winter is de kerk dicht. Abbeville werd in beide wereldoorlogen zwaar getroffen, en dat zie je aan de stad: tussen het historische erfgoed staat veel naoorlogse bouw.</p>
 <ul>
   <li>Het <strong>belfort</strong> uit 1209 staat op de UNESCO-werelderfgoedlijst. Het museum Boucher-de-Perthes dat erin zit, is <em>gesloten voor verbouwing tot naar verwachting eind 2028</em>.</li>
@@ -261,7 +261,7 @@ ARTICLES = [
 
 <h2>Boodschappen</h2>
 <ul>
-  <li><strong>Supermarkten</strong>: in en rond Abbeville (ca. 6–8 km) vind je meerdere grote supermarkten en hypermarkten, ook op zondagochtend open.</li>
+  <li><strong>Supermarkten</strong>: in en rond Abbeville (ca. 11 km) vind je meerdere grote supermarkten en hypermarkten, ook op zondagochtend open.</li>
   <li><strong>Bakker</strong>: in Abbeville en in een paar dorpen in de buurt, zoals Quesnoy-le-Montant. Een vers stokbrood bij het ontbijt hoort erbij.</li>
   <li><strong>Tanken en pinnen</strong>: in Abbeville.</li>
 </ul>
@@ -274,7 +274,7 @@ ARTICLES = [
   <li><strong>Apotheek en dokter</strong>: in Abbeville zitten meerdere apotheken, en in het dorp Huppy zit er ook een. Het ziekenhuis van Abbeville heeft een spoedeisende hulp die dag en nacht open is.</li>
   <li><strong>Noodnummer</strong>: 112 (Europees) of 15 (Franse ambulance).</li>
   <li><strong>Trein</strong>: station Abbeville heeft verbindingen met Parijs, Amiens en de kust.</li>
-  <li><strong>Afstand vanuit Nederland</strong>: Utrecht – Bouillancourt is zo'n 400 km, ongeveer 4 uur rijden via België en Noord-Frankrijk.</li>
+  <li><strong>Afstand vanuit Nederland</strong>: Utrecht – Bouillancourt is zo'n 450 km, ongeveer 5 uur rijden via België en Noord-Frankrijk.</li>
 </ul>
 """,
     },
@@ -541,13 +541,13 @@ LINKS = [
 ]
 
 DISTANCES = [
-    ("Abbeville", "ca. 8 km"),
+    ("Abbeville", "ca. 11 km"),
     ("Saint-Valery-sur-Somme", "ca. 19 km"),
     ("Le Crotoy", "ca. 23 km"),
     ("Le Hourdel (zeehonden)", "ca. 25 km"),
     ("Ault & Bois de Cise", "ca. 25 km"),
     ("Mers-les-Bains / Le Tréport", "ca. 30 km"),
-    ("Parc du Marquenterre", "ca. 35 km"),
+    ("Parc du Marquenterre", "ca. 38 km"),
     ("Amiens", "ca. 60 km"),
 ]
 
