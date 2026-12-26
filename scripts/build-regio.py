@@ -113,7 +113,7 @@ ARTICLES = [
     {
         "slug": "fietsen-en-wandelen",
         "card_title": "Fietsen & wandelen",
-        "card_text": "De Vélomaritime langs de kust, de vlakke route langs de Somme en het knooppuntennetwerk door het glooiende achterland.",
+        "card_text": "De Vélomaritime langs de kust, de vlakke route langs de Somme en knooppunten. Plus golf, strandzeilen en spoorfietsen.",
         "title": "Fietsen en wandelen rond de Baie de Somme | Hirondelle",
         "h1": "Fietsen en wandelen rond de Baie de Somme",
         "overline": "Regiogids · Actief",
@@ -152,10 +152,18 @@ ARTICLES = [
 </ul>
 <p>Een tip van een van onze gasten: fiets bij Saint-Valery-sur-Somme langs de kust en de krijtrotsen.</p>
 
-<h2>Paardrijden en golf</h2>
+<h2>Golf</h2>
 <ul>
+  <li><strong>Le Touquet</strong> (ca. 66 km, zo'n 50 minuten rijden): een prachtige plek om te golfen en de rit waard. Er zijn drie banen: La Mer (18 holes) tussen de duinen, La Forêt (18 holes) in het bos en Le Manoir (9 holes). Starttijden en prijzen: <a href="https://www.letouquetgolfresort.com/en/" target="_blank" rel="noopener">letouquetgolfresort.com</a>.</li>
+  <li><strong>Belle Dune</strong> in Fort-Mahon-Plage (ca. 48 km): 18 holes in de duinen, ten noorden van de baai. Meer informatie bij <a href="https://www.somme-tourisme.com/activite/golf-de-belle-dune/" target="_blank" rel="noopener">Somme Tourisme</a>.</li>
+  <li><strong>Nampont Saint-Martin</strong> (ca. 39 km): de dichtstbijzijnde van de drie, met twee banen van 18 holes in het groen en het hele jaar open. Zie <a href="https://www.nampontgolfclub.com" target="_blank" rel="noopener">nampontgolfclub.com</a>.</li>
+</ul>
+
+<h2>Ook leuk om te doen</h2>
+<ul>
+  <li><strong>Strandzeilen</strong> (<em>char à voile</em>): bij laagwater over het brede strand van Fort-Mahon-Plage of Quend-Plage (ca. 48 km). Er zijn lessen voor beginners, bij <a href="https://eolia.info/char-a-voile-en-baie-de-somme/" target="_blank" rel="noopener">Eolia</a> ook voor kinderen vanaf 7 jaar. De tijden hangen van het tij en de wind af, dus reserveer.</li>
+  <li><strong>Spoorfietsen</strong> (<em>vélorail</em>): trap vanuit het station van Cayeux-sur-Mer (ca. 28 km) over het spoor, 5,6 of 10 km heen en terug. Leuk met kinderen vanaf 1 jaar. Data en reserveren: <a href="https://www.velorail-baiedesomme.fr/nos-parcours-and-tarifs" target="_blank" rel="noopener">velorail-baiedesomme.fr</a>.</li>
   <li><strong>Paardrijden</strong>: aan de noordkant van de baai zijn maneges die buitenritten maken op Henson-paarden, ook voor beginners. Meer daarover lees je bij <a href="../baie-de-somme-en-kust/">Baie de Somme & kust</a>.</li>
-  <li><strong>Golf</strong>: de <a href="https://www.somme-tourisme.com/activite/golf-de-belle-dune/" target="_blank" rel="noopener">Golf de Belle Dune</a> heeft 18 holes in de duinen van Fort-Mahon-Plage, ten noorden van de baai.</li>
 </ul>
 """,
     },
@@ -199,6 +207,13 @@ ARTICLES = [
 
 <h2>Le Tréport, Mers-les-Bains en Eu (ca. 30 km)</h2>
 <p>Op de grens van Picardië en Normandië liggen drie "zustersteden" naast elkaar. In <strong>Le Tréport</strong> vind je een vissershaven met vismarkt en een gratis kabelspoorbaan naar de top van de kliffen. <strong>Mers-les-Bains</strong> heeft een boulevard met honderden Belle Époque-villa's, en <strong>Eu</strong> is een historisch stadje met een kasteel en een grote kerk. Het kasteelmuseum is open van half maart tot begin november, behalve op dinsdag en vrijdagochtend. Prima te combineren op één dag.</p>
+
+<h2>Kastelen, abdijen en tuinen</h2>
+<ul>
+  <li><strong>Kasteel van Rambures</strong> (ca. 22 km): een 15e-eeuwse burcht met ingerichte kamers, een park en een rozentuin. Open van maart tot en met oktober, maar in het voor- en najaar niet elke dag. <a href="https://www.tourisme-aumale-blangy.fr/office-de-tourisme-daumale-blangy/decouvrir-notre-territoire/culture/le-chateau-fort-de-rambures/" target="_blank" rel="noopener">Bekijk de openingsdagen</a> voordat je gaat.</li>
+  <li><strong>Abdij van Saint-Riquier</strong> (ca. 22 km): een grote gotische abdijkerk in een klein stadje. Op zondag is het abdijcomplex dicht. <a href="https://www.tourisme-en-hautsdefrance.com/offres/abbaye-de-saint-riquier-saint-riquier-fr-3274722/" target="_blank" rel="noopener">Openingstijden</a>.</li>
+  <li><strong>Abdij en tuinen van Valloires</strong> (ca. 42 km): een 18e-eeuwse abdij met een rondleiding, en grote tuinen om doorheen te dwalen. Open van eind maart tot begin november: <a href="https://www.jardinsdevalloires.fr/" target="_blank" rel="noopener">jardinsdevalloires.fr</a>.</li>
+</ul>
 
 <h2>Herinneringen aan de Eerste Wereldoorlog</h2>
 <p>Ten oosten van Amiens liggen de slagvelden van de Somme, met tal van herdenkingsplaatsen en militaire begraafplaatsen. Dichter bij huis ligt in Nolette (Noyelles-sur-Mer) een begraafplaats voor Chinese arbeiders die tijdens de oorlog voor de geallieerden werkten. Een stille, bijzondere plek.</p>
