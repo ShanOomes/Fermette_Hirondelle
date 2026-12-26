@@ -16,6 +16,10 @@
   const cap = s => s[0].toUpperCase() + s.slice(1);
   const round = (n, to) => Math.round(n / to) * to || 0; // || 0: geen -0
 
+  // Geen centimeters voor bezoekers: die zijn lastig te duiden en schijnnauwkeurig. Zelfde niveaus als in js/kalender.js.
+  const level = cm => (Math.abs(cm) < MIN_CM ? 'normaal' : (Math.abs(cm) < 40 ? 'iets ' : Math.abs(cm) < 60 ? '' : 'veel ') + (cm > 0 ? 'hoger' : 'lager'));
+  const arrows = n => (Math.abs(n) <= 5 ? '–' : (n > 0 ? '↑' : '↓').repeat(Math.abs(n) < 40 ? 1 : Math.abs(n) < 80 ? 2 : 3));
+
   const BFT = [1, 6, 12, 20, 29, 39, 50, 62, 75, 89, 103, 118]; // ondergrens in km/u van kracht 1 t/m 12
   const WIND = ['windstil', 'zwakke wind', 'zwakke wind', 'matige wind', 'matige wind', 'vrij krachtige wind', 'krachtige wind',
     'harde wind', 'stormachtige wind', 'storm', 'zware storm', 'zeer zware storm', 'orkaan'];
@@ -70,7 +74,7 @@
       const [, kmh, dir] = hours.reduce((x, y) => (y[1] > x[1] ? y : x));
       const hpa = weather.weer.reduce((x, y) => (Math.abs(y[0] * MIN - top.t) < Math.abs(x[0] * MIN - top.t) ? y : x))[3];
       // Vuistregel: 1 hPa onder de gemiddelde 1013 is ongeveer 1 cm hoger water. De rest is de wind.
-      day.wx = { bft: BFT.filter(b => kmh >= b).length, dir, hpa, pressure: round(1013 - hpa, 5) };
+      day.wx = { bft: BFT.filter(b => kmh >= b).length, dir, pressure: round(1013 - hpa, 5) };
     } else top.cm = 0;
     return day;
   }
@@ -87,7 +91,7 @@
 <rect x="228" y="52" width="19" height="162" fill="#fff" stroke="#2B2420" stroke-width="1.4"/>${Array.from({ length: 11 }, (_, i) => `<rect x="229" y="${55 + i * 14.5}" width="${i % 2 ? 9 : 17}" height="7" fill="${i % 2 ? '#2B2420' : '#B5432F'}"/>`).join('')}
 <path d="M322 70V18" stroke="#2B2420" stroke-width="2.4"/><g class="gn-vlag" style="transform-origin:322px 20px"><path d="M322 19h9v17h-9Z" fill="#1F4E8C"/><path d="M331 19h9v17h-9Z" fill="#fff"/><path d="M340 19h9v17h-9Z" fill="#B5432F"/></g>
 <text class="gn-s-dag" x="18" y="34" font-size="27" fill="#2B2420"></text><text class="gn-s-hw" x="18" y="52" font-size="13" fill="#6B5F58"></text>
-<g class="gn-maat"><rect x="16" y="146" width="80" height="27" rx="13.5" fill="#fff"/><text x="56" y="164.5" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1F78A8"></text></g><text class="gn-s-norm" x="14" y="200" font-size="12" font-weight="500" fill="#fff"></text>`;
+<g class="gn-maat"><rect x="16" y="146" width="106" height="27" rx="13.5" fill="#fff"/><text x="69" y="164.5" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1F78A8"></text></g><text class="gn-s-norm" x="14" y="200" font-size="12" font-weight="500" fill="#fff"></text>`;
   }
 
   function renderScene(d) {
@@ -95,7 +99,7 @@
     const move = (s, v) => { $(s).style.transform = v; };
     move('.gn-water', `translateY(${-Math.max(-40, Math.min(38, cm * 0.5))}px)`); // blijft onder de rand van de kade
     ['.gn-norm', '.gn-maat', '.gn-s-norm'].forEach(s => { $(s).style.opacity = cm ? 1 : 0; });
-    if (cm) $('.gn-maat text').textContent = `${cm > 0 ? '↑' : '↓'} ${Math.abs(cm)} cm`;
+    if (cm) $('.gn-maat text').textContent = `${cm > 0 ? '↑' : '↓'} ${level(cm)}`;
     $('.gn-s-norm').textContent = '- - -  normaal hoogwater';
     const lines = wx.bft < 2 ? 0 : wx.bft < 4 ? 1 : wx.bft < 5 ? 2 : wx.bft < 6 ? 3 : 5;
     [...$('.gn-wind').children].forEach((p, i) => { p.style.opacity = i < lines ? 1 : 0; });
@@ -105,7 +109,7 @@
     move('.gn-vlag', `scaleX(${(west ? 1 : -1) * (1 - calm * 0.55)}) skewY(${calm * 48}deg)`);
     $('.gn-s-dag').textContent = cap(d.name);
     $('.gn-s-hw').textContent = `Hoogwater ${time(d.top.t)}`;
-    $('.gn-scene').setAttribute('aria-label', `${cap(d.name)}: hoogwater om ${time(d.top.t)}` + (cm ? `, ongeveer ${Math.abs(cm)} cm ${cm > 0 ? 'hoger' : 'lager'} dan normaal` : ''));
+    $('.gn-scene').setAttribute('aria-label', `${cap(d.name)}: hoogwater om ${time(d.top.t)}` + (cm ? `, ${level(cm)} dan normaal` : ''));
   }
 
   function renderDays(days) {
@@ -114,13 +118,11 @@
     row.innerHTML = days.map(d => {
       const { cm } = d.top;
       return `<button type="button" data-k="${d.k}" aria-pressed="${d.k === selected}"><b>${d.k ? fmt(d.start + DAY / 2, { weekday: 'short', day: 'numeric' }) : 'Vandaag'}</b>` + (d.wx
-        ? `<span><svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" style="transform:rotate(${d.wx.dir + 180}deg)"><path d="M6 11V1M2 5l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>${d.wx.bft} Bft</span><i${cm ? ' class="is-anders"' : ''}>${cm ? signed(cm) : 'normaal'}</i>`
+        ? `<span><svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" style="transform:rotate(${d.wx.dir + 180}deg)"><path d="M6 11V1M2 5l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>${d.wx.bft} Bft</span><i${cm ? ' class="is-anders"' : ''}>${level(cm)}</i>`
         : `<span>${time(d.top.t)}</span>`) + '</button>';
     }).join('');
     if (focused) row.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
   }
-
-  const signed = n => `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n)} cm`;
 
   function renderText(d) {
     const { cm, exact } = d.top, wx = d.wx;
@@ -130,7 +132,7 @@
     const strong = document.createElement('strong');
     strong.textContent = cap(WIND[wx.bft]) + (wx.bft ? ` uit het ${FROM[Math.round(wx.dir / 45) % 8]}, windkracht ${wx.bft}.` : '.');
     $('.gn-uitleg').replaceChildren(strong,
-      (cm > 0 ? ` De zee komt ongeveer ${cm} cm hoger dan normaal.` : cm < 0 ? ` De baai loopt ongeveer ${-cm} cm minder vol dan normaal.` : '') + ' ' +
+      (cm > 0 ? ` De zee komt ${level(cm)} dan normaal.` : cm < 0 ? ` Het water komt ${level(cm)} dan normaal.` : '') + ' ' +
       (danger ? 'Blijf weg van de waterkant en volg de waarschuwingen.'
         : !d.k ? tide.tip
         : cm > 0 ? 'Mooi om te zien vanaf de kade in Saint-Valery.'
@@ -140,12 +142,10 @@
         : 'Rustig weer voor een wandeling of fietstocht.'));
 
     const wind = exact - wx.pressure;
-    $('.gn-som').innerHTML = `<div><b>${signed(wind)}</b>wind</div>+<div><b>${signed(wx.pressure)}</b>luchtdruk</div>=<div><b>${signed(exact)}</b>hoogwater</div>`;
-    $('.gn-hoe').textContent =
-      (wind > 5 ? 'De wind stuwt het water de baai in. ' : wind < -5 ? 'De wind houdt het water uit de baai. ' : 'De wind doet weinig met het water. ') +
-      (wx.pressure > 0 ? `De lage luchtdruk (${wx.hpa} hPa) laat de zee iets omhoog komen.`
-        : wx.pressure < 0 ? `De hoge luchtdruk (${wx.hpa} hPa) drukt de zee iets omlaag.`
-        : `De luchtdruk is gewoon (${wx.hpa} hPa).`);
+    $('.gn-som').innerHTML = `<div><b>${arrows(wind)}</b>wind</div>+<div><b>${arrows(wx.pressure)}</b>luchtdruk</div>=<div><b>${level(cm)}</b>hoogwater</div>`;
+    const push = wind > 5 ? 'De wind stuwt het water op' : wind < -5 ? 'De wind houdt het water tegen' : '';
+    const press = wx.pressure > 5 ? 'de lage luchtdruk laat de zee stijgen' : wx.pressure < -5 ? 'de hoge luchtdruk drukt de zee omlaag' : '';
+    $('.gn-hoe').textContent = (push && press ? `${push}, ${Math.sign(wind) === Math.sign(wx.pressure) ? 'en' : 'maar'} ${press}` : push || cap(press || 'wind en luchtdruk doen nu weinig met het water')) + '.';
   }
 
   function renderCurve(d) {

@@ -121,14 +121,14 @@
       if (run && add(run.tot, 1) === d) run.tot = d;
       else list.push(run = { type: 'tij', van: d, tot: d, titel: 'Extra hoog water', tekst: 'De baai loopt verder vol dan normaal: mooi vanaf de kade of de dijk. Blijf van het slik en de kwelders.' });
     });
-    // Verwachting van Météo-France: hoogwater dat de komende dagen door het weer duidelijk hoger komt.
+    // Verwachting van Météo-France (zelfde niveaus als in js/getij-nu.js): hoogwater dat de komende dagen door het weer duidelijk hoger komt.
     const surges = {};
     tides.filter(t => t.hw && t.t > Date.now() && t.day >= a && t.day <= b).forEach(t => {
       const cm = Math.round(surgeAt(t.t) / 10) * 10;
       if (cm >= 20 && cm > (surges[t.day]?.cm || 0)) surges[t.day] = { cm, time: t.time };
     });
     Object.entries(surges).forEach(([d, s]) => list.push({
-      type: 'tij', van: d, tot: d, titel: `Hoogwater ongeveer ${s.cm} cm hoger door het weer`,
+      type: 'tij', van: d, tot: d, titel: `Hoogwater ${s.cm < 40 ? 'iets ' : s.cm < 60 ? '' : 'veel '}hoger door het weer`,
       tekst: `Om ${s.time}. ${s.cm >= 60 ? 'Blijf weg van de waterkant en volg de waarschuwingen.' : 'Mooi om te zien vanaf de kade in Saint-Valery.'} Verwachting van Météo-France, een schatting.`,
     }));
     return list.sort((x, y) => x.van.localeCompare(y.van) || x.tot.localeCompare(y.tot));

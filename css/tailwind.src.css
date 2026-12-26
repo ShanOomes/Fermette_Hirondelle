@@ -81,13 +81,13 @@
   .gn-golf { animation: gnGolf 5s linear infinite; }
   @keyframes gnGolf { to { transform: translateX(-58px); } }
   .gn-days { @apply grid border-b border-border; }
-  .gn-days button { @apply text-center text-[13px] text-muted border-t-[3px] border-transparent px-0.5 pt-2.5 pb-2.5 cursor-pointer; line-height: 1.45; }
+  .gn-days button { @apply flex flex-col items-center text-center text-[13px] text-muted border-t-[3px] border-transparent px-0.5 pt-2.5 pb-2.5 cursor-pointer; line-height: 1.45; }
   .gn-days button + button { border-left: 1px solid #E8DFD6; }
   .gn-days button:focus-visible { outline: 2px solid #2B2420; outline-offset: -3px; }
   .gn-days button[aria-pressed="true"] { background: #EFF5F7; border-top-color: #1F78A8; }
   .gn-days b { @apply block font-semibold text-ink text-xs min-[360px]:text-sm; }
   .gn-days svg { @apply inline-block mr-1 align-baseline; }
-  .gn-days i { @apply block not-italic; }
+  .gn-days i { @apply block not-italic text-xs; line-height: 1.5; }
   .gn-days i.is-anders { @apply font-semibold text-[#1F78A8]; }
   .gn-body { @apply px-5 pt-4 pb-5; }
   .gn-uitleg strong { @apply font-semibold; }
@@ -95,7 +95,7 @@
   .gn-som[hidden] { display: none; }
   .gn-som div { @apply bg-cream rounded-lg px-0.5 py-2.5; }
   .gn-som div:last-child { background: #E4EFF4; }
-  .gn-som b { @apply block font-semibold text-lg text-ink whitespace-nowrap; line-height: 1.35; }
+  .gn-som b { @apply block font-semibold text-base text-ink whitespace-nowrap; line-height: 1.35; }
   .gn-som div:last-child b { color: #1F78A8; }
   .prose-regio .gn-hoe { @apply text-sm text-muted mt-2; }
   .gn-curve { @apply block w-full h-auto mt-5 overflow-visible; }
