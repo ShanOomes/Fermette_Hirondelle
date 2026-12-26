@@ -59,9 +59,9 @@ ARTICLES = [
 <p>De baai heeft het label <strong>Grand Site de France</strong> en hoort bij de club van "mooiste baaien ter wereld". Ze is ook een beschermd wetland van internationaal belang (Ramsar). Bij eb valt een enorme vlakte van zand, slik en kwelders droog. Bij vloed loopt alles weer vol en drijven de vogels het land in. Er leeft de grootste kolonie gewone zeehonden van Frankrijk. Op de kwelders grazen schapen, en de goudkleurige Henson-paarden zijn hier speciaal voor ritten door de baai gefokt. Alles draait hier om het getij. Daarom hebben we daar een aparte pagina over gemaakt, met een interactieve illustratie: <a href="../eb-en-vloed/">Eb en vloed in de baai</a>.</p>
 
 <h2>Zeehonden spotten bij Le Hourdel</h2>
-<p>Op de zandbanken van de baai leeft een flinke kolonie gewone en grijze zeehonden. De makkelijkste plek om ze te zien is de punt van <strong>Le Hourdel</strong>, bij de vuurtoren in de gemeente Cayeux-sur-Mer (ca. 25 km). Parkeer bij de vuurtoren en loop het pad naar de baai op. Bij eb liggen de zeehonden op de zandbanken; in het seizoen staan er vaak vrijwilligers met telescopen die je uitleg geven.</p>
+<p>Op de zandbanken van de baai leeft een flinke kolonie gewone en grijze zeehonden. De makkelijkste plek om ze te zien is de punt van <strong>Le Hourdel</strong>, bij de vuurtoren in de gemeente Cayeux-sur-Mer (ca. 25 km). Parkeer bij het haventje, vlak bij de vuurtoren, en loop het pad naar de baai op. Parkeren is in het gehucht het hele jaar betaald. Bij eb liggen de zeehonden op de zandbanken; in juni, juli en augustus staan er dagelijks rond laagwater gidsen van Picardie Nature die je uitleg geven.</p>
 <ul>
-  <li>Neem een verrekijker mee: de dieren liggen op afstand, en dat is ook de bedoeling.</li>
+  <li>Neem een verrekijker mee en blijf op zo'n 300 meter afstand. Tilt een zeehond zijn kop op, dan ben je te dichtbij.</li>
   <li>Wil je dichterbij en meer leren? Er zijn begeleide natuurwandelingen vanaf Le Hourdel en Le Crotoy (reserveren via het toeristenbureau).</li>
   <li>Houd honden aangelijnd en volg de bordjes: in delen van het natuurreservaat zijn honden niet toegestaan.</li>
   <li>Wanneer liggen ze op de banken? Dat hangt van het tij af: zie <a href="../eb-en-vloed/">Eb en vloed in de baai</a>.</li>
@@ -73,7 +73,7 @@ ARTICLES = [
 <p>Bij laagwater kun je de baai tussen Le Crotoy en Saint-Valery-sur-Somme te voet oversteken: een tocht van zo'n 7 km door slik, zandbanken en kwelders, met soms een geul waar je doorheen waadt. Dat is een geweldige ervaring, maar <strong>doe het nooit op eigen houtje</strong>. Het water komt snel op en geulen verplaatsen zich; de oversteek is alleen veilig met een erkende gids die de getijden kent. Reken op ongeveer drie uur en neem schoenen mee die nat mogen worden.</p>
 
 <h2>Het stoomtreintje: Chemin de Fer de la Baie de Somme</h2>
-<p>Sinds 1887 rijdt er een smalspoortreintje rond de baai, tegenwoordig onderhouden door vrijwilligers. Het verbindt <strong>Le Crotoy, Noyelles-sur-Mer, Saint-Valery-sur-Somme en Cayeux-sur-Mer</strong> en tuft op zijn gemak langs kwelders en grazende schapen. Leuk idee: neem 's ochtends de trein van Le Crotoy naar Saint-Valery (ongeveer een uur), lunch daar en ga terug met de trein of op de fiets. De trein rijdt grofweg van april tot begin november; kijk voor de dienstregeling op <a href="https://www.chemindefer-baiedesomme.fr/" target="_blank" rel="noopener">chemindefer-baiedesomme.fr</a>.</p>
+<p>Sinds 1887 rijdt er een smalspoortreintje rond de baai, tegenwoordig onderhouden door vrijwilligers. Het verbindt <strong>Le Crotoy, Noyelles-sur-Mer, Saint-Valery-sur-Somme en Cayeux-sur-Mer</strong> en tuft op zijn gemak langs kwelders en grazende schapen. Leuk idee: neem 's ochtends de trein van Le Crotoy naar Saint-Valery (ongeveer een uur), lunch daar en ga terug met de trein of op de fiets. Tussen Le Crotoy, Noyelles en Saint-Valery rijdt de trein grofweg van februari tot in november, maar niet elke dag. Het stuk naar Cayeux is alleen van april tot half september open. Kijk voor de dienstregeling op <a href="https://www.chemindefer-baiedesomme.fr/" target="_blank" rel="noopener">chemindefer-baiedesomme.fr</a>.</p>
 
 {{fig:train|Het stoomtreintje rijdt rond de baai van Le Crotoy naar Cayeux.}}
 
@@ -89,7 +89,7 @@ ARTICLES = [
 {{fig:marq|Lepelaars zie je in het voorjaar en de zomer volop rond de baai.}}
 
 <h2>Te paard door de baai</h2>
-<p>Het <strong>Henson-paard</strong> is een stevig, goudkleurig rijpaard dat in de jaren '70 in de Marquenterre is gefokt, juist voor tochten door de baai. Bij verschillende maneges rond Saint-Quentin-en-Tourmont, Rue en Fort-Mahon kun je een buitenrit maken, ook als beginner. Eind oktober is er de <strong>Trans'Henson</strong>: honderden paarden trekken dan samen door de baai, en je kunt als toeschouwer meelopen.</p>
+<p>Het <strong>Henson-paard</strong> is een stevig, goudkleurig rijpaard dat in de jaren '70 in de Marquenterre is gefokt, juist voor tochten door de baai. Bij verschillende maneges rond Saint-Quentin-en-Tourmont, Rue en Fort-Mahon kun je een buitenrit maken, ook als beginner. In de tweede helft van oktober is er de <strong>Trans'Henson</strong>: honderden paarden trekken dan samen door de baai, en je kunt als toeschouwer meelopen.</p>
 
 {{fig:henson|Henson-paarden tijdens de jaarlijkse Trans'Henson.}}
 
@@ -129,16 +129,16 @@ ARTICLES = [
 <h2>De Vélomaritime (EuroVelo 4) rond de baai</h2>
 <p>De Europese fietsroute langs de Kanaalkust loopt dwars door de Baie de Somme. Het mooiste stuk is de vrijliggende fietsroute rond de baai, <strong>van Le Hourdel via Saint-Valery-sur-Somme en Noyelles-sur-Mer naar Le Crotoy</strong>: vlak, goed geasfalteerd en met steeds weer uitzicht op het water. Van Cayeux tot Le Crotoy is het zo'n 29 km. In Saint-Valery moet je even afstappen bij het spoor van het stoomtreintje.</p>
 <ul>
-  <li>Tip: neem je fiets mee in het <a href="https://www.chemindefer-baiedesomme.fr/" target="_blank" rel="noopener">stoomtreintje</a> en fiets één kant terug.</li>
+  <li>Tip: neem je fiets gratis mee in het <a href="https://www.chemindefer-baiedesomme.fr/" target="_blank" rel="noopener">stoomtreintje</a> (zolang er plek is) en fiets één kant terug.</li>
   <li>Richting het zuiden gaat de route via Ault en Mers-les-Bains naar Le Tréport. Let op: dat stuk is heuvelachtiger, met een steile afdaling naar Mers.</li>
   <li>Route en etappes: <a href="https://www.lavelomaritime.fr/" target="_blank" rel="noopener">lavelomaritime.fr</a>.</li>
 </ul>
 
 <h2>Langs de Somme: Abbeville – Saint-Valery</h2>
-<p>De <strong>Véloroute Vallée de Somme</strong> volgt het jaagpad langs het kanaal van Abbeville naar Saint-Valery-sur-Somme: ongeveer 16 km, helemaal vlak en geschikt voor gezinnen. Onderweg kun je stoppen bij het vogelreservaat van Grand-Laviers. Abbeville ligt op ca. 8 km van het huis, dus dit is een mooie halve dag: fiets naar de kust, eet iets in Saint-Valery en fiets terug.</p>
+<p>De <strong>Véloroute Vallée de Somme</strong> volgt het jaagpad langs het kanaal van Abbeville naar Saint-Valery-sur-Somme: ongeveer 16 km, helemaal vlak en geschikt voor gezinnen. Onderweg kun je stoppen bij het vogelreservaat van Grand-Laviers (entree € 8, op maandag en een groot deel van januari dicht). Abbeville ligt op ca. 8 km van het huis, dus dit is een mooie halve dag: fiets naar de kust, eet iets in Saint-Valery en fiets terug.</p>
 
 <h2>Knooppunten: "Somme à vélo"</h2>
-<p>Net als in Nederland en België heeft de Somme een netwerk van fietsknooppunten op rustige weggetjes. Je kiest een startpunt, noteert een reeks nummers en volgt de bordjes. Rond de baai zijn er ook nog verschillende bewegwijzerde rondjes. Kaarten krijg je bij het toeristenbureau of op <a href="https://www.somme.fr/" target="_blank" rel="noopener">somme.fr</a>.</p>
+<p>Net als in Nederland en België heeft de Somme een netwerk van fietsknooppunten op rustige weggetjes. Je kiest een startpunt, noteert een reeks nummers en volgt de bordjes. Rond de baai zijn er ook nog verschillende bewegwijzerde rondjes. Een gratis kaart krijg je bij het toeristenbureau, of <a href="https://www.tourisme-baiedesomme.fr/itineraire/le-reseau-points-noeuds-la-somme-a-velo/" target="_blank" rel="noopener">download hem als pdf</a>.</p>
 
 <h2>Fiets huren</h2>
 <p>In Abbeville, Noyelles-sur-Mer, Saint-Valery-sur-Somme en Le Crotoy zijn verhuurders, vaak ook met e-bikes en kinderzitjes. In het hoogseizoen is reserveren verstandig. Het <a href="https://www.tourisme-baiedesomme.fr/" target="_blank" rel="noopener">toeristenbureau</a> heeft een actueel overzicht.</p>
@@ -155,7 +155,7 @@ ARTICLES = [
 <h2>Paardrijden en golf</h2>
 <ul>
   <li><strong>Paardrijden</strong>: aan de noordkant van de baai zijn maneges die buitenritten maken op Henson-paarden, ook voor beginners. Meer daarover lees je bij <a href="../baie-de-somme-en-kust/">Baie de Somme & kust</a>.</li>
-  <li><strong>Golf</strong>: in Grand-Laviers, vlak bij Abbeville, ligt een golfbaan. Een tweede vind je verder noordelijk bij Fort-Mahon.</li>
+  <li><strong>Golf</strong>: de <a href="https://www.somme-tourisme.com/activite/golf-de-belle-dune/" target="_blank" rel="noopener">Golf de Belle Dune</a> heeft 18 holes in de duinen van Fort-Mahon-Plage, ten noorden van de baai.</li>
 </ul>
 """,
     },
@@ -173,10 +173,10 @@ ARTICLES = [
 <p class="lead">Na een paar dagen strand en natuur heb je misschien zin in een stad. Abbeville ligt om de hoek, Amiens is een mooie dagtrip en langs de kust liggen historische stadjes.</p>
 
 <h2>Abbeville (ca. 8 km)</h2>
-<p>De dichtstbijzijnde stad, voor boodschappen, de markt en een terrasje. Het grote pronkstuk is de <strong>Collégiale Saint-Vulfran</strong>, een kerk in flamboyante gotiek met een indrukwekkende westgevel, gebouwd tussen de late 15e en de 17e eeuw. Abbeville werd in beide wereldoorlogen zwaar getroffen, en dat zie je aan de stad: tussen het historische erfgoed staat veel naoorlogse bouw.</p>
+<p>De dichtstbijzijnde stad, voor boodschappen, de markt en een terrasje. Het grote pronkstuk is de <strong>Collégiale Saint-Vulfran</strong>, een kerk in flamboyante gotiek met een indrukwekkende westgevel, gebouwd tussen de late 15e en de 17e eeuw. De toegang is gratis, maar op zondag en maandag en in een deel van de winter is de kerk dicht. Abbeville werd in beide wereldoorlogen zwaar getroffen, en dat zie je aan de stad: tussen het historische erfgoed staat veel naoorlogse bouw.</p>
 <ul>
   <li>Het <strong>belfort</strong> uit 1209 staat op de UNESCO-werelderfgoedlijst. Het museum Boucher-de-Perthes dat erin zit, is <em>gesloten voor verbouwing tot naar verwachting eind 2028</em>.</li>
-  <li>Op zaterdag is er markt bij de overdekte hallen.</li>
+  <li>Op donderdag en zaterdag is er markt op en rond de Place Jacques Becq.</li>
   <li>Vanaf station Abbeville gaan rechtstreekse treinen naar Parijs en Amiens.</li>
 </ul>
 
@@ -185,7 +185,7 @@ ARTICLES = [
 <h2>Amiens (ca. 60 km, zo'n 50 minuten rijden)</h2>
 <p>De hoofdstad van de Somme is een volle dag waard.</p>
 <ul>
-  <li><strong>Kathedraal Notre-Dame</strong>: de grootste kathedraal van Frankrijk, gebouwd vanaf 1220 en sinds 1981 UNESCO-werelderfgoed. Je kunt de toren beklimmen. In de zomer en in december wordt de gevel 's avonds belicht in de kleuren die hij in de middeleeuwen had.</li>
+  <li><strong>Kathedraal Notre-Dame</strong>: de grootste kathedraal van Frankrijk, gebouwd vanaf 1220 en sinds 1981 UNESCO-werelderfgoed. De torens beklim je met een gids, op vaste tijden en niet op dinsdag; reserveer vooraf. 's Avonds wordt de gevel gratis belicht in de kleuren die hij in de middeleeuwen had: in de zomer (in 2026 van half juli tot half september) en rond kerst (eind november tot eind december).</li>
   <li><strong>Les Hortillonnages</strong>: honderden moestuinen op eilandjes, verbonden door tientallen kilometers kanaal, vlak bij de binnenstad. Je bezoekt ze met een rondvaart in een traditionele platte boot, ongeveer van april tot en met oktober.</li>
   <li><strong>Quartier Saint-Leu</strong>: een oud wijkje met kanaaltjes, kleurige huizen en veel terrassen. Hier eindig je de dag.</li>
   <li>Op zaterdag is er op de Place Parmentier de <em>marché sur l'eau</em> met groente van de hortillons.</li>
@@ -198,7 +198,7 @@ ARTICLES = [
 <p>De middeleeuwse bovenstad met de stadsmuren en de Guillaumepoort is een mooie wandeling. Meer over Saint-Valery lees je bij <a href="../baie-de-somme-en-kust/">Baie de Somme & kust</a>.</p>
 
 <h2>Le Tréport, Mers-les-Bains en Eu (ca. 30 km)</h2>
-<p>Op de grens van Picardië en Normandië liggen drie "zustersteden" naast elkaar. In <strong>Le Tréport</strong> vind je een vissershaven met vismarkt en een gratis kabelspoorbaan naar de top van de kliffen. <strong>Mers-les-Bains</strong> heeft een boulevard met honderden Belle Époque-villa's, en <strong>Eu</strong> is een historisch stadje met een kasteel en een grote kerk. Prima te combineren op één dag.</p>
+<p>Op de grens van Picardië en Normandië liggen drie "zustersteden" naast elkaar. In <strong>Le Tréport</strong> vind je een vissershaven met vismarkt en een gratis kabelspoorbaan naar de top van de kliffen. <strong>Mers-les-Bains</strong> heeft een boulevard met honderden Belle Époque-villa's, en <strong>Eu</strong> is een historisch stadje met een kasteel en een grote kerk. Het kasteelmuseum is open van half maart tot begin november, behalve op dinsdag en vrijdagochtend. Prima te combineren op één dag.</p>
 
 <h2>Herinneringen aan de Eerste Wereldoorlog</h2>
 <p>Ten oosten van Amiens liggen de slagvelden van de Somme, met tal van herdenkingsplaatsen en militaire begraafplaatsen. Dichter bij huis ligt in Nolette (Noyelles-sur-Mer) een begraafplaats voor Chinese arbeiders die tijdens de oorlog voor de geallieerden werkten. Een stille, bijzondere plek.</p>
@@ -229,7 +229,7 @@ ARTICLES = [
 <h2>Zelf zeekraal plukken?</h2>
 <p>Het grootste deel van de Franse zeekraal komt uit de Baie de Somme. In de zomer staat het knapperige, zilte plantje volop op de kwelders. Lekker rauw door een salade, of kort geblancheerd bij vis. Wil je zelf plukken, let dan op:</p>
 <ul>
-  <li>Plukken mag alleen in het <strong>seizoen dat de prefectuur ieder jaar vastlegt</strong> (meestal in de zomer), en alleen een kleine hoeveelheid voor eigen gebruik.</li>
+  <li>Plukken mag alleen in het <strong>seizoen dat de prefectuur ieder jaar vastlegt</strong> (in 2026 van 1 juni tot en met 31 augustus), en alleen voor eigen gebruik: maximaal 500 gram per persoon per dag.</li>
   <li>In het natuurreservaat is al het andere plukken verboden. Andere kwelderplanten laat je dus staan.</li>
   <li>Knip de toppen af en trek de plant niet uit de grond.</li>
   <li>Let op het tij. De kwelders lopen bij vloed onder.</li>
@@ -237,7 +237,7 @@ ARTICLES = [
 <p>Twijfel je? Vraag het na bij het toeristenbureau, of koop een bakje bij de vishandel of op de markt.</p>
 
 <h2>Rommelmarkten: brocantes en vide-greniers</h2>
-<p>Van het voorjaar tot het najaar is er bijna elk weekend wel ergens in de buurt een <em>brocante</em> of <em>vide-grenier</em> (rommelmarkt), vaak met een eet- en drinkkraam erbij. Een mooie manier om in de dorpen te komen en een souvenir te vinden. Op <a href="https://brocabrac.fr/80/" target="_blank" rel="noopener">brocabrac.fr</a> staat een actuele agenda voor de Somme, te filteren op datum. Begin oktober is er in Amiens bovendien een grote <em>réderie</em>.</p>
+<p>Van het voorjaar tot het najaar is er bijna elk weekend wel ergens in de buurt een <em>brocante</em> of <em>vide-grenier</em> (rommelmarkt), vaak met een eet- en drinkkraam erbij. Een mooie manier om in de dorpen te komen en een souvenir te vinden. Op <a href="https://brocabrac.fr/80/" target="_blank" rel="noopener">brocabrac.fr</a> staat een actuele agenda voor de Somme, te filteren op datum. In april en begin oktober is er in Amiens bovendien een grote <em>réderie</em>.</p>
 
 <div class="br-box" data-brocantes hidden>
   <table>
@@ -251,9 +251,10 @@ ARTICLES = [
 
 <h2>Markten</h2>
 <ul>
-  <li><strong>Abbeville</strong>: zaterdag markt bij de overdekte hallen.</li>
+  <li><strong>Abbeville</strong>: donderdag en zaterdag, op en rond de Place Jacques Becq. Op donderdag duurt hij tot ongeveer 17:00, op zaterdag tot 14:00.</li>
   <li><strong>Amiens</strong>: zaterdag de <em>marché sur l'eau</em> in Saint-Leu, met groente uit de hortillonnages.</li>
-  <li><strong>Saint-Valery-sur-Somme</strong>: wekelijkse markt, en in de zomer ook een markt op de kade.</li>
+  <li><strong>Saint-Valery-sur-Somme</strong>: woensdag- en zondagochtend. In juli en augustus is er op vrijdagavond ook een avondmarkt langs de baai.</li>
+  <li><strong>Le Crotoy</strong>: dinsdag- en vrijdagochtend.</li>
   <li>In de zomer zijn er in veel dorpen <em>marchés nocturnes</em>: avondmarkten met eten en muziek.</li>
 </ul>
 <p>Marktdagen kunnen per seizoen verschillen. Vraag het na bij het <a href="https://www.tourisme-baiedesomme.fr/" target="_blank" rel="noopener">toeristenbureau</a> of zoek op "marché" plus de plaatsnaam.</p>
@@ -261,7 +262,7 @@ ARTICLES = [
 <h2>Boodschappen</h2>
 <ul>
   <li><strong>Supermarkten</strong>: in en rond Abbeville (ca. 6–8 km) vind je meerdere grote supermarkten en hypermarkten, ook op zondagochtend open.</li>
-  <li><strong>Bakker</strong>: in de omliggende dorpen, op een paar kilometer van het huis. Een vers stokbrood bij het ontbijt hoort erbij.</li>
+  <li><strong>Bakker</strong>: in Abbeville en in een paar dorpen in de buurt, zoals Quesnoy-le-Montant. Een vers stokbrood bij het ontbijt hoort erbij.</li>
   <li><strong>Tanken en pinnen</strong>: in Abbeville.</li>
 </ul>
 
@@ -270,7 +271,7 @@ ARTICLES = [
 
 <h2>Praktisch</h2>
 <ul>
-  <li><strong>Apotheek en dokter</strong>: de dichtstbijzijnde apotheek zit in de buurt van Abbeville. Het ziekenhuis met spoedeisende hulp staat in Abbeville.</li>
+  <li><strong>Apotheek en dokter</strong>: in Abbeville zitten meerdere apotheken, en in het dorp Huppy zit er ook een. Het ziekenhuis van Abbeville heeft een spoedeisende hulp die dag en nacht open is.</li>
   <li><strong>Noodnummer</strong>: 112 (Europees) of 15 (Franse ambulance).</li>
   <li><strong>Trein</strong>: station Abbeville heeft verbindingen met Parijs, Amiens en de kust.</li>
   <li><strong>Afstand vanuit Nederland</strong>: Utrecht – Bouillancourt is zo'n 400 km, ongeveer 4 uur rijden via België en Noord-Frankrijk.</li>
@@ -528,8 +529,8 @@ ARTICLES.insert(1, KALENDER)
 
 
 LINKS = [
-    ("Toeristenbureau Baie de Somme", "https://www.tourisme-baiedesomme.fr/", "Activiteiten, restaurants, gidsen en kantoren in Saint-Valery, Cayeux en Abbeville."),
-    ("Somme Tourisme", "https://www.somme-tourisme.com/", "Toerisme voor het hele departement, ook in het Nederlands."),
+    ("Toeristenbureau Baie de Somme", "https://www.tourisme-baiedesomme.fr/", "Activiteiten, restaurants en gidsen, ook in het Nederlands. Kantoren in Saint-Valery, Cayeux en Abbeville."),
+    ("Somme Tourisme", "https://www.somme-tourisme.com/", "Toerisme voor het hele departement, in het Frans en Engels."),
     ("Chemin de Fer de la Baie de Somme", "https://www.chemindefer-baiedesomme.fr/", "Dienstregeling en tickets van het stoomtreintje."),
     ("Parc du Marquenterre", "https://www.parcdumarquenterre.fr/", "Openingstijden en begeleide vogeltochten."),
     ("Getijden (SHOM)", "https://maree.shom.fr/", "Officiële getijdentabellen voor de Franse kust."),
