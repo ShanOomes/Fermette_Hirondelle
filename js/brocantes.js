@@ -31,7 +31,7 @@
     const a = el('a', '', b.naam);
     a.href = b.url; a.target = '_blank'; a.rel = 'noopener';
     what.append(a);
-    const extra = [b.tijd, b.kramen && `tot ${b.kramen} kramen`].filter(Boolean).join(' · ');
+    const extra = [b.tijd, b.kramen && `${b.kramen} kramen`].filter(Boolean).join(' · ');
     if (extra) what.append(el('span', 'br-sub', extra));
 
     tr.append(date, place, what);

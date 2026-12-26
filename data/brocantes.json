@@ -1,13 +1,245 @@
 {
-  "gecontroleerd": "2026-12-26",
-  "brocantes": [
-    {"datum": "2027-01-31", "plaats": "Candas", "naam": "Réderie in de zaal (binnen)", "tijd": "8:00–17:30", "kramen": 45, "km": 40, "url": "https://vide-greniers.org/evenement/699575"},
-    {"datum": "2027-03-14", "plaats": "Le Tréport", "naam": "Brocante van de judoclub, Gymnase Léo Lagrange", "km": 30, "url": "https://data.datatourisme.fr/30/655b4e51-e4ef-3696-8991-cb9b6875c622"},
-    {"datum": "2027-03-29", "plaats": "Amiens", "naam": "Réderie de la Hotoie", "tijd": "8:00–17:30", "kramen": 350, "km": 60, "url": "https://vide-greniers.org/evenement/955522"},
-    {"datum": "2027-04-11", "plaats": "Abbeville", "naam": "Brocante, Boulevard Vauban", "kramen": 150, "km": 8, "url": "https://vide-greniers.org/evenement/1050177"},
-    {"datum": "2027-05-06", "plaats": "Abbeville", "naam": "Grande réderie Courir à Abbeville", "tijd": "6:00–18:00", "kramen": 400, "km": 8, "url": "https://vide-greniers.org/evenement/1036296"},
-    {"datum": "2027-05-06", "plaats": "Buigny-l'Abbé", "naam": "Dorpsbrocante, Grande Rue", "tijd": "8:00–18:00", "kramen": 50, "km": 16, "url": "https://vide-greniers.org/evenement/1049012"},
-    {"datum": "2027-05-09", "plaats": "Abbeville", "naam": "Brocante, Esplanade Vauban", "tijd": "6:00–18:00", "kramen": 150, "km": 8, "url": "https://vide-greniers.org/evenement/1050174"},
-    {"datum": "2027-05-16", "plaats": "Doudelainville", "naam": "Dorpsbrocante bij de mairie", "tijd": "7:00–18:00", "kramen": 150, "km": 10, "url": "https://vide-greniers.org/evenement/1048925"}
-  ]
+ "gecontroleerd": "2026-12-26",
+ "bron": "https://brocabrac.fr/",
+ "brocantes": [
+  {
+   "datum": "2027-01-31",
+   "plaats": "Candas",
+   "naam": "Réderie",
+   "soort": "Vide-Grenier",
+   "km": 39,
+   "url": "https://brocabrac.fr/80/candas/1423281-rederie",
+   "tijd": "8:00–17:30",
+   "kramen": "minder dan 50"
+  },
+  {
+   "datum": "2027-03-14",
+   "plaats": "Rainneville",
+   "naam": "Réderie",
+   "soort": "Vide-Grenier",
+   "km": 48,
+   "url": "https://brocabrac.fr/80/rainneville/1419956-rederie",
+   "tijd": "9:00–16:00",
+   "kramen": "50–100"
+  },
+  {
+   "datum": "2027-03-29",
+   "plaats": "Amiens",
+   "naam": "Réderie de la hotoie",
+   "soort": "Vide-Grenier",
+   "km": 46,
+   "url": "https://brocabrac.fr/80/amiens/1422759-rederie-de-la-hotoie",
+   "tijd": "8:00–17:30",
+   "kramen": "meer dan 300"
+  },
+  {
+   "datum": "2027-04-11",
+   "plaats": "Abbeville",
+   "naam": "Vide-Grenier",
+   "soort": "Vide-Grenier",
+   "km": 9,
+   "url": "https://brocabrac.fr/80/abbeville/1420979-vide-grenier",
+   "tijd": "6:00–18:00",
+   "kramen": "100–200"
+  },
+  {
+   "datum": "2027-04-25",
+   "plaats": "Campagne-lès-Hesdin",
+   "naam": "Vide-Grenier",
+   "soort": "Vide-Grenier",
+   "km": 37,
+   "url": "https://brocabrac.fr/62/campagne-les-hesdin/1416747-vide-grenier",
+   "tijd": "6:00–18:00",
+   "kramen": "100–200"
+  },
+  {
+   "datum": "2027-04-25",
+   "plaats": "Rivery",
+   "naam": "Vide grenier",
+   "soort": "Vide-Grenier",
+   "km": 49,
+   "url": "https://brocabrac.fr/80/rivery/1269595-vide-grenier",
+   "tijd": "6:00–18:00",
+   "kramen": "50–100"
+  },
+  {
+   "datum": "2027-05-01",
+   "plaats": "Mouflers",
+   "naam": "Vide-grenier du comité des fêtes",
+   "soort": "Vide-Grenier",
+   "km": 24,
+   "url": "https://brocabrac.fr/80/mouflers/1422468-vide-grenier-du-comite-des-fetes",
+   "tijd": "6:00–18:00",
+   "kramen": "50–100"
+  },
+  {
+   "datum": "2027-05-01",
+   "plaats": "Tubersent",
+   "naam": "Brocante",
+   "soort": "Brocante",
+   "km": 47,
+   "url": "https://brocabrac.fr/62/tubersent/1423001-brocante",
+   "tijd": "7:00–18:00",
+   "kramen": "100–200"
+  },
+  {
+   "datum": "2027-05-06",
+   "plaats": "Abbeville",
+   "naam": "Brocante courir à Abbeville",
+   "soort": "Vide-Grenier",
+   "km": 9,
+   "url": "https://brocabrac.fr/80/abbeville/1412911-brocante-courir-a-abbeville",
+   "tijd": "6:00–18:00"
+  },
+  {
+   "datum": "2027-05-06",
+   "plaats": "Buigny-l'Abbé",
+   "naam": "Brocante du comité des fêtes",
+   "soort": "Vide-Grenier",
+   "km": 16,
+   "url": "https://brocabrac.fr/80/buigny-l-abbe/1420165-brocante-du-comite-des-fetes",
+   "tijd": "8:00–18:00",
+   "kramen": "minder dan 50"
+  },
+  {
+   "datum": "2027-05-06",
+   "plaats": "Occoches",
+   "naam": "Vide-Grenier",
+   "soort": "Vide-Grenier",
+   "km": 41,
+   "url": "https://brocabrac.fr/80/occoches/1421901-vide-grenier",
+   "tijd": "6:30–17:00",
+   "kramen": "50–100"
+  },
+  {
+   "datum": "2027-05-09",
+   "plaats": "Abbeville",
+   "naam": "Vide-Grenier",
+   "soort": "Vide-Grenier",
+   "km": 9,
+   "url": "https://brocabrac.fr/80/abbeville/1420980-vide-grenier",
+   "tijd": "6:00–18:00",
+   "kramen": "100–200"
+  },
+  {
+   "datum": "2027-05-16",
+   "plaats": "Doudelainville",
+   "naam": "Vide-Grenier",
+   "soort": "Vide-Grenier",
+   "km": 10,
+   "url": "https://brocabrac.fr/80/doudelainville/1420101-vide-grenier",
+   "tijd": "7:00–18:00",
+   "kramen": "100–200"
+  },
+  {
+   "datum": "2027-05-16",
+   "plaats": "Andainville",
+   "naam": "35ème réderie",
+   "soort": "Vide-Grenier",
+   "km": 22,
+   "url": "https://brocabrac.fr/80/andainville/1423013-35eme-rederie",
+   "tijd": "6:00–17:30",
+   "kramen": "100–200"
+  },
+  {
+   "datum": "2027-05-16",
+   "plaats": "Écuires",
+   "naam": "Brocante - vide-greniers",
+   "soort": "Vide-Grenier",
+   "km": 40,
+   "url": "https://brocabrac.fr/62/ecuires/1422663-brocante-vide-greniers",
+   "tijd": "8:00–18:00",
+   "kramen": "200–300"
+  },
+  {
+   "datum": "2027-05-30",
+   "plaats": "Amiens",
+   "naam": "Réderie annuelle quartier marivaux",
+   "soort": "Vide-Grenier",
+   "km": 48,
+   "url": "https://brocabrac.fr/80/amiens/1422963-rederie-annuelle-quartier-marivaux",
+   "tijd": "7:00–17:00",
+   "kramen": "100–200"
+  },
+  {
+   "datum": "2027-06-06",
+   "plaats": "Eaucourt-sur-Somme",
+   "naam": "Vide-Grenier",
+   "soort": "Vide-Grenier",
+   "km": 12,
+   "url": "https://brocabrac.fr/80/eaucourt-sur-somme/1420889-vide-grenier",
+   "tijd": "5:00–17:00",
+   "kramen": "50–100"
+  },
+  {
+   "datum": "2027-06-13",
+   "plaats": "Tilloy-lès-Conty",
+   "naam": "Réderie",
+   "soort": "Vide-Grenier",
+   "km": 49,
+   "url": "https://brocabrac.fr/80/tilloy-les-conty/1419820-rederie",
+   "tijd": "7:00–17:00",
+   "kramen": "50–100"
+  },
+  {
+   "datum": "2027-07-11",
+   "plaats": "Halloy-lès-Pernois",
+   "naam": "Vide-Grenier",
+   "soort": "Vide-Grenier",
+   "km": 35,
+   "url": "https://brocabrac.fr/80/halloy-les-pernois/1423224-vide-grenier",
+   "tijd": "6:00–18:00",
+   "kramen": "50–100"
+  },
+  {
+   "datum": "2027-07-17",
+   "plaats": "Ramburelles",
+   "naam": "Vide greniers",
+   "soort": "Vide-Grenier",
+   "km": 13,
+   "url": "https://brocabrac.fr/80/ramburelles/1411332-vide-greniers",
+   "tijd": "7:00–18:00",
+   "kramen": "50–100"
+  },
+  {
+   "datum": "2027-08-21",
+   "plaats": "Grouches-Luchuel",
+   "naam": "Réderie de la fête du village",
+   "soort": "Vide-Grenier",
+   "km": 49,
+   "url": "https://brocabrac.fr/80/grouches-luchuel/1407939-rederie-de-la-fete-du-village",
+   "tijd": "17:00–22:00",
+   "kramen": "minder dan 50"
+  },
+  {
+   "datum": "2027-08-22",
+   "plaats": "Verton",
+   "naam": "Brocante du bahot",
+   "soort": "Brocante",
+   "km": 35,
+   "url": "https://brocabrac.fr/62/verton/1398396-brocante-du-bahot",
+   "tijd": "7:00–18:00",
+   "kramen": "50–100"
+  },
+  {
+   "datum": "2027-09-19",
+   "plaats": "Salouël",
+   "naam": "Réderie de Salouël",
+   "soort": "Brocante",
+   "km": 45,
+   "url": "https://brocabrac.fr/80/salouel/1415427-rederie-de-salouel",
+   "tijd": "6:00–18:00",
+   "kramen": "meer dan 300"
+  },
+  {
+   "datum": "2027-09-26",
+   "plaats": "Rivery",
+   "naam": "Vide-Grenier",
+   "soort": "Vide-Grenier",
+   "km": 49,
+   "url": "https://brocabrac.fr/80/rivery/1315561-vide-grenier",
+   "tijd": "6:00–18:00",
+   "kramen": "50–100"
+  }
+ ]
 }

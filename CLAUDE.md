@@ -47,3 +47,4 @@ commit ahead of `main` on `reviews.json`.
 - The same prices are mirrored in the `VacationRental` JSON-LD `offers` block at the top of `index.html`. Keep both in sync.
 - Check-in / check-out times live in three places and must match: visible FAQ, FAQ JSON-LD, and VacationRental JSON-LD (`checkinTime` / `checkoutTime`).
 - Reviews auto-sync monthly from Natuurhuisje into `reviews.json` on the `live` branch.
+- Brocante agenda (`regio/eten-en-praktisch`): `data/brocantes.json` is filled from Brocabrac by `scripts/fetch-brocantes.mjs`. `.github/workflows/sync-brocantes.yml` refreshes it every quarter, straight on `live`, like the reviews. Past dates are hidden by `js/brocantes.js`.
