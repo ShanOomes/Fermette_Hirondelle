@@ -25,7 +25,7 @@ from datetime import date
 
 SITE = "https://vakantiehuishirondelle.nl"
 TODAY = date.today().isoformat()
-ASSET_VERSION = "20261221"  # verhoog na elke wijziging in css/tailwind.css of js/getij.js
+ASSET_VERSION = "20261226"  # verhoog na elke wijziging in css/tailwind.css of js/getij.js
 
 # --------------------------------------------------------------------------
 # Inhoud
@@ -238,6 +238,16 @@ ARTICLES = [
 
 <h2>Rommelmarkten: brocantes en vide-greniers</h2>
 <p>Van het voorjaar tot het najaar is er bijna elk weekend wel ergens in de buurt een <em>brocante</em> of <em>vide-grenier</em> (rommelmarkt), vaak met een eet- en drinkkraam erbij. Een mooie manier om in de dorpen te komen en een souvenir te vinden. Op <a href="https://brocabrac.fr/80/" target="_blank" rel="noopener">brocabrac.fr</a> staat een actuele agenda voor de Somme, te filteren op datum. Begin oktober is er in Amiens bovendien een grote <em>réderie</em>.</p>
+
+<div class="br-box" data-brocantes hidden>
+  <table>
+    <caption>Komende brocantes in de buurt</caption>
+    <thead><tr><th scope="col">Datum</th><th scope="col">Plaats</th><th scope="col">Wat</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p class="br-note">Een selectie, laatst gecontroleerd op <span data-br-checked></span>. Afstanden zijn bij benadering, vanaf het huis. Een markt kan verzet of afgelast worden: kijk voor vertrek even op de link. Meer data staan op <a href="https://brocabrac.fr/80/" target="_blank" rel="noopener">brocabrac.fr</a> en <a href="https://vide-greniers.org/evenements/Abbeville-80" target="_blank" rel="noopener">vide-greniers.org</a>.</p>
+</div>
+<script src="../../js/brocantes.js?v=20261226" data-root="../../" defer></script>
 
 <h2>Markten</h2>
 <ul>

@@ -1,0 +1,13 @@
+{
+  "gecontroleerd": "2026-12-26",
+  "brocantes": [
+    {"datum": "2027-01-31", "plaats": "Candas", "naam": "Réderie in de zaal (binnen)", "tijd": "8:00–17:30", "kramen": 45, "km": 40, "url": "https://vide-greniers.org/evenement/699575"},
+    {"datum": "2027-03-14", "plaats": "Le Tréport", "naam": "Brocante van de judoclub, Gymnase Léo Lagrange", "km": 30, "url": "https://data.datatourisme.fr/30/655b4e51-e4ef-3696-8991-cb9b6875c622"},
+    {"datum": "2027-03-29", "plaats": "Amiens", "naam": "Réderie de la Hotoie", "tijd": "8:00–17:30", "kramen": 350, "km": 60, "url": "https://vide-greniers.org/evenement/955522"},
+    {"datum": "2027-04-11", "plaats": "Abbeville", "naam": "Brocante, Boulevard Vauban", "kramen": 150, "km": 8, "url": "https://vide-greniers.org/evenement/1050177"},
+    {"datum": "2027-05-06", "plaats": "Abbeville", "naam": "Grande réderie Courir à Abbeville", "tijd": "6:00–18:00", "kramen": 400, "km": 8, "url": "https://vide-greniers.org/evenement/1036296"},
+    {"datum": "2027-05-06", "plaats": "Buigny-l'Abbé", "naam": "Dorpsbrocante, Grande Rue", "tijd": "8:00–18:00", "kramen": 50, "km": 16, "url": "https://vide-greniers.org/evenement/1049012"},
+    {"datum": "2027-05-09", "plaats": "Abbeville", "naam": "Brocante, Esplanade Vauban", "tijd": "6:00–18:00", "kramen": 150, "km": 8, "url": "https://vide-greniers.org/evenement/1050174"},
+    {"datum": "2027-05-16", "plaats": "Doudelainville", "naam": "Dorpsbrocante bij de mairie", "tijd": "7:00–18:00", "kramen": 150, "km": 10, "url": "https://vide-greniers.org/evenement/1048925"}
+  ]
+}
