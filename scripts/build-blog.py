@@ -38,7 +38,6 @@ BLOG = {
     "intro": "Wat we zelf meemaken rond het huis en aan de kust, met tips die je meteen kunt gebruiken.",
     "image": "@hub",
 }
-OVERVIEW = os.environ.get("BLOG_OVERZICHT", "tegels")
 
 
 def photo(value):
@@ -121,23 +120,8 @@ def overview_tiles(posts):
     return html + (f'\n        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-6">{cards}\n        </div>' if rest else "")
 
 
-def overview_list(posts):
-    rows = "".join(f"""
-          <li class="border-t border-border">
-            <a href="{p['slug']}/" class="group grid grid-cols-[minmax(0,1fr)_104px] md:grid-cols-[150px_minmax(0,1fr)_240px] gap-x-6 md:gap-x-10 gap-y-2 py-8 md:py-10 items-start">
-              <div class="col-span-2 md:col-span-1 flex md:flex-col items-center md:items-start gap-3 md:pt-2">{when(p)}{badge(p)}</div>
-              <div>
-                <h2 class="font-serif text-2xl md:text-4xl leading-snug mb-2 group-hover:text-clay-700">{escape(p['titel'])}</h2>
-                <p class="text-sm md:text-base text-muted leading-relaxed">{escape(p['beschrijving'])}</p>
-              </div>
-              <div class="overflow-hidden rounded-lg">{thumb(p, 'aspect-square md:aspect-[3/2]')}</div>
-            </a>
-          </li>""" for p in posts)
-    return f'\n        <ul class="border-b border-border">{rows}\n        </ul>'
-
-
 def overview_main(posts):
-    items = (overview_list if OVERVIEW == "lijst" else overview_tiles)(posts)
+    items = overview_tiles(posts)
     return f"""
     <section class="section !pt-10">
       <div class="container-page">
