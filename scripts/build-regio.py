@@ -33,10 +33,10 @@ ASSET_VERSION = "20270106"  # verhoog na elke wijziging in css/tailwind.css of j
 
 HUB = {
     "slug": "",
-    "title": "Wat te doen in de Baie de Somme: regiogids | Hirondelle",
-    "h1": "Wat te doen in de Baie de Somme en omgeving",
+    "title": "Baai van de Somme: wat te doen? Regiogids | Hirondelle",
+    "h1": "Wat te doen in de Baai van de Somme en omgeving",
     "overline": "Regiogids",
-    "description": "Tips rond Bouillancourt: zeehonden in de Baie de Somme, krijtrotsen bij Ault, fietsen langs de kust, Abbeville, Amiens en lokale specialiteiten.",
+    "description": "Tips voor de Baai van de Somme (Baie de Somme): zeehonden, krijtrotsen, fietsen, golf, Abbeville, Amiens en lokale specialiteiten.",
     "image": "@hub",
     "image_alt": "",
 }
@@ -46,14 +46,14 @@ ARTICLES = [
         "slug": "baie-de-somme-en-kust",
         "card_title": "Baie de Somme & de kust",
         "card_text": "Zeehonden bij Le Hourdel, het stoomtreintje, Saint-Valery, Le Crotoy en de krijtrotsen van Ault tot Mers-les-Bains.",
-        "title": "Zeehonden en kust in de Baie de Somme | Hirondelle",
-        "h1": "De Baie de Somme en de kust",
+        "title": "Zeehonden in de Baai van de Somme en de kust | Hirondelle",
+        "h1": "De Baai van de Somme en de kust",
         "overline": "Regiogids · Kust",
-        "description": "Zeehonden bij Le Hourdel, de baai oversteken met een gids, het stoomtreintje, Saint-Valery, Le Crotoy en de krijtrotsen van Ault en Mers.",
+        "description": "Baai van de Somme: zeehonden bij Le Hourdel, de baai oversteken met een gids, het stoomtreintje, Saint-Valery en de krijtrotsen van Ault.",
         "image": "@baie",
         "image_alt": "",
         "body": """
-<p class="lead">Vanuit Bouillancourt ben je in zo'n twintig minuten aan de Baie de Somme: een uitgestrekte riviermonding waar het landschap twee keer per dag verandert met eb en vloed. Hieronder onze favoriete plekken aan de kust, van noord naar zuid.</p>
+<p class="lead">Vanuit Bouillancourt ben je in zo'n twintig minuten aan de Baai van de Somme (in het Frans <em>Baie de Somme</em>): een uitgestrekte riviermonding waar het landschap twee keer per dag verandert met eb en vloed. Hieronder onze favoriete plekken aan de kust, van noord naar zuid.</p>
 
 <h2>Waarom de Baie de Somme zo bijzonder is</h2>
 <p>De baai heeft het label <strong>Grand Site de France</strong> en hoort bij de club van "mooiste baaien ter wereld". Ze is ook een beschermd wetland van internationaal belang (Ramsar). Bij eb valt een enorme vlakte van zand, slik en kwelders droog. Bij vloed loopt alles weer vol en drijven de vogels het land in. Er leeft de grootste kolonie gewone zeehonden van Frankrijk. Op de kwelders grazen schapen, en de goudkleurige Henson-paarden zijn hier speciaal voor ritten door de baai gefokt. Alles draait hier om het getij. Daarom hebben we daar een aparte pagina over gemaakt, met een interactieve illustratie: <a href="../eb-en-vloed/">Eb en vloed in de baai</a>.</p>
@@ -114,10 +114,10 @@ ARTICLES = [
         "slug": "fietsen-en-wandelen",
         "card_title": "Fietsen & wandelen",
         "card_text": "De Vélomaritime langs de kust, de vlakke route langs de Somme en knooppunten. Plus golf, strandzeilen en spoorfietsen.",
-        "title": "Fietsen en wandelen rond de Baie de Somme | Hirondelle",
-        "h1": "Fietsen en wandelen rond de Baie de Somme",
+        "title": "Fietsen en wandelen: Baai van de Somme | Hirondelle",
+        "h1": "Fietsen en wandelen rond de Baai van de Somme",
         "overline": "Regiogids · Actief",
-        "description": "Fietsen langs de Baie de Somme via de Vélomaritime en het Sommekanaal, knooppunten, fietsverhuur en mooie wandelingen langs de kliffen.",
+        "description": "Fietsen rond de Baai van de Somme via de Vélomaritime en het Sommekanaal, met knooppunten, wandelingen langs de kliffen en golf.",
         "image": "@fiets",
         "image_alt": "",
         "body": """
@@ -172,7 +172,7 @@ ARTICLES = [
         "card_title": "Steden & cultuur",
         "card_text": "Abbeville op 11 km, Amiens met zijn kathedraal en drijvende tuinen, en de middeleeuwse stad van Saint-Valery.",
         "title": "Amiens, Abbeville en meer: dagtrips in de Somme | Hirondelle",
-        "h1": "Steden en cultuur rond de Baie de Somme",
+        "h1": "Steden en cultuur rond de Baai van de Somme",
         "overline": "Regiogids · Steden",
         "description": "Dagtrips vanuit Bouillancourt: de kathedraal en hortillonnages van Amiens, Abbeville, Saint-Valery en de villa's van Mers-les-Bains.",
         "image": "@amiens",
@@ -226,7 +226,7 @@ ARTICLES = [
         "title": "Eten, markten en praktische tips in de Somme | Hirondelle",
         "h1": "Eten, markten en praktische tips",
         "overline": "Regiogids · Praktisch",
-        "description": "Proef agneau de prés-salés en zeekraal, vind markten en brocantes, en lees waar je boodschappen doet rond Bouillancourt en de Baie de Somme.",
+        "description": "Proef agneau de prés-salés en zeekraal, vind markten en brocantes, en lees waar je boodschappen doet rond de Baai van de Somme.",
         "image": "@sal",
         "image_alt": "",
         "body": """
@@ -296,7 +296,7 @@ ARTICLES = [
 ]
 
 TIDE_BODY = r"""
-<p class="lead">In de Baie de Somme bepaalt het getij wat je kunt doen. Twee keer per dag loopt de baai bijna helemaal leeg en weer vol. Een volledige cyclus duurt ruim 12 uur. Hieronder zie je hoe het getij er nu voor staat.</p>
+<p class="lead">In de Baai van de Somme (<em>Baie de Somme</em>) bepaalt het getij wat je kunt doen. Twee keer per dag loopt de baai bijna helemaal leeg en weer vol. Een volledige cyclus duurt ruim 12 uur. Hieronder zie je hoe het getij er nu voor staat.</p>
 
 
 <h2>Het getij nu</h2>
@@ -464,10 +464,10 @@ TIDE = {
     "slug": "eb-en-vloed",
     "card_title": "Eb en vloed in de baai",
     "card_text": "Het getij van dit moment, hoog- en laagwater van vandaag en morgen, en een interactieve uitleg van wat je wanneer kunt doen.",
-    "title": "Getijden Baie de Somme: eb en vloed nu | Hirondelle",
-    "h1": "Eb en vloed in de Baie de Somme",
+    "title": "Getijden Baai van de Somme: eb en vloed nu | Hirondelle",
+    "h1": "Eb en vloed in de Baai van de Somme",
     "overline": "Regiogids · Getijden",
-    "description": "Het getij in de Baie de Somme nu: hoog- en laagwater van vandaag en morgen, plus het beste moment voor zeehonden, vogels en de oversteek.",
+    "description": "Het getij in de Baai van de Somme nu: hoog- en laagwater van vandaag en morgen, plus het beste moment voor zeehonden, vogels en de oversteek.",
     "image": "images/regio-getij.svg",
     "image_alt": "Illustratie van golven in de Baie de Somme",
     "body": TIDE_BODY,
@@ -532,10 +532,10 @@ KALENDER = {
     "slug": "kalender",
     "card_title": "Kalender: feestdagen en evenementen",
     "card_text": "Kies je data en zie wat er speelt: Franse feestdagen, schoolvakanties, evenementen, brocantes en wanneer winkels dicht zijn.",
-    "title": "Feestdagen en evenementen Baie de Somme | Hirondelle",
-    "h1": "Feestdagen, evenementen en openingstijden in de Baie de Somme",
+    "title": "Evenementen Baai van de Somme en feestdagen | Hirondelle",
+    "h1": "Feestdagen, evenementen en openingstijden in de Baai van de Somme",
     "overline": "Regiogids · Kalender",
-    "description": "Franse feestdagen, schoolvakanties, evenementen en brocantes rond de Baie de Somme. En: wanneer zijn winkels in Frankrijk dicht?",
+    "description": "Franse feestdagen, schoolvakanties, evenementen en brocantes rond de Baai van de Somme. En: wanneer zijn winkels in Frankrijk dicht?",
     "image": "images/regio-kalender.svg",
     "image_alt": "Illustratie van een kalender boven de Baie de Somme",
     "body": KALENDER_BODY,
@@ -797,7 +797,7 @@ def page(*, depth, slug_path, title, h1, overline, description, image, image_alt
       <div class="container-page text-center max-w-2xl">
         <p class="overline mb-3">Logeren in de regio</p>
         <h2 class="text-3xl md:text-4xl mb-4">Uitvalsbasis: Vakantiehuis Hirondelle</h2>
-        <p class="text-muted mb-8">Een sfeervolle fermette voor 4 personen in Bouillancourt, met tuin, open haard en wifi. Op zo'n 20 minuten van de Baie de Somme en de krijtrotsen.</p>
+        <p class="text-muted mb-8">Een sfeervolle fermette voor 4 personen in Bouillancourt, met tuin, open haard en wifi. Op zo'n 20 minuten van de Baai van de Somme en de krijtrotsen.</p>
         <div class="flex flex-col sm:flex-row gap-3 justify-center">
           <a href="{anchor('boeken')}" class="btn-primary">Beschikbaarheid & boeken</a>
           <a href="{anchor('huis')}" class="btn-secondary">Bekijk het huis</a>
