@@ -1,7 +1,7 @@
 // De getijdenkaart op /regio/eb-en-vloed/ (#getij-kaart): het water op de kust van Ault tot Fort-Mahon,
 // per tijdstip, en wat het tij per plek betekent. Het getij komt van js/getij.js (event 'getij').
 // images/regio/getijdenkaart-diepte.png zegt per punt bij welke waterstand het onderloopt, gemeten met
-// satellietfoto's (scripts/build-getijdenkaart.py). Hoogste gemeten stand: 8,8 m. Kwelders daarboven blijven dus droog.
+// satellietfoto's (scripts/build-getijdenkaart.py). Kwelders die pas boven de hoogste foto (zo'n 8,8 m) onderlopen, blijven droog.
 (function () {
   const box = document.getElementById('getij-kaart');
   if (!box) return;

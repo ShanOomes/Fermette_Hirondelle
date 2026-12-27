@@ -16,6 +16,7 @@ Gebruik:
 Tekst aanpassen? Pas de PAGES-lijst hieronder aan en draai het script opnieuw,
 daarna `npm run build:css`.
 """
+import hashlib
 import json
 import os
 import re
@@ -322,7 +323,7 @@ TIDE_BODY = r"""
 <h2>Waar staat het water?</h2>
 <p>De kaart laat zien waar het water staat, van Ault tot Fort-Mahon. Hij staat op dit moment. Geel is een goed moment voor die plek, rood betekent opletten.</p>
 <div id="getij-kaart" class="gk not-prose" hidden>
-  <div class="gk-map" data-photo="../../images/regio/getijdenkaart.webp" data-depth="../../images/regio/getijdenkaart-diepte.png">
+  <div class="gk-map" data-photo="../../images/regio/getijdenkaart.webp?v=[[KAARTVERSIE]]" data-depth="../../images/regio/getijdenkaart-diepte.png?v=[[KAARTVERSIE]]">
     <canvas role="img" aria-label="Satellietkaart van de kust van Ault tot Fort-Mahon, met het water op het gekozen tijdstip"></canvas>
     <div class="gk-pins"></div>
     <p class="gk-klok"><b class="gk-tijd"></b><span class="gk-fase"></span></p>
@@ -345,7 +346,7 @@ TIDE_BODY = r"""
     <li><button type="button" data-plek="cayeux"><i class="gk-dot"></i><strong>Cayeux</strong><span class="gk-status"></span><span class="gk-uitleg">Rond laagwater komt er zand vrij voor het kiezelstrand.</span></button></li>
     <li><button type="button" data-plek="ault"><i class="gk-dot"></i><strong>Ault</strong><span class="gk-status"></span><span class="gk-uitleg">Rond laagwater is het strand op zijn breedst. Loop niet onder de kliffen: opkomend water kan je insluiten en er vallen stenen.</span></button></li>
     </ul>
-    <p class="gk-bron">De tijden gelden voor de ingang van de baai. Per plek kan het ongeveer 15 minuten schelen. Bij de allerhoogste getijden lopen ook de kwelders onder; dat zie je niet op de kaart. Wind en luchtdruk tellen hier niet mee. Gebruik de kaart niet om zelf de baai over te steken. Het water is afgeleid uit 15 satellietfoto's uit 2026 (bewerkte Copernicus Sentinel-gegevens).</p>
+    <p class="gk-bron">De tijden gelden voor de ingang van de baai. Per plek kan het ongeveer 15 minuten schelen. Bij de allerhoogste getijden lopen ook de kwelders onder; dat zie je niet op de kaart. Wind en luchtdruk tellen hier niet mee. Gebruik de kaart niet om zelf de baai over te steken. Het water is afgeleid uit [[OPNAMES]] (bewerkte Copernicus Sentinel-gegevens).</p>
   </div>
 </div>
 <script src="../../js/getij-kaart.js?v=20270107" defer></script>
@@ -357,6 +358,15 @@ TIDE_BODY = r"""
 <p>In Frankrijk wordt de kracht van het getij uitgedrukt in een <strong>coëfficiënt</strong> tussen 20 en 120. Hoe hoger het getal, hoe groter het verschil tussen eb en vloed. Onder de 70 heet het <em>morte-eau</em> (doodtij), daarboven <em>vive-eau</em> (springtij). Rond en boven de 100 spreken de Fransen van <em>grandes marées</em>. De baai loopt dan extra ver leeg en de vloed komt extra snel en hoog. Dat is spectaculair om vanaf de kade te zien, maar wees op het strand en de kwelders extra voorzichtig.</p>
 <p class="note"><i class="fa-solid fa-triangle-exclamation"></i> Voor de baai geldt een vaste regel: wees er uiterlijk 3,5 uur voor hoogwater uit en wacht na hoogwater minstens 1 uur (<a href="https://www.cross-grisnez.mer.gouv.fr/IMG/pdf/baie_de_somme-1.pdf" target="_blank" rel="noopener">CROSS Gris-Nez</a>). Het water komt snel en via geulen achter je langs, dus steek nooit zonder gids over. In nood op zee of op het strand bel je 196.</p>
 """
+
+# Het bijschrift en de versie van de kaartbeelden volgen data/getijdenkaart.json (scripts/build-getijdenkaart.py)
+with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "getijdenkaart.json")) as f:
+    _passes = sorted(json.load(f)["opnames"].values())
+_years = sorted({p[:4] for p in _passes})
+_version = hashlib.md5(b"".join(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "images", "regio", n), "rb").read()
+                                for n in ("getijdenkaart.webp", "getijdenkaart-diepte.png"))).hexdigest()[:8]
+TIDE_BODY = (TIDE_BODY.replace("[[OPNAMES]]", f"{len(_passes)} satellietfoto's uit {' en '.join(_years)}")
+             .replace("[[KAARTVERSIE]]", _version))
 
 TIDE = {
     "slug": "eb-en-vloed",
