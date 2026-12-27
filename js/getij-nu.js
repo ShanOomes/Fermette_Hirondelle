@@ -181,6 +181,7 @@
     if (!b) return;
     selected = +b.dataset.k;
     render();
+    document.dispatchEvent(new CustomEvent('getij-dag', { detail: { t: midnight(selected) + DAY / 2, vandaag: !selected } })); // js/getij-kaart.js gaat mee
   });
 
   drawScene();

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Getijden Baai van de Somme: eb en vloed nu | Hirondelle</title>
-  <meta name="description" content="Het getij in de Baai van de Somme nu: hoog- en laagwater van vandaag en morgen, plus het beste moment voor zeehonden, vogels en de oversteek.">
+  <meta name="description" content="Het getij in de Baai van de Somme nu, met een kaart van Ault tot Fort-Mahon en het beste moment voor zeehonden, vogels en de oversteek.">
   <link rel="canonical" href="https://vakantiehuishirondelle.nl/regio/eb-en-vloed/">
   <meta name="robots" content="index,follow,max-image-preview:large">
 
@@ -15,7 +15,7 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://vakantiehuishirondelle.nl/regio/eb-en-vloed/">
   <meta property="og:title" content="Getijden Baai van de Somme: eb en vloed nu | Hirondelle">
-  <meta property="og:description" content="Het getij in de Baai van de Somme nu: hoog- en laagwater van vandaag en morgen, plus het beste moment voor zeehonden, vogels en de oversteek.">
+  <meta property="og:description" content="Het getij in de Baai van de Somme nu, met een kaart van Ault tot Fort-Mahon en het beste moment voor zeehonden, vogels en de oversteek.">
   <meta property="og:image" content="https://vakantiehuishirondelle.nl/images/regio-getij.svg">
   <meta property="og:image:alt" content="Illustratie van golven in de Baie de Somme">
   <meta property="og:locale" content="nl_NL">
@@ -28,7 +28,7 @@
   <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous"></noscript>
 
-  <link rel="stylesheet" href="../../css/tailwind.css?v=20270106">
+  <link rel="stylesheet" href="../../css/tailwind.css?v=20270107">
 
   <script type="application/ld+json">
 [
@@ -60,7 +60,7 @@
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "Eb en vloed in de Baai van de Somme",
-    "description": "Het getij in de Baai van de Somme nu: hoog- en laagwater van vandaag en morgen, plus het beste moment voor zeehonden, vogels en de oversteek.",
+    "description": "Het getij in de Baai van de Somme nu, met een kaart van Ault tot Fort-Mahon en het beste moment voor zeehonden, vogels en de oversteek.",
     "image": "https://vakantiehuishirondelle.nl/images/regio-getij.svg",
     "inLanguage": "nl",
     "dateModified": "2026-12-27",
@@ -169,148 +169,46 @@
     <p class="gn-src"><span class="gn-weer-bron" hidden>Weer: <a href="https://www.data.gouv.fr/datasets/donnees-de-modele-de-surcote-oceanique-hycom2d-warp-resolution-0-04deg" target="_blank" rel="noopener">Météo-France</a>, bijgewerkt <span class="gn-weer-tijd"></span>. De verdeling tussen wind en luchtdruk is een schatting. Waarschuwingen: <a href="https://vigilance.meteofrance.fr/" target="_blank" rel="noopener">Vigilance</a>.</span> Getij: zelf berekend met metingen van de Shom in Dieppe en Boulogne-sur-Mer (<a href="https://dx.doi.org/10.17183/REFMAR#RONIM" target="_blank" rel="noopener">REFMAR</a>, Licence Ouverte 2.0), ongeveer ±15 minuten en niet geschikt voor de scheepvaart. Officiële tijden: <a href="https://maree.shom.fr/" target="_blank" rel="noopener">maree.shom.fr</a>.</p>
   </div>
 </div>
-<script src="../../js/getij-nu.js?v=20270106" defer></script>
+<script src="../../js/getij-nu.js?v=20270107" defer></script>
 <noscript><p>Zet JavaScript aan om het getij van dit moment te zien, of bekijk de officiële tijden op <a href="https://maree.shom.fr/">maree.shom.fr</a>.</p></noscript>
 
-<h2>Speel met het getij</h2>
-<p>Hieronder zie je wat het tij met de baai doet. De schuif staat op dit moment; sleep hem of druk op afspelen.</p>
-<div class="tide-widget not-prose" id="tide">
-  <svg viewBox="0 0 800 440" role="img" aria-labelledby="tide-title tide-desc" class="tide-map">
-    <title id="tide-title">Schematische kaart van de Baie de Somme bij wisselend tij</title>
-    <desc id="tide-desc">Een vereenvoudigde kaart met de zee links, Le Crotoy en het Parc du Marquenterre aan de noordkant, Saint-Valery-sur-Somme en Le Hourdel aan de zuidkant. Met de schuifregelaar zie je de baai leeglopen en vollopen.</desc>
-    <defs>
-      <linearGradient id="t-sea" x1="0" x2="1"><stop offset="0" stop-color="#5E8A9B"/><stop offset="1" stop-color="#7FA7B5"/></linearGradient>
-      <pattern id="t-marsh" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#B9C2A3"/><path d="M1 7 L2 4 M5 7 L6 3" stroke="#8E9C78" stroke-width="1"/></pattern>
-    </defs>
-    <!-- sea -->
-    <rect x="0" y="0" width="800" height="440" fill="url(#t-sea)"/>
-    <!-- bay bottom (sand / mud) -->
-    <path d="M120 150 C220 120 330 120 430 140 C520 155 600 175 700 200 L800 205 L800 250 L700 262 C600 290 520 320 430 330 C320 345 220 330 120 300 Z" fill="#E6D6B8"/>
-    <!-- salt marsh (kwelders) along edges -->
-    <path d="M430 140 C520 155 600 175 700 200 L800 205 L800 214 L700 212 C610 192 530 178 440 166 Z" fill="url(#t-marsh)"/>
-    <path d="M440 318 C530 306 610 282 700 252 L800 250 L800 240 L700 244 C600 272 520 296 430 306 Z" fill="url(#t-marsh)"/>
-    <!-- sandbanks: appear at low water -->
-    <g id="t-banks" fill="#F1E6CF">
-      <ellipse cx="230" cy="250" rx="70" ry="22"/>
-      <ellipse cx="330" cy="190" rx="60" ry="16"/>
-      <ellipse cx="420" cy="265" rx="55" ry="15"/>
-      <ellipse cx="170" cy="200" rx="40" ry="12"/>
-    </g>
-    <!-- the Somme channel: always wet -->
-    <path d="M800 228 C720 230 660 222 600 232 C520 246 470 262 400 238 C330 214 290 225 240 222 C190 219 150 228 110 225" fill="none" stroke="#6E98A7" stroke-width="10" stroke-linecap="round"/>
-    <!-- water over the bay: opacity follows the tide -->
-    <path id="t-water" d="M120 150 C220 120 330 120 430 140 C520 155 600 175 700 200 L800 205 L800 250 L700 262 C600 290 520 320 430 330 C320 345 220 330 120 300 Z" fill="#7FA7B5"/>
-    <!-- walkers' crossing (low water only) -->
-    <path id="t-cross" d="M470 150 C470 200 480 250 520 305" fill="none" stroke="#2B2420" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>
-    <!-- seals -->
-    <g id="t-seals" fill="#6B6460">
-      <ellipse cx="210" cy="246" rx="9" ry="4"/><ellipse cx="232" cy="252" rx="8" ry="3.5"/><ellipse cx="252" cy="244" rx="9" ry="4"/>
-      <ellipse cx="160" cy="198" rx="8" ry="3.5"/><ellipse cx="180" cy="203" rx="7" ry="3"/>
-    </g>
-    <!-- land -->
-    <path d="M120 150 C220 120 330 120 430 140 C520 155 600 175 700 200 L800 205 L800 0 L150 0 C140 50 125 100 120 150 Z" fill="#CFD6BF"/>
-    <path d="M120 300 C220 330 320 345 430 330 C520 320 600 290 700 262 L800 250 L800 440 L60 440 C90 400 110 350 120 300 Z" fill="#CFD6BF"/>
-    <!-- dunes / pine forest of Marquenterre -->
-    <g fill="#9AA889"><circle cx="190" cy="105" r="10"/><circle cx="210" cy="112" r="8"/><circle cx="240" cy="104" r="11"/><circle cx="270" cy="110" r="9"/></g>
-    <!-- birds (gather at the Marquenterre shore at high water) -->
-    <g id="t-birds" fill="none" stroke="#2B2420" stroke-width="1.6" stroke-linecap="round">
-      <path d="M180 80 q5 -5 10 0 q5 -5 10 0"/><path d="M215 66 q4 -4 8 0 q4 -4 8 0"/><path d="M250 86 q5 -5 10 0 q5 -5 10 0"/><path d="M290 70 q4 -4 8 0 q4 -4 8 0"/>
-    </g>
-    <!-- places -->
-    <g font-family="Inter, system-ui, sans-serif" font-size="18" fill="#2B2420" font-weight="500">
-      <circle cx="455" cy="146" r="5" fill="#A87567"/><text x="465" y="132">Le Crotoy</text>
-      <text x="170" y="40" font-size="16" fill="#4B5A3F">Parc du Marquenterre</text>
-      <circle cx="540" cy="312" r="5" fill="#A87567"/><text x="470" y="345">Saint-Valery-sur-Somme</text>
-      <circle cx="128" cy="300" r="5" fill="#A87567"/><text x="20" y="335">Le Hourdel</text>
-      <text x="330" y="372" font-size="16" fill="#4B5A3F">Cap Hornu</text>
-      <text x="22" y="210" font-size="17" fill="#F4EFE6" font-style="italic">La Manche</text>
-      <text x="700" y="232" font-size="16" fill="#F4EFE6" font-style="italic">Somme</text>
-      <text x="570" y="410" font-size="15" fill="#4B5A3F">→ Abbeville · Bouillancourt</text>
-    </g>
-  </svg>
-
-  <div class="tide-panel">
-   <div class="tide-ctrl">
-    <div class="tide-head">
-      <p class="tide-phase" id="tide-phase">Laagwater</p>
-      <p class="tide-time" id="tide-time">6 uur na hoogwater</p>
-    </div>
-    <svg viewBox="0 0 300 60" class="tide-curve" aria-hidden="true">
-      <path id="tide-curve" fill="none" stroke="#A87567" stroke-width="2"/>
-      <line x1="0" y1="58" x2="300" y2="58" stroke="#E8DFD6"/>
-      <circle id="tide-dot" r="5" fill="#2B2420"/>
-    </svg>
-    <label for="tide-range" class="sr-only">Uren na hoogwater</label>
-    <input type="range" id="tide-range" min="0" max="12.4" step="0.05" value="6">
-    <div class="tide-scale"><span>Hoogwater</span><span>Laagwater</span><span>Hoogwater</span></div>
-    <button type="button" id="tide-play" class="btn-secondary text-sm !py-2 !px-4"><i class="fa-solid fa-play text-xs"></i> <span>Speel het getij af</span></button>
-   </div>
-   <div class="tide-info">
-    <p class="tide-tip" id="tide-tip"></p>
-    <p class="tide-note">Vereenvoudigde illustratie. De echte tijden van vandaag staan hierboven.</p>
+<h2>Waar staat het water?</h2>
+<p>De kaart laat zien waar het water staat, van Ault tot Fort-Mahon. Hij staat op dit moment. Geel is een goed moment voor die plek, rood betekent opletten.</p>
+<div id="getij-kaart" class="gk not-prose" hidden>
+  <div class="gk-map" data-photo="../../images/regio/getijdenkaart.webp" data-depth="../../images/regio/getijdenkaart-diepte.png">
+    <canvas role="img" aria-label="Satellietkaart van de kust van Ault tot Fort-Mahon, met het water op het gekozen tijdstip"></canvas>
+    <div class="gk-pins"></div>
+    <p class="gk-klok"><b class="gk-tijd"></b><span class="gk-fase"></span></p>
+    <button type="button" class="gk-alles" hidden>Hele kust</button>
   </div>
+  <div class="gk-body">
+    <div class="gk-knoppen">
+      <button type="button" data-stap="-1" aria-label="Vorige dag">‹</button><span class="gk-dag"></span><button type="button" data-stap="1" aria-label="Volgende dag">›</button>
+      <button type="button" class="gk-naar-nu">Nu</button><button type="button" class="gk-speel" aria-label="Afspelen"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg></button>
+    </div>
+    <div class="gk-lijn"><input type="range" min="0" max="1440" step="5" aria-label="Tijd van de dag"><svg aria-hidden="true"></svg></div>
+    <p class="gk-hint"></p>
+    <p class="gk-baai"><strong></strong><span></span></p>
+    <ul class="gk-list">
+    <li><button type="button" data-plek="fort-mahon"><i class="gk-dot"></i><strong>Fort-Mahon</strong><span class="gk-status"></span><span class="gk-uitleg">Rond laagwater is het strand op zijn breedst.</span></button></li>
+    <li><button type="button" data-plek="marquenterre" data-naam="Marquenterre"><i class="gk-dot"></i><strong>Parc du Marquenterre</strong><span class="gk-status"></span><span class="gk-uitleg">Rond hoogwater duwt het water de vogels naar de oever. Dat is het beste moment voor de kijkhutten.</span></button></li>
+    <li><button type="button" data-plek="le-crotoy"><i class="gk-dot"></i><strong>Le Crotoy</strong><span class="gk-status"></span><span class="gk-uitleg">Rond laagwater valt de baai tot ver uit de kust droog. De oversteek doe je met een gids.</span></button></li>
+    <li><button type="button" data-plek="le-hourdel"><i class="gk-dot"></i><strong>Le Hourdel</strong><span class="gk-status"></span><span class="gk-uitleg">Bij afgaand tij en rond laagwater liggen de zeehonden op de zandbanken. Kijk vanaf de kant en houd afstand.</span></button></li>
+    <li><button type="button" data-plek="saint-valery"><i class="gk-dot"></i><strong>Saint-Valery</strong><span class="gk-status"></span><span class="gk-uitleg">Rond hoogwater staat de baai vol. Mooi vanaf de boulevard, zeker bij zonsondergang.</span></button></li>
+    <li><button type="button" data-plek="cayeux"><i class="gk-dot"></i><strong>Cayeux</strong><span class="gk-status"></span><span class="gk-uitleg">Rond laagwater komt er zand vrij voor het kiezelstrand.</span></button></li>
+    <li><button type="button" data-plek="ault"><i class="gk-dot"></i><strong>Ault</strong><span class="gk-status"></span><span class="gk-uitleg">Rond laagwater is het strand op zijn breedst. Loop niet onder de kliffen: opkomend water kan je insluiten en er vallen stenen.</span></button></li>
+    </ul>
+    <p class="gk-bron">De tijden gelden voor de ingang van de baai. Per plek kan het ongeveer 15 minuten schelen. Bij de allerhoogste getijden lopen ook de kwelders onder; dat zie je niet op de kaart. Wind en luchtdruk tellen hier niet mee. Gebruik de kaart niet om zelf de baai over te steken. Het water is afgeleid uit 15 satellietfoto's uit 2026 (bewerkte Copernicus Sentinel-gegevens).</p>
   </div>
 </div>
+<script src="../../js/getij-kaart.js?v=20270107" defer></script>
+<p>Meer over deze plekken lees je bij <a href="../baie-de-somme-en-kust/">Baie de Somme &amp; de kust</a>.</p>
 
 <figure class="regio-fig"><img src="../../images/regio/getij.webp" alt="Geulen en zandplaten bij Le Hourdel bij laagwater" loading="lazy" width="1280" height="853"><figcaption>Bij laagwater komen bij Le Hourdel geulen en zandplaten droog te liggen. <span class="credit">Foto: <a href="https://commons.wikimedia.org/wiki/File:Le_Hourdel%2C_mar%C3%A9e_basse_-_002.jpg" target="_blank" rel="noopener">Paul.schrepfer</a> via Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl" target="_blank" rel="noopener license">CC BY-SA 4.0</a></span></figcaption></figure>
 
-<h2>Wat doe je wanneer?</h2>
-<ul>
-  <li><strong>Rond hoogwater</strong> duwt het water de vogels naar de oever. Dat is het beste moment voor de kijkhutten van het <a href="../baie-de-somme-en-kust/">Parc du Marquenterre</a>, en voor de boulevard van Saint-Valery bij zonsondergang.</li>
-  <li><strong>Bij afgaand tij</strong> komen de zandbanken droog en de zeehonden erop liggen. Rijd dan naar Le Hourdel.</li>
-  <li><strong>Rond laagwater</strong> ligt de baai bijna droog. Dit is het moment voor zeehonden kijken, wandelen over het strand en de oversteek met een gids.</li>
-  <li><strong>Bij opkomend tij</strong> moet je van het slik af. Het water komt snel en via geulen achter je langs.</li>
-</ul>
-
 <h2>Grote getijden en de coëfficiënt</h2>
 <p>In Frankrijk wordt de kracht van het getij uitgedrukt in een <strong>coëfficiënt</strong> tussen 20 en 120. Hoe hoger het getal, hoe groter het verschil tussen eb en vloed. Onder de 70 heet het <em>morte-eau</em> (doodtij), daarboven <em>vive-eau</em> (springtij). Rond en boven de 100 spreken de Fransen van <em>grandes marées</em>. De baai loopt dan extra ver leeg en de vloed komt extra snel en hoog. Dat is spectaculair om vanaf de kade te zien, maar wees op het strand en de kwelders extra voorzichtig.</p>
-<p class="note"><i class="fa-solid fa-triangle-exclamation"></i> Ga bij opkomend tij nooit de baai in, en steek nooit zonder gids over. Kijk voor vertrek naar de getijden en houd een ruime marge aan.</p>
-
-<script>
-(function () {
-  var root = document.getElementById('tide'); if (!root) return;
-  var P = 12.42;
-  var range = document.getElementById('tide-range'), play = document.getElementById('tide-play');
-  var water = document.getElementById('t-water'), banks = document.getElementById('t-banks'),
-      seals = document.getElementById('t-seals'), birds = document.getElementById('t-birds'),
-      cross = document.getElementById('t-cross'), dot = document.getElementById('tide-dot'),
-      curve = document.getElementById('tide-curve'),
-      phaseEl = document.getElementById('tide-phase'), timeEl = document.getElementById('tide-time'),
-      tipEl = document.getElementById('tide-tip');
-  function level(h) { return (Math.cos(2 * Math.PI * h / P) + 1) / 2; }
-  var d = ''; for (var i = 0; i <= 60; i++) { var h = P * i / 60; d += (i ? 'L' : 'M') + (300 * i / 60).toFixed(1) + ' ' + (56 - 50 * level(h)).toFixed(1) + ' '; }
-  curve.setAttribute('d', d);
-  var phases = [
-    { to: 1.5, name: 'Hoogwater', tip: 'De baai staat vol. De vogels worden naar de oever gedreven: ga naar de kijkhutten van het Parc du Marquenterre, of wandel over de boulevard van Saint-Valery.' },
-    { to: 4.6, name: 'Afgaand tij', tip: 'Het water trekt zich terug en de eerste zandbanken vallen droog. Rijd nu naar Le Hourdel: de zeehonden gaan zo op de banken liggen.' },
-    { to: 7.8, name: 'Laagwater', tip: 'De baai ligt bijna droog. De zeehonden liggen op de zandbanken, en dit is het moment voor de oversteek te voet, met een gids.' },
-    { to: 10.9, name: 'Opkomend tij', tip: 'Het water komt terug, sneller dan je denkt. Ga op tijd van het slik af. Bij hele grote getijden rolt er soms een vloedgolf de baai in.' },
-    { to: 99, name: 'Hoogwater', tip: 'De baai loopt weer vol. De vogels verzamelen zich langs de oever: een mooi moment voor het Parc du Marquenterre.' }
-  ];
-  function render(h) {
-    var l = level(h);
-    water.style.opacity = (0.08 + 0.92 * l).toFixed(3);
-    banks.style.opacity = Math.max(0, Math.min(1, (0.75 - l) * 2.2)).toFixed(3);
-    seals.style.opacity = Math.max(0, Math.min(1, (0.4 - l) * 4)).toFixed(3);
-    cross.style.opacity = Math.max(0, Math.min(1, (0.25 - l) * 5)).toFixed(3);
-    birds.style.opacity = Math.max(0, Math.min(1, (l - 0.6) * 3)).toFixed(3);
-    dot.setAttribute('cx', (300 * h / P).toFixed(1)); dot.setAttribute('cy', (56 - 50 * l).toFixed(1));
-    var p = phases.filter(function (x) { return h < x.to; })[0];
-    phaseEl.textContent = p.name; tipEl.textContent = p.tip;
-    var hh = Math.floor(h), mm = Math.round((h - hh) * 60); if (mm === 60) { hh++; mm = 0; }
-    timeEl.textContent = (h < 0.05 ? 'Hoogwater' : hh + ' u ' + (mm < 10 ? '0' : '') + mm + ' na hoogwater');
-  }
-  range.addEventListener('input', function () { stop(); render(+range.value); });
-  var timer = null;
-  function stop() { if (timer) { clearInterval(timer); timer = null; play.querySelector('span').textContent = 'Speel het getij af'; play.querySelector('i').className = 'fa-solid fa-play text-xs'; } }
-  play.addEventListener('click', function () {
-    if (timer) { stop(); return; }
-    play.querySelector('span').textContent = 'Pauzeer'; play.querySelector('i').className = 'fa-solid fa-pause text-xs';
-    timer = setInterval(function () { var v = (+range.value + 0.05) % P; range.value = v; render(v); }, 60);
-  });
-  render(+range.value);
-})();
-</script>
+<p class="note"><i class="fa-solid fa-triangle-exclamation"></i> Voor de baai geldt een vaste regel: wees er uiterlijk 3,5 uur voor hoogwater uit en wacht na hoogwater minstens 1 uur (<a href="https://www.cross-grisnez.mer.gouv.fr/IMG/pdf/baie_de_somme-1.pdf" target="_blank" rel="noopener">CROSS Gris-Nez</a>). Het water komt snel en via geulen achter je langs, dus steek nooit zonder gids over. In nood op zee of op het strand bel je 196.</p>
 
           <p class="text-xs text-muted mt-10">Laatst bijgewerkt: 2026-12-27. Openingstijden en dienstregelingen veranderen per seizoen; controleer ze voor vertrek.</p>
         </article>
@@ -367,7 +265,7 @@
     </div>
   </div>
 
-  <script src="../../js/getij.js?v=20270106" data-root="../../" defer></script>
+  <script src="../../js/getij.js?v=20270107" data-root="../../" defer></script>
   <script>
     document.getElementById('current-year').textContent = new Date().getFullYear();
     (function () {

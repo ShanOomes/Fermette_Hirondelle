@@ -5,8 +5,7 @@
  * scripts/build-getij.py uit REFMAR-metingen van de Shom, Licence Ouverte 2.0)
  * en vult:
  *   [data-getij-badge]  — het kleine getij-icoon in de header
- *   event 'getij'       — de gegevens voor het live blok op /regio/eb-en-vloed/ (js/getij-nu.js)
- *   #tide-range         — zet de illustratie-schuif op het huidige moment
+ *   event 'getij'       — de gegevens voor het live blok op /regio/eb-en-vloed/ (js/getij-nu.js) en de kaart (js/getij-kaart.js)
  *
  * <script src="…/js/getij.js" data-root="../../" defer></script>
  */
@@ -92,14 +91,6 @@
       next: (s.L.next.hw ? 'Hoogwater' : 'Laagwater') + ' om ' + fmtTime.format(new Date(s.L.next.t)) + ', over ' + dur(s.L.next.t - now)
     };
     document.dispatchEvent(new CustomEvent('getij', { detail: window.__getij }));
-
-    // zet de illustratie-schuif op "nu"
-    var range = document.getElementById('tide-range');
-    if (range && !window.__getijSlider) {
-      window.__getijSlider = true;
-      var lastHW = null; for (var i = ex.length - 1; i >= 0; i--) { if (ex[i].hw && ex[i].t <= now) { lastHW = ex[i]; break; } }
-      if (lastHW) { range.value = Math.min(12.4, (now - lastHW.t) / 36e5).toFixed(2); range.dispatchEvent(new Event('input')); }
-    }
   }
 
   function run() {

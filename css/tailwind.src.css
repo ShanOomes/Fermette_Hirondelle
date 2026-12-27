@@ -36,21 +36,50 @@
   .prose-regio a { @apply text-clay-900 underline underline-offset-2 decoration-clay-300 hover:text-clay-700; }
   .prose-regio .note { @apply bg-clay-100 border border-clay-300 rounded-lg px-5 py-4 text-sm md:text-base; }
   .prose-regio .note i { @apply text-clay-900 mr-1; }
-  /* Getijden-widget (regio/eb-en-vloed) */
-  .tide-widget { @apply my-10 bg-white border border-border rounded-xl overflow-hidden; }
-  .tide-map { @apply w-full h-auto block bg-[#7FA7B5]; }
-  .tide-map #t-water, .tide-map #t-banks, .tide-map #t-seals, .tide-map #t-birds, .tide-map #t-cross { transition: opacity .25s linear; }
-  .tide-panel { @apply p-6 md:p-8 grid gap-6 md:grid-cols-2 md:gap-x-10 items-start; }
-  .tide-ctrl, .tide-info { @apply flex flex-col gap-3; }
-  .prose-regio .tide-panel p { @apply mb-0; }
-  .tide-phase { @apply font-serif text-3xl text-ink; }
-  .tide-time { @apply text-sm text-muted; }
-  .tide-curve { @apply w-full h-14; }
-  .tide-panel input[type=range] { @apply w-full; accent-color: #A87567; height: 28px; }
-  .tide-scale { @apply flex justify-between text-xs text-muted -mt-2; }
-  .tide-ctrl button { @apply self-start; }
-  .tide-tip { @apply text-base leading-relaxed bg-cream rounded-lg p-4 min-h-[7rem]; }
-  .tide-note { @apply text-xs text-muted; }
+  /* Getijdenkaart (regio/eb-en-vloed, js/getij-kaart.js) */
+  .gk { @apply my-8 mx-auto max-w-xl bg-white border border-border rounded-xl overflow-hidden text-base scroll-mt-20 md:scroll-mt-24; line-height: 1.5; }
+  .gk [hidden], .gk[hidden] { display: none; }
+  .prose-regio .gk p { @apply mb-0; }
+  .gk button { @apply cursor-pointer; }
+  .gk button:focus-visible { outline: 3px solid #A87567; outline-offset: 2px; }
+  .gk-map { @apply relative overflow-hidden w-full; aspect-ratio: 25 / 28; background: #2F5D70; }
+  .gk-map.is-stil { background: url(../images/regio/getijdenkaart.webp) center 47% / cover; }
+  .gk-map.is-stil::after { content: "Foto bij laagwater"; @apply absolute left-3.5 bottom-3 text-sm font-medium text-white; text-shadow: 0 1px 8px #12303b; }
+  .gk-map canvas { @apply absolute inset-0 w-full h-full block; }
+  .gk-pin { @apply absolute left-0 top-0 h-11 flex items-center whitespace-nowrap text-sm font-semibold text-white; text-shadow: 0 0 3px #1b2a30, 0 1px 6px #1b2a30, 0 0 10px #1b2a30; }
+  .gk-pin .gk-dot { margin: 0 7px 0 15px; }
+  .gk-pin.is-links { @apply flex-row-reverse; }
+  .gk-pin.is-links .gk-dot { margin: 0 15px 0 7px; }
+  .gk-dot { @apply block shrink-0 rounded-full bg-white; width: 14px; height: 14px; border: 2px solid #2B2420; }
+  .is-good > .gk-dot { background: #F2C14E; }
+  .is-warn > .gk-dot { background: #C4432B; border-color: #fff; border-radius: 3px; transform: rotate(45deg); }
+  .gk-klok { @apply absolute left-3.5 top-3 text-white pointer-events-none; text-shadow: 0 1px 8px #12303b; }
+  .gk-klok b { @apply block font-serif font-semibold; font-size: 40px; line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
+  .gk-klok span { @apply text-sm font-medium; }
+  .gk-alles { @apply absolute right-2.5 top-2.5 h-11 px-4 rounded-full bg-cream text-ink text-sm font-semibold; }
+  .gk-body { @apply px-5 pt-4 pb-5; }
+  .gk-knoppen { @apply flex items-center justify-between gap-1.5; }
+  .gk-knoppen button { @apply h-11 min-w-[44px] px-3 rounded-full border border-border bg-white text-sm font-semibold text-ink; }
+  .gk-knoppen .gk-speel { @apply bg-clay-900 border-clay-900 text-white flex items-center justify-center; }
+  .gk-dag { @apply flex-1 text-center text-sm font-semibold whitespace-nowrap; }
+  .gk-lijn { @apply relative mt-2; height: 104px; }
+  .gk-lijn svg { @apply block w-full h-full overflow-visible pointer-events-none; }
+  .gk-lijn input { @apply absolute inset-0 w-full h-full m-0 opacity-0; cursor: ew-resize; touch-action: pan-y; }
+  .gk-lijn input:focus-visible + svg { outline: 3px solid #A87567; outline-offset: 2px; }
+  .gk-hint { @apply text-[13px] text-muted; }
+  .gk-hint.is-band::before { content: ""; @apply inline-block mr-1.5 rounded-sm; width: 18px; height: 10px; background: #F9E0A6; }
+  .gk-baai { @apply mt-3 py-3 border-y border-border text-[15px]; }
+  .gk-baai strong { @apply block font-semibold; }
+  .gk-baai.is-dicht strong, .is-warn > .gk-status { color: #B53A24; }
+  .prose-regio .gk-list { @apply list-none p-0 m-0 space-y-0; }
+  .gk-list li + li { @apply border-t border-border; }
+  .gk-list button { @apply grid w-full text-left py-3; grid-template-columns: 14px minmax(0, 1fr); column-gap: 12px; }
+  .gk-list .gk-dot { margin-top: 5px; }
+  .gk-list strong { @apply font-semibold; }
+  .gk-list span { grid-column: 2; }
+  .gk-status { @apply font-medium text-[15px]; }
+  .gk-uitleg { @apply text-sm text-muted; }
+  .prose-regio .gk-bron { @apply text-xs text-muted mt-3 pt-3 border-t border-border; line-height: 1.6; }
   .shom-box { @apply my-6 bg-white border border-border rounded-xl p-5 overflow-x-auto; }
   .shom-box iframe { max-width: 100%; }
   .prose-regio .shom-fallback { @apply text-sm text-muted mt-3 mb-0; }
