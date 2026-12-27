@@ -22,10 +22,16 @@ import re
 import shutil
 import sys
 from datetime import date
+from html import escape
+
+from blog_posts import load_posts, nl_date
 
 SITE = "https://vakantiehuishirondelle.nl"
 TODAY = date.today().isoformat()
-ASSET_VERSION = "20270106"  # verhoog na elke wijziging in css/tailwind.css of js/getij.js
+ASSET_VERSION = "20270107"  # verhoog na elke wijziging in css/tailwind.css of js/getij.js
+
+# Gepubliceerde blogberichten. Zolang dit leeg is, staat er nergens een link naar de blog.
+BLOG_POSTS = load_posts()
 
 # --------------------------------------------------------------------------
 # Inhoud
@@ -316,7 +322,7 @@ TIDE_BODY = r"""
     <p class="gn-src"><span class="gn-weer-bron" hidden>Weer: <a href="https://www.data.gouv.fr/datasets/donnees-de-modele-de-surcote-oceanique-hycom2d-warp-resolution-0-04deg" target="_blank" rel="noopener">Météo-France</a>, bijgewerkt <span class="gn-weer-tijd"></span>. De verdeling tussen wind en luchtdruk is een schatting. Waarschuwingen: <a href="https://vigilance.meteofrance.fr/" target="_blank" rel="noopener">Vigilance</a>.</span> Getij: zelf berekend met metingen van de Shom in Dieppe en Boulogne-sur-Mer (<a href="https://dx.doi.org/10.17183/REFMAR#RONIM" target="_blank" rel="noopener">REFMAR</a>, Licence Ouverte 2.0), ongeveer ±15 minuten en niet geschikt voor de scheepvaart. Officiële tijden: <a href="https://maree.shom.fr/" target="_blank" rel="noopener">maree.shom.fr</a>.</p>
   </div>
 </div>
-<script src="../../js/getij-nu.js?v=20270106" defer></script>
+<script src="../../js/getij-nu.js?v=20270107" defer></script>
 <noscript><p>Zet JavaScript aan om het getij van dit moment te zien, of bekijk de officiële tijden op <a href="https://maree.shom.fr/">maree.shom.fr</a>.</p></noscript>
 
 <h2>Speel met het getij</h2>
@@ -494,7 +500,7 @@ KALENDER_BODY = r"""
   </div>
 </div>
 <noscript><p class="note">Zet JavaScript aan om de kalender te zien. De openingstijden hieronder gelden altijd.</p></noscript>
-<script src="../../js/kalender.js?v=20270106" data-root="../../" defer></script>
+<script src="../../js/kalender.js?v=20270107" data-root="../../" defer></script>
 
 <h2>De grote dagen op een rij</h2>
 <p>Dit zijn de Franse feestdagen en bijzondere dagen van het komende halfjaar. Tik op een dag om te zien wat er open is en wat je kunt verwachten. Kom je later? Kies dan je maand in de kalender hierboven.</p>
@@ -643,7 +649,8 @@ def nav_links(root, explicit_index):
 
 
 def page(*, depth, slug_path, title, h1, overline, description, image, image_alt,
-         main_html, breadcrumb, explicit_index, article=False):
+         main_html, breadcrumb, explicit_index, article=False,
+         section="regio", article_ld=None):
     root = "../" * depth
     home, regio_url = nav_links(root, explicit_index)
     getij_url = root + "regio/eb-en-vloed/" + ("index.html" if explicit_index else "")
@@ -674,6 +681,7 @@ def page(*, depth, slug_path, title, h1, overline, description, image, image_alt
             "publisher": {"@type": "Organization", "name": "Vakantiehuis Hirondelle", "url": SITE + "/"},
             "mainEntityOfPage": canonical,
             "about": {"@id": f"{SITE}/#lodging"},
+            **(article_ld or {}),
         })
 
     crumbs = []
@@ -687,10 +695,24 @@ def page(*, depth, slug_path, title, h1, overline, description, image, image_alt
             if href == "":
                 href = "./"
             crumbs.append(f'<a href="{href}" class="hover:text-clay-700">{name}</a>')
+    if section == "blog" and article:
+        crumbs.pop()  # de titel staat er direct onder
     crumbs_html = ' <span aria-hidden="true">/</span> '.join(crumbs)
 
     def anchor(a):
         return f"{home}#{a}"
+
+    def active(name):
+        return " text-clay-700" if section == name else ""
+
+    # Bij blogfoto's staat de kop lager, zodat datum en kruimelpad leesbaar blijven.
+    overlap = "-mt-12" if section == "blog" and article else "-mt-24 md:-mt-28"
+    blog_url = root + "blog/" + ("index.html" if explicit_index else "")
+    blog_nav = blog_nav_mobile = ""
+    if BLOG_POSTS:
+        blog_nav = f'\n        <a href="{blog_url}" class="nav-link{active("blog")}">Blog</a>'
+        blog_nav_mobile = (f'\n      <a href="{blog_url}" class="font-serif text-4xl text-ink hover:text-clay-700" '
+                           f'data-close-menu>Blog</a>')
 
     return f"""<!DOCTYPE html>
 <html lang="nl">
@@ -741,16 +763,16 @@ def page(*, depth, slug_path, title, h1, overline, description, image, image_alt
         <svg viewBox="0 0 24 24" width="22" height="22" class="gb-icon" aria-hidden="true"><defs><clipPath id="gb-clip"><circle cx="12" cy="12" r="10"/></clipPath></defs><circle cx="12" cy="12" r="10" fill="#fff"/><g clip-path="url(#gb-clip)"><g class="gb-water" transform="translate(0 12)"><path class="gb-wave" d="M-24 2 q3 -2.5 6 0 t6 0 t6 0 t6 0 t6 0 t6 0 t6 0 t6 0 t6 0 V30 H-24 Z" fill="#7FA7B5"/></g></g><circle cx="12" cy="12" r="10" fill="none" stroke="#A87567" stroke-width="1.5"/></svg>
         <span class="gb-arrow" aria-hidden="true"></span><span class="gb-text"></span>
       </a>
-      <nav class="hidden md:flex items-center gap-8" aria-label="Hoofdnavigatie">
+      <nav class="hidden lg:flex items-center gap-5 xl:gap-8" aria-label="Hoofdnavigatie">
         <a href="{anchor('huis')}" class="nav-link">Huis</a>
-        <a href="{regio_url}" class="nav-link text-clay-700">Regio</a>
+        <a href="{regio_url}" class="nav-link{active('regio')}">Regio</a>{blog_nav}
         <a href="{anchor('beschikbaarheid')}" class="nav-link">Prijzen</a>
         <a href="{anchor('beoordelingen')}" class="nav-link">Beoordelingen</a>
         <a href="{anchor('faq')}" class="nav-link">FAQ</a>
         <a href="{anchor('contact')}" class="nav-link">Contact</a>
-        <a href="{anchor('boeken')}" class="btn-primary !py-2 !px-5 text-sm">Boek nu</a>
+        <a href="{anchor('boeken')}" class="btn-primary !py-2 !px-5 text-sm whitespace-nowrap">Boek nu</a>
       </nav>
-      <button id="menu-open" type="button" class="md:hidden inline-flex items-center justify-center w-10 h-10 text-ink hover:text-clay-700" aria-label="Menu openen" aria-controls="mobile-menu" aria-expanded="false">
+      <button id="menu-open" type="button" class="lg:hidden inline-flex items-center justify-center w-10 h-10 text-ink hover:text-clay-700" aria-label="Menu openen" aria-controls="mobile-menu" aria-expanded="false">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="7" x2="21" y2="7"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="17" x2="21" y2="17"></line></svg>
       </button>
     </div>
@@ -768,7 +790,7 @@ def page(*, depth, slug_path, title, h1, overline, description, image, image_alt
     </div>
     <nav class="container-page flex-1 flex flex-col justify-center gap-6" aria-label="Mobiele navigatie">
       <a href="{anchor('huis')}" class="font-serif text-4xl text-ink hover:text-clay-700" data-close-menu>Huis</a>
-      <a href="{regio_url}" class="font-serif text-4xl text-ink hover:text-clay-700" data-close-menu>Regio</a>
+      <a href="{regio_url}" class="font-serif text-4xl text-ink hover:text-clay-700" data-close-menu>Regio</a>{blog_nav_mobile}
       <a href="{anchor('beschikbaarheid')}" class="font-serif text-4xl text-ink hover:text-clay-700" data-close-menu>Prijzen</a>
       <a href="{anchor('beoordelingen')}" class="font-serif text-4xl text-ink hover:text-clay-700" data-close-menu>Beoordelingen</a>
       <a href="{anchor('faq')}" class="font-serif text-4xl text-ink hover:text-clay-700" data-close-menu>FAQ</a>
@@ -784,7 +806,7 @@ def page(*, depth, slug_path, title, h1, overline, description, image, image_alt
         {hero_credit}
         <div class="absolute inset-0 bg-gradient-to-t from-cream via-cream/40 to-transparent"></div>
       </div>
-      <div class="container-page -mt-24 md:-mt-28 relative pb-10 md:pb-14">
+      <div class="container-page {overlap} relative pb-10 md:pb-14">
         <nav aria-label="Kruimelpad" class="text-xs text-muted mb-4">{crumbs_html}</nav>
         <p class="overline mb-3">{overline}</p>
         <h1 class="text-4xl md:text-6xl max-w-3xl">{h1}</h1>
@@ -917,6 +939,24 @@ def hub_main(explicit_index):
         f'<li><a href="{u}" target="_blank" rel="noopener" class="font-medium text-ink hover:text-clay-700 inline-flex items-center gap-2">{n} <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-muted"></i></a><p class="text-sm text-muted mt-1">{t}</p></li>'
         for n, u, t in LINKS
     )
+    news = ""
+    if BLOG_POSTS:
+        items = "".join(
+            f'<li class="border-t border-border"><a href="../blog/{p["slug"]}/{"index.html" if explicit_index else ""}" '
+            f'class="group flex flex-col sm:flex-row sm:items-baseline gap-x-8 py-4">'
+            f'<span class="text-sm text-muted sm:w-40 shrink-0">{nl_date(p["datum"])}</span>'
+            f'<span class="font-serif text-2xl leading-snug group-hover:text-clay-700">{escape(p["titel"])}</span></a></li>'
+            for p in BLOG_POSTS[:3]
+        )
+        news = f"""
+    <section class="section border-t border-border">
+      <div class="container-page">
+        <p class="overline mb-3">Blog</p>
+        <h2 class="text-3xl md:text-4xl mb-8">Nieuw op de blog</h2>
+        <ul>{items}</ul>
+      </div>
+    </section>
+"""
     return f"""
     <section class="section !pt-10">
       <div class="container-page">
@@ -928,7 +968,7 @@ def hub_main(explicit_index):
         </div>
       </div>
     </section>
-
+{news}
     <section class="section border-t border-border">
       <div class="container-page grid md:grid-cols-2 gap-12 items-start">
         <div>
@@ -984,6 +1024,21 @@ def article_main(a, explicit_index):
 """
 
 
+def write_page(path, html):
+    """Schrijft alleen als er iets anders is dan de datum, zodat 'Laatst bijgewerkt' blijft kloppen."""
+    def undated(text):
+        return re.sub(r'(Laatst bijgewerkt: |"dateModified": ")\d{4}-\d\d-\d\d', r"\1", text)
+
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            if undated(f.read()) == undated(html):
+                return
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(html)
+    print("wrote", path)
+
+
 def build(out_root, explicit_index):
     pages = []
     hub_html = page(
@@ -1004,11 +1059,7 @@ def build(out_root, explicit_index):
         )
         pages.append((f"regio/{a['slug']}/index.html", fix_links(html, explicit_index)))
     for rel, html in pages:
-        path = os.path.join(out_root, rel)
-        os.makedirs(os.path.dirname(path), exist_ok=True)
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(html)
-        print("wrote", path)
+        write_page(os.path.join(out_root, rel), html)
     return [rel for rel, _ in pages]
 
 

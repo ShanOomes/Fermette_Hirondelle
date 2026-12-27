@@ -1,0 +1,22 @@
+Een blogbericht is één tekstbestand in deze map, bijvoorbeeld zeehonden-kijken.md.
+De bestandsnaam wordt het webadres: vakantiehuishirondelle.nl/blog/zeehonden-kijken/
+Verander die naam niet meer nadat het bericht online staat.
+
+Bovenaan, tussen twee regels met ---:
+  titel         kop van het bericht
+  beschrijving  een of twee zinnen; staat op het overzicht, bovenaan het bericht en in Google (max. 150 tekens)
+  datum         2027-01-31
+  foto          strand.webp (uit images/blog/) of @seals (foto uit de regiogids, met naamsvermelding)
+  foto_alt      wat er op de foto te zien is (niet nodig bij een @-foto)
+  seo_titel     optioneel: titel voor Google, max. 60 tekens
+  auteur        optioneel
+  bijgewerkt    optioneel: datum van de laatste wijziging
+  concept: ja   het bericht komt niet online; haal deze regel weg om te publiceren
+
+Daaronder de tekst:
+  ## Tussenkop
+  **vet**, *cursief*, [linktekst](../../regio/eb-en-vloed/)
+  - opsomming
+  > uitgelicht citaat
+  ![wat er op de foto staat](strand.webp "Bijschrift")
+  {{fig:seals|Bijschrift bij een foto uit de regiogids}}

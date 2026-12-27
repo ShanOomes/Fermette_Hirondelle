@@ -174,5 +174,13 @@
   .kal-table th, .kal-table td { @apply block sm:table-cell align-top sm:py-3; }
   .kal-table th { @apply font-medium pt-3 sm:w-44 sm:pr-4; }
   .kal-table td { @apply text-muted pb-3; }
+  /* Blog (blog/**), bovenop .prose-regio */
+  .prose-regio h3 { @apply text-xl md:text-2xl mt-8 mb-3; }
+  .prose-regio ol { @apply list-decimal pl-6 mb-6 space-y-2 marker:text-clay-700; }
+  .prose-regio blockquote { @apply my-10 border-l-2 border-clay-500 pl-6 font-serif text-2xl md:text-3xl text-ink; line-height: 1.35; }
+  .prose-regio blockquote p { @apply mb-0; }
+  .blog-fig { @apply my-8; }
+  .blog-fig img { @apply w-auto max-w-full h-auto rounded-xl bg-border; max-height: 80vh; }
+  .blog-fig figcaption { @apply text-sm text-muted mt-2 leading-snug; }
   .nav-link { @apply font-sans text-sm text-ink hover:text-clay-700 transition-colors duration-200; }
 }

@@ -39,6 +39,11 @@ commit ahead of `main` on `reviews.json`.
 - There is no bundler or framework — plain HTML + Tailwind + a little vanilla JS.
 - `sitemap.xml` is hand-edited. Bump `<lastmod>` when content changes.
 - Cache-busting: `css/tailwind.css` and `js/getij.js` are linked with `?v=YYYYMMDD`. After changing either, bump the version in `index.html`, `404.html` and `ASSET_VERSION` in `scripts/build-regio.py` (then rerun it), otherwise browsers keep the old file.
+- Blog (`blog/**`) is generated from `content/blog/*.md` (how to write one: `content/blog/LEESMIJ.txt`). Never edit `blog/**` or the `<!-- blog:... -->` parts of `index.html` and `sitemap.xml` by hand.
+  - Preview with drafts: `python3 scripts/build-blog.py --preview DIR` (needs `pip install markdown`), then build the CSS in DIR.
+  - Publish: remove `concept: ja`, run `python3 scripts/build-blog.py` and `npm run build:css`, bump `ASSET_VERSION`, run the script again, then follow the deploy flow. This also rebuilds `regio/**`.
+  - Without published posts there is no `/blog/`, no menu item and no sitemap entry. `content/blog/voorbeeldbericht.md` is an example and stays a draft.
+  - Own photos: `node scripts/blog-foto.mjs <photo.jpg> <name>` resizes and strips GPS data. Never commit the originals.
 - Region pages (`regio/**`) are generated: edit `scripts/build-regio.py`, then run `python3 scripts/build-regio.py` and `npm run build:css`.
 
 ## Content sources of truth
