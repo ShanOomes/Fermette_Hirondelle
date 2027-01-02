@@ -1,5 +1,5 @@
 {
- "gecontroleerd": "2026-12-26",
+ "gecontroleerd": "2027-01-02",
  "bron": "https://brocabrac.fr/",
  "brocantes": [
   {
@@ -10,6 +10,26 @@
    "km": 39,
    "url": "https://brocabrac.fr/80/candas/1423281-rederie",
    "tijd": "8:00–17:30",
+   "kramen": "minder dan 50"
+  },
+  {
+   "datum": "2027-02-06",
+   "plaats": "Orville",
+   "naam": "Vide-grenier",
+   "soort": "Vide-Grenier",
+   "km": 50,
+   "url": "https://brocabrac.fr/62/orville/1423376-vide-grenier",
+   "tijd": "8:00–17:00",
+   "kramen": "minder dan 50"
+  },
+  {
+   "datum": "2027-02-07",
+   "plaats": "Orville",
+   "naam": "Vide-grenier",
+   "soort": "Vide-Grenier",
+   "km": 50,
+   "url": "https://brocabrac.fr/62/orville/1423376-vide-grenier",
+   "tijd": "8:00–17:00",
    "kramen": "minder dan 50"
   },
   {
@@ -44,6 +64,16 @@
   },
   {
    "datum": "2027-04-25",
+   "plaats": "Fourdrinoy",
+   "naam": "Réderie de selysa",
+   "soort": "Vide-Grenier",
+   "km": 34,
+   "url": "https://brocabrac.fr/80/fourdrinoy/1423461-rederie-de-selysa",
+   "tijd": "6:30–17:00",
+   "kramen": "minder dan 50"
+  },
+  {
+   "datum": "2027-04-25",
    "plaats": "Campagne-lès-Hesdin",
    "naam": "Vide-Grenier",
    "soort": "Vide-Grenier",
@@ -71,6 +101,16 @@
    "url": "https://brocabrac.fr/80/mouflers/1422468-vide-grenier-du-comite-des-fetes",
    "tijd": "6:00–18:00",
    "kramen": "50–100"
+  },
+  {
+   "datum": "2027-05-01",
+   "plaats": "Cucq",
+   "naam": "Brocante annuelle",
+   "soort": "Brocante",
+   "km": 45,
+   "url": "https://brocabrac.fr/62/cucq/1423541-brocante-annuelle",
+   "tijd": "7:00–17:00",
+   "kramen": "100–200"
   },
   {
    "datum": "2027-05-01",
@@ -118,6 +158,16 @@
    "soort": "Vide-Grenier",
    "km": 9,
    "url": "https://brocabrac.fr/80/abbeville/1420980-vide-grenier",
+   "tijd": "6:00–18:00",
+   "kramen": "100–200"
+  },
+  {
+   "datum": "2027-05-09",
+   "plaats": "Merlimont",
+   "naam": "Brocante de la ducasse",
+   "soort": "Brocante",
+   "km": 43,
+   "url": "https://brocabrac.fr/62/merlimont/1423497-brocante-de-la-ducasse",
    "tijd": "6:00–18:00",
    "kramen": "100–200"
   },
@@ -182,6 +232,26 @@
    "kramen": "50–100"
   },
   {
+   "datum": "2027-06-20",
+   "plaats": "Campigneulles-les-Grandes",
+   "naam": "Braderie - brocante",
+   "soort": "Vide-Grenier",
+   "km": 39,
+   "url": "https://brocabrac.fr/62/campigneulles-les-grandes/1423592-braderie-brocante",
+   "tijd": "7:00–18:00",
+   "kramen": "100–200"
+  },
+  {
+   "datum": "2027-07-04",
+   "plaats": "Drucat",
+   "naam": "Vide-Grenier",
+   "soort": "Vide-Grenier",
+   "km": 13,
+   "url": "https://brocabrac.fr/80/drucat/1423443-vide-grenier",
+   "tijd": "7:30–18:00",
+   "kramen": "meer dan 300"
+  },
+  {
    "datum": "2027-07-11",
    "plaats": "Halloy-lès-Pernois",
    "naam": "Vide-Grenier",
@@ -199,6 +269,16 @@
    "km": 13,
    "url": "https://brocabrac.fr/80/ramburelles/1411332-vide-greniers",
    "tijd": "7:00–18:00",
+   "kramen": "50–100"
+  },
+  {
+   "datum": "2027-07-24",
+   "plaats": "Hangest-sur-Somme",
+   "naam": "Réderie",
+   "soort": "Vide-Grenier",
+   "km": 28,
+   "url": "https://brocabrac.fr/80/hangest-sur-somme/1423493-rederie",
+   "tijd": "18:00–23:00",
    "kramen": "50–100"
   },
   {
